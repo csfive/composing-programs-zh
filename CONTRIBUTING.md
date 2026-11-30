@@ -10,9 +10,9 @@
 
 ## 修改译文
 
-1. 先读 [`TRANSLATION.md`](./TRANSLATION.md)（风格）与 [`GLOSSARY.md`](./GLOSSARY.md)（术语，**一切以此为准**）。
+1. 先读 [`TRANSLATION.md`](./TRANSLATION.md) 与 [`GLOSSARY.md`](./GLOSSARY.md)。
 2. 只改正文；外部链接、图片与章节结构保持不变。
-3. 改动术语时，同步更新 `GLOSSARY.md`，并按 `TRANSLATION.md` 里的命令重新生成派生副本 `.baoyu-skills/baoyu-translate/glossary.md`。
+3. 改动术语时，请同步更新 `GLOSSARY.md`。
 4. 本地跑一遍检查：
 
 ```sh
