@@ -30,11 +30,22 @@
     U+201C, U+201D, U+2018, U+2019, U+2E3A, U+2014, U+2013, U+2026, U+00B7, U+007E, U+002F;
 }
 
+@font-face {
+  font-family: 'Geist Mono Digits';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0030-0039;
+}
+
 :root,
 :root:where(:lang(zh)) {
   --vp-font-family-base:
-    'Punctuation SC', 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text',
-    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    'Punctuation SC', 'Geist Mono Digits', 'Geist Variable', 'Geist', -apple-system,
+    BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
+    'Microsoft YaHei', sans-serif;
   --vp-font-family-mono:
     'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco,
     Consolas, 'PingFang SC', 'Hiragino Sans GB', monospace;
@@ -78,14 +89,13 @@
 
 @supports (-moz-appearance: none) {
   html {
-    scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--vp-c-text-1) 18%, transparent) transparent;
   }
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-button,
@@ -573,7 +583,7 @@
     position: relative;
     max-width: var(--vp-layout-max-width);
     margin: 0 auto;
-    padding: 0 22px;
+    padding: 0 26px;
     display: flex;
     align-items: center;
     gap: 24px;
@@ -931,7 +941,7 @@
   .Layout .VPSidebar {
     top: var(--vp-nav-height);
     height: calc(100vh - var(--vp-nav-height));
-    padding: 20px 14px 48px 12px;
+    padding: 28px 12px 64px 16px;
     border-right: 1px solid var(--vp-c-divider);
     background-color: var(--vp-c-bg);
     scrollbar-gutter: stable;
@@ -950,8 +960,8 @@
   }
 
   .Layout .VPSidebar::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 4px;
+    height: 4px;
   }
 
   .Layout .VPSidebar::-webkit-scrollbar-button,
@@ -1051,7 +1061,7 @@
 
 @media (min-width: 1440px) {
   .Layout .VPSidebar {
-    padding-left: calc((100% - var(--vp-layout-max-width)) / 2 + 12px);
+    padding-left: calc((100% - var(--vp-layout-max-width)) / 2 + 16px);
     width: calc((100% - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width));
   }
 
@@ -1065,7 +1075,7 @@
   .Layout .VPSidebar {
     left: calc(50% - var(--vp-layout-max-width) / 2);
     width: var(--vp-sidebar-width);
-    padding-left: 12px;
+    padding-left: 16px;
     border-left: 1px solid var(--vp-c-divider);
   }
 }
