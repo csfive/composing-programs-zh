@@ -12,13 +12,30 @@ export interface TutorFlags {
   height: number
 }
 
+function normalizeTutorStep(step?: number): number {
+  return typeof step === 'number' && Number.isFinite(step) && step > 0 ? Math.floor(step) : 0
+}
+
 export function buildPythonTutorUrl({
   code,
   step = 0,
   cumulative = true,
 }: PythonTutorOptions): string {
-  const normalizedStep = Number.isFinite(step) && step > 0 ? Math.floor(step) : 0
-  return `https://pythontutor.com/iframe-embed.html#code=${encodeURIComponent(code)}&codeDivHeight=400&codeDivWidth=350&cumulative=${cumulative}&curInstr=${normalizedStep}&origin=composingprograms.js&py=3&rawInputLstJSON=%5B%5D`
+  const normalizedStep = normalizeTutorStep(step)
+  const lines = code.split('\n')
+  const maxCol = lines.reduce((max, line) => Math.max(max, line.length), 0)
+  const codeDivWidth = Math.min(340, Math.max(240, 84 + maxCol * 7))
+  const codeDivHeight = Math.min(440, Math.max(220, 40 + lines.length * 20))
+  return `https://pythontutor.com/iframe-embed.html#code=${encodeURIComponent(code)}&codeDivHeight=${codeDivHeight}&codeDivWidth=${codeDivWidth}&cumulative=${cumulative}&curInstr=${normalizedStep}&origin=composingprograms.js&py=3&rawInputLstJSON=%5B%5D`
+}
+
+export function buildPythonTutorViewUrl({
+  code,
+  step = 0,
+  cumulative = true,
+}: PythonTutorOptions): string {
+  const normalizedStep = normalizeTutorStep(step)
+  return `https://pythontutor.com/visualize.html#code=${encodeURIComponent(code)}&cumulative=${cumulative}&curInstr=${normalizedStep}&heapPrimitives=nevernest&mode=display&origin=composingprograms.js&py=3&rawInputLstJSON=%5B%5D`
 }
 
 /**
@@ -45,7 +62,7 @@ export function parseTutorFlags(flags: string[], code: string): TutorFlags {
 
   if (height == null) {
     const lines = code.split('\n').length
-    height = Math.min(620, Math.max(380, 260 + lines * 24))
+    height = Math.min(660, Math.max(380, 260 + lines * 24))
   }
 
   return { step, cumulative, height }

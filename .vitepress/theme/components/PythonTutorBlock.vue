@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { buildPythonTutorUrl } from '../../markdown/pytutor-fence'
+import { buildPythonTutorUrl, buildPythonTutorViewUrl } from '../../markdown/pytutor-fence'
 
 const props = withDefaults(
   defineProps<{
@@ -23,10 +23,24 @@ const iframeUrl = computed(() =>
     cumulative: props.cumulative,
   }),
 )
+
+const viewUrl = computed(() =>
+  buildPythonTutorViewUrl({
+    code: props.code,
+    step: props.step,
+    cumulative: props.cumulative,
+  }),
+)
 </script>
 
 <template>
   <div class="pytutor-block">
+    <div class="pytutor-block__bar">
+      <span class="pytutor-block__label">Python Tutor</span>
+      <a class="pytutor-block__open" :href="viewUrl" target="_blank" rel="noreferrer">
+        在新窗口打开 ↗
+      </a>
+    </div>
     <iframe
       loading="lazy"
       title="Python Tutor 可视化"

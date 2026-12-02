@@ -1,7 +1,12 @@
 import footnotePlugin from 'markdown-it-footnote'
 import { createMarkdownRenderer } from 'vitepress'
 import { describe, expect, it } from 'bun:test'
-import { buildPythonTutorUrl, parseTutorFlags, pytutorFencePlugin } from './pytutor-fence'
+import {
+  buildPythonTutorUrl,
+  buildPythonTutorViewUrl,
+  parseTutorFlags,
+  pytutorFencePlugin,
+} from './pytutor-fence'
 import { schemeFencePlugin } from './scheme-fence'
 
 interface MockToken {
@@ -91,11 +96,29 @@ describe('pytutorFencePlugin', () => {
     })
   })
 
-  it('builds a valid Python Tutor URL', () => {
-    const url = buildPythonTutorUrl({ code: "print('hi')", step: -1, cumulative: false })
-    expect(url).toContain('curInstr=0')
-    expect(url).toContain('cumulative=false')
-    expect(url).toContain(encodeURIComponent("print('hi')"))
+  it('builds valid Python Tutor embed and full-view URLs with dynamic code dimensions', () => {
+    const shortUrl = buildPythonTutorUrl({ code: "print('hi')", step: -1, cumulative: false })
+    expect(shortUrl).toContain('curInstr=0')
+    expect(shortUrl).toContain('cumulative=false')
+    expect(shortUrl).toContain('codeDivWidth=240')
+    expect(shortUrl).toContain('codeDivHeight=220')
+    expect(shortUrl).toContain(encodeURIComponent("print('hi')"))
+
+    const longCode = Array.from(
+      { length: 22 },
+      (_, i) => `very_long_variable_name_${i} = '01234567890123456789'`,
+    ).join('\n')
+    const longUrl = buildPythonTutorUrl({ code: longCode, step: 5, cumulative: true })
+    expect(longUrl).toContain('curInstr=5')
+    expect(longUrl).toContain('codeDivWidth=340')
+    expect(longUrl).toContain('codeDivHeight=440')
+
+    const viewUrl = buildPythonTutorViewUrl({ code: "print('hi')", step: 2, cumulative: false })
+    expect(viewUrl).toStartWith('https://pythontutor.com/visualize.html#')
+    expect(viewUrl).toContain('mode=display')
+    expect(viewUrl).toContain('curInstr=2')
+    expect(viewUrl).toContain('cumulative=false')
+    expect(viewUrl).toContain(encodeURIComponent("print('hi')"))
   })
 
   it('renders PythonTutorBlock and escapes single quotes', () => {

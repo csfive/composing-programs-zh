@@ -708,7 +708,7 @@
   margin-top: 0.35em;
 }
 
-.vp-doc a:not(.header-anchor):not(.footnote-backref) {
+.vp-doc a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open) {
   color: var(--vp-c-brand-1);
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
@@ -718,7 +718,7 @@
     text-decoration-color 0.15s ease;
 }
 
-.vp-doc a:not(.header-anchor):not(.footnote-backref):hover {
+.vp-doc a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open):hover {
   color: var(--vp-c-brand-2);
   text-decoration-color: var(--vp-c-brand-2);
 }
@@ -803,6 +803,32 @@
   background: var(--vp-c-bg-alt);
 }
 
+.pytutor-block__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  font-size: 12px;
+}
+
+.pytutor-block__label {
+  color: var(--vp-c-text-3);
+  font-weight: 500;
+}
+
+.pytutor-block__open {
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.pytutor-block__open:hover {
+  color: var(--vp-c-brand-1);
+}
+
 .pytutor-block iframe {
   display: block;
   width: 100%;
@@ -810,8 +836,7 @@
 }
 
 .dark .pytutor-block iframe {
-  filter: invert(0.925) hue-rotate(180deg);
-  opacity: 0.94;
+  filter: invert(0.915) hue-rotate(180deg) contrast(1.06);
 }
 
 .footnotes-sep {
