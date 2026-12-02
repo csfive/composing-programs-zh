@@ -9,7 +9,7 @@ export default defineConfig({
   title: 'CS Five',
   titleTemplate: ':title',
   lang: 'zh-Hans',
-  description: 'SICP Python 版，UCB CS61A 教材《Composing Programs》经典版与第三版（3ed）中文翻译',
+  description: 'UCB CS61A 教材 Composing Programs（SICP Python 版）中文翻译，含经典版与 3ed',
   lastUpdated: true,
   cleanUrls: true,
   srcDir: './sicp',
@@ -28,14 +28,7 @@ export default defineConfig({
       'meta',
       {
         name: 'keywords',
-        content: 'SICP, Python, Gleam, CS61A, Composing Programs, 3ed, 中文, 翻译',
-      },
-    ],
-    [
-      'meta',
-      {
-        name: 'description',
-        content: 'UCB CS61A 教材《Composing Programs》中文译本，含经典版与第三版（3ed）',
+        content: 'SICP, Python, Scheme, Gleam, SQL, CS61A, Composing Programs, 3ed, 中文, 翻译',
       },
     ],
     ['meta', { name: 'author', content: 'CS Five' }],
@@ -45,8 +38,7 @@ export default defineConfig({
       'meta',
       {
         property: 'og:description',
-        content:
-          'UCB CS61A 教材《Composing Programs》（SICP 的 Python 版本）中文译本，收录经典完整版（Python + Scheme + SQL）与面向 AI 时代的第三版 3ed（Python + Gleam + SQL）。',
+        content: 'UCB CS61A 教材 Composing Programs（SICP Python 版）中文翻译，含经典版与 3ed',
       },
     ],
     ['meta', { property: 'og:image', content: `${HOST}/og-image.png` }],
@@ -101,7 +93,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '经典版', link: '/', activeMatch: '^/(?!3ed(?:/|$))' },
-      { text: '第三版（3ed）', link: '/3ed/', activeMatch: '^/3ed(?:/|$)' },
+      { text: '第三版 3ed', link: '/3ed/', activeMatch: '^/3ed(?:/|$)' },
     ],
     sidebar: {
       '/3ed/': sidebar3ed(),

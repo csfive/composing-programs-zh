@@ -5,7 +5,7 @@ sourceTitle: Introduction
 
 # Composing Programs (3rd Edition)
 
-> 第三版中文翻译将在经典版全面审校完成后陆续展开，当前暂提供英文原版供参考。
+> 第三版中文翻译尚未开始，目前先收录英文原版，后续会陆续翻译并随原站同步更新。
 
 Welcome to the 3rd edition of _Composing Programs_, a free online introduction to programming and computer science.
 
