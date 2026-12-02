@@ -1,6 +1,6 @@
 # COMPOSING PROGRAMS
 
-这是一个翻译项目，原书为伯克利 CS61A 的配套教材 [Composing Programs](https://www.composingprograms.com/)，也是计算机经典 [SICP](https://book.douban.com/subject/1148282/) 的 Python 版本。
+这是一个翻译项目，原书为 UCB CS61A 的配套教材 [Composing Programs](https://www.composingprograms.com/)，也是计算机经典 [SICP](https://book.douban.com/subject/1148282/) 的 Python 版本。
 
 本站同时收录两个版本，可在顶部导航栏切换：
 

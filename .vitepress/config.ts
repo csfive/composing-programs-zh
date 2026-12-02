@@ -9,8 +9,7 @@ export default defineConfig({
   title: 'CS Five',
   titleTemplate: ':title',
   lang: 'zh-Hans',
-  description:
-    'SICP Python 版，伯克利 CS61A 教材《Composing Programs》经典版与第三版（3ed）中文翻译',
+  description: 'SICP Python 版，UCB CS61A 教材《Composing Programs》经典版与第三版（3ed）中文翻译',
   lastUpdated: true,
   cleanUrls: true,
   srcDir: './sicp',
@@ -36,7 +35,7 @@ export default defineConfig({
       'meta',
       {
         name: 'description',
-        content: '伯克利 CS61A 教材《Composing Programs》中文译本，含经典版与第三版（3ed）',
+        content: 'UCB CS61A 教材《Composing Programs》中文译本，含经典版与第三版（3ed）',
       },
     ],
     ['meta', { name: 'author', content: 'CS Five' }],
@@ -47,7 +46,7 @@ export default defineConfig({
       {
         property: 'og:description',
         content:
-          '伯克利 CS61A 教材《Composing Programs》（SICP 的 Python 版本）中文译本，收录经典完整版（Python + Scheme + SQL）与面向 AI 时代的第三版 3ed（Python + Gleam + SQL）。',
+          'UCB CS61A 教材《Composing Programs》（SICP 的 Python 版本）中文译本，收录经典完整版（Python + Scheme + SQL）与面向 AI 时代的第三版 3ed（Python + Gleam + SQL）。',
       },
     ],
     ['meta', { property: 'og:image', content: `${HOST}/og-image.png` }],
@@ -96,16 +95,6 @@ export default defineConfig({
         '@lezer/common',
         '@lezer/highlight',
       ],
-    },
-    optimizeDeps: {
-      exclude: [
-        '@nolebase/vitepress-plugin-enhanced-readabilities/client',
-        'vitepress',
-        '@nolebase/ui',
-      ],
-    },
-    ssr: {
-      noExternal: ['@nolebase/vitepress-plugin-enhanced-readabilities', '@nolebase/ui'],
     },
   },
 
