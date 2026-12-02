@@ -3,7 +3,7 @@ source: https://composingprograms.com/3ed/
 sourceTitle: Introduction
 ---
 
-# Composing Programs (3rd Edition)
+# Composing Programs
 
 > 第三版中文翻译尚未开始，目前先收录英文原版，后续会陆续翻译并随原站同步更新。
 
