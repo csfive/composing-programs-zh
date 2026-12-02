@@ -4,6 +4,7 @@ import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
 import './styles.css'
 import './scheme.css'
+import NavActions from './components/NavActions.vue'
 import PythonTutorBlock from './components/PythonTutorBlock.vue'
 import SchemeRunBlock from './components/SchemeRunBlock.vue'
 import SourceLink from './components/SourceLink.vue'
@@ -13,6 +14,7 @@ const theme: Theme = {
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
       'doc-before': () => h(SourceLink),
+      'nav-bar-content-after': () => h(NavActions),
     })
   },
   enhanceApp(ctx) {
