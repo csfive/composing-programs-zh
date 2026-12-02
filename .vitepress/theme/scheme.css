@@ -14,7 +14,7 @@
 @media (min-width: 640px) {
   .scheme-run-block {
     margin: 16px 0;
-    border-radius: 8px;
+    border-radius: 10px;
   }
 }
 
@@ -25,7 +25,7 @@
 
 .scheme-run-block__editor .cm-editor {
   background: transparent;
-  color: var(--vp-code-block-color);
+  color: var(--cp-code-fg, var(--vp-code-block-color));
   font-size: var(--vp-code-font-size);
 }
 

@@ -27,15 +27,17 @@ let view: EditorView | null = null
 const readOnly = new Compartment()
 
 const highlightStyle = HighlightStyle.define([
-  { tag: tags.comment, color: 'var(--vp-c-text-3)' },
-  { tag: tags.string, color: 'var(--vp-c-green-1)' },
-  { tag: tags.keyword, color: 'var(--vp-c-brand-1)' },
-  { tag: [tags.number, tags.bool, tags.null], color: 'var(--vp-c-purple-1)' },
-  { tag: tags.atom, color: 'var(--vp-c-brand-2)' },
-  { tag: tags.propertyName, color: 'var(--vp-c-text-1)' },
-  { tag: tags.definition(tags.variableName), color: 'var(--vp-c-text-1)' },
-  { tag: tags.variableName, color: 'var(--vp-c-text-1)' },
-  { tag: tags.separator, color: 'var(--vp-c-text-3)' },
+  { tag: tags.comment, color: 'var(--cp-code-comment)' },
+  { tag: tags.string, color: 'var(--cp-code-string)' },
+  { tag: [tags.keyword, tags.standard(tags.variableName)], color: 'var(--cp-code-keyword)' },
+  { tag: [tags.number, tags.bool, tags.null], color: 'var(--cp-code-number)' },
+  { tag: tags.atom, color: 'var(--cp-code-atom)' },
+  { tag: [tags.special(tags.string), tags.literal], color: 'var(--cp-code-symbol)' },
+  { tag: [tags.bracket, tags.paren, tags.separator], color: 'var(--cp-code-bracket)' },
+  {
+    tag: [tags.propertyName, tags.definition(tags.variableName), tags.variableName],
+    color: 'var(--cp-code-fg)',
+  },
 ])
 
 const getSource = () => view?.state.doc.toString() ?? source.value

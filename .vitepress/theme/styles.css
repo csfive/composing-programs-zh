@@ -1,24 +1,208 @@
+:root {
+  --vp-font-family-base:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB',
+    'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --vp-font-family-mono:
+    ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC',
+    'Hiragino Sans GB', monospace;
+
+  --vp-c-bg: #fefefd;
+  --vp-c-bg-alt: #f8f7f5;
+  --vp-c-bg-soft: #f3f2ee;
+  --vp-c-bg-elv: #fefefd;
+
+  --vp-c-text-1: #24221f;
+  --vp-c-text-2: #5c5750;
+  --vp-c-text-3: #8a837a;
+
+  --vp-c-divider: rgba(36, 34, 31, 0.08);
+  --vp-c-gutter: rgba(36, 34, 31, 0.07);
+  --vp-c-border: rgba(36, 34, 31, 0.13);
+
+  --vp-c-brand-1: #c2511a;
+  --vp-c-brand-2: #a84312;
+  --vp-c-brand-3: #d96126;
+  --vp-c-brand-soft: rgba(194, 81, 26, 0.1);
+
+  --vp-code-block-bg: #f7f6f3;
+  --vp-code-bg: rgba(36, 34, 31, 0.055);
+  --vp-code-color: #2b2824;
+
+  --vp-nav-bg-color: rgba(254, 254, 253, 0.88);
+  --vp-sidebar-bg-color: #f8f7f5;
+
+  --cp-code-fg: #393a34;
+  --cp-code-comment: #a0ada0;
+  --cp-code-string: #b56959;
+  --cp-code-keyword: #1e754f;
+  --cp-code-number: #2f798a;
+  --cp-code-atom: #59873a;
+  --cp-code-symbol: #b07d48;
+  --cp-code-bracket: #999999;
+}
+
+.dark {
+  --vp-c-bg: #171614;
+  --vp-c-bg-alt: #131210;
+  --vp-c-bg-soft: #211f1c;
+  --vp-c-bg-elv: #1e1c1a;
+
+  --vp-c-text-1: #ebe7e0;
+  --vp-c-text-2: #a8a299;
+  --vp-c-text-3: #78726a;
+
+  --vp-c-divider: rgba(235, 231, 224, 0.08);
+  --vp-c-gutter: rgba(235, 231, 224, 0.07);
+  --vp-c-border: rgba(235, 231, 224, 0.13);
+
+  --vp-c-brand-1: #e07b47;
+  --vp-c-brand-2: #eb9162;
+  --vp-c-brand-3: #cc6937;
+  --vp-c-brand-soft: rgba(224, 123, 71, 0.14);
+
+  --vp-code-block-bg: #1e1c19;
+  --vp-code-bg: rgba(235, 231, 224, 0.08);
+  --vp-code-color: #e6e1d9;
+
+  --vp-nav-bg-color: rgba(23, 22, 20, 0.86);
+  --vp-sidebar-bg-color: #131210;
+
+  --cp-code-fg: #dbd7ca;
+  --cp-code-comment: #758575;
+  --cp-code-string: #c98a7d;
+  --cp-code-keyword: #4d9375;
+  --cp-code-number: #4c9a91;
+  --cp-code-atom: #80a665;
+  --cp-code-symbol: #bd976a;
+  --cp-code-bracket: #78746c;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(36, 34, 31, 0.18) transparent;
+}
+
+.dark {
+  scrollbar-color: rgba(235, 231, 224, 0.2) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(36, 34, 31, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(36, 34, 31, 0.32);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(235, 231, 224, 0.18);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(235, 231, 224, 0.32);
+}
+
 .VPSocialLinks.VPNavBarSocialLinks.social-links {
   margin-right: 0;
 }
 
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+.VPNavBar {
+  backdrop-filter: blur(10px);
 }
 
-::-webkit-scrollbar-track {
-  background: var(--vp-c-bg-soft);
+/* Long-form Chinese textbook reading rhythm */
+.vp-doc {
+  line-height: 1.82;
+  letter-spacing: 0.015em;
+  overflow-wrap: break-word;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--vp-c-divider);
+.vp-doc h1 {
+  font-size: 1.875rem;
+  line-height: 1.32;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.vp-doc h2 {
+  margin: 2.75rem 0 1rem;
+  padding-top: 1.5rem;
+  font-size: 1.375rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.vp-doc p {
+  margin: 1.15em 0;
+  line-height: 1.82;
+}
+
+.vp-doc li {
+  line-height: 1.82;
+}
+
+.vp-doc a:not(.header-anchor):not(.footnote-backref) {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--vp-c-brand-1) 42%, transparent);
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+.vp-doc a:not(.header-anchor):not(.footnote-backref):hover {
+  text-decoration-color: var(--vp-c-brand-1);
+}
+
+.vp-doc blockquote {
+  margin: 1.5rem 0;
+  border-left: 3px solid var(--vp-c-border);
+  padding: 2px 0 2px 16px;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc blockquote > p {
+  color: var(--vp-c-text-2);
+  line-height: 1.82;
+}
+
+.vp-doc :not(pre) > code {
   border-radius: 5px;
-  border: 2px solid var(--vp-c-bg-soft);
+  padding: 0.15em 0.38em;
+  font-size: 0.86em;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--vp-c-text-3);
+/* Unified hairline framing for code, Scheme interactive blocks, and Python Tutor */
+.vp-doc div[class*='language-'],
+.scheme-run-block {
+  border-top: 1px solid var(--vp-c-divider);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+@media (min-width: 640px) {
+  .vp-doc div[class*='language-'],
+  .scheme-run-block {
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 10px;
+  }
 }
 
 .cp-source-link {
@@ -41,15 +225,24 @@
 .pytutor-block {
   margin: 16px 0;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   background: #fff;
+}
+
+.dark .pytutor-block {
+  background: #1a1917;
 }
 
 .pytutor-block iframe {
   display: block;
   width: 100%;
   border: 0;
+}
+
+.dark .pytutor-block iframe {
+  filter: invert(0.91) hue-rotate(180deg);
+  opacity: 0.95;
 }
 
 .footnotes-sep {

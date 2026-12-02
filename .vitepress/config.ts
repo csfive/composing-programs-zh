@@ -68,7 +68,7 @@ export default defineConfig({
   },
 
   markdown: {
-    theme: { light: 'github-light', dark: 'github-dark' },
+    theme: { light: 'vitesse-light', dark: 'vitesse-dark' },
     math: true,
     image: {
       lazyLoading: true,
