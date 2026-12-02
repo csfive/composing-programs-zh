@@ -1,4 +1,5 @@
 ---
+title: Composing Programs (3rd Edition)
 source: https://composingprograms.com/3ed/
 sourceTitle: Introduction
 ---
