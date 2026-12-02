@@ -68,7 +68,7 @@ export default defineConfig({
   },
 
   markdown: {
-    theme: { light: 'vitesse-light', dark: 'vitesse-dark' },
+    theme: { light: 'github-light-default', dark: 'github-dark-default' },
     math: true,
     image: {
       lazyLoading: true,
@@ -152,7 +152,6 @@ function sidebarClassic(): DefaultTheme.SidebarItem[] {
     { text: '简介', link: '/' },
     {
       text: '第一章：使用函数构建抽象',
-      collapsed: false,
       items: [
         { text: '1.1 开始', link: '/1/1' },
         { text: '1.2 编程要素', link: '/1/2' },
@@ -165,7 +164,6 @@ function sidebarClassic(): DefaultTheme.SidebarItem[] {
     },
     {
       text: '第二章：使用数据构建抽象',
-      collapsed: true,
       items: [
         { text: '2.1 引言', link: '/2/1' },
         { text: '2.2 数据抽象', link: '/2/2' },
@@ -180,7 +178,6 @@ function sidebarClassic(): DefaultTheme.SidebarItem[] {
     },
     {
       text: '第三章：计算机程序的解释',
-      collapsed: true,
       items: [
         { text: '3.1 引言', link: '/3/1' },
         { text: '3.2 函数式编程', link: '/3/2' },
@@ -191,7 +188,6 @@ function sidebarClassic(): DefaultTheme.SidebarItem[] {
     },
     {
       text: '第四章：数据处理',
-      collapsed: true,
       items: [
         { text: '4.1 引言', link: '/4/1' },
         { text: '4.2 隐式序列', link: '/4/2' },
@@ -211,7 +207,6 @@ function sidebar3ed(): DefaultTheme.SidebarItem[] {
     { text: '第三版前言', link: '/3ed/' },
     {
       text: '第一章：函数',
-      collapsed: false,
       items: [
         { text: '1.1 开始', link: '/3ed/getting-started' },
         { text: '1.2 编程要素', link: '/3ed/elements-of-programming' },
@@ -225,7 +220,6 @@ function sidebar3ed(): DefaultTheme.SidebarItem[] {
     },
     {
       text: '第二章：数据',
-      collapsed: true,
       items: [
         { text: '2.1 引言', link: '/3ed/data' },
         { text: '2.2 序列', link: '/3ed/sequences' },
@@ -240,7 +234,6 @@ function sidebar3ed(): DefaultTheme.SidebarItem[] {
     },
     {
       text: '第三章：计算机程序的解释',
-      collapsed: true,
       items: [
         { text: '3.1 引言', link: '/3ed/interpreting-computer-programs' },
         { text: '3.2 函数式编程', link: '/3ed/functional-programming' },
@@ -248,7 +241,6 @@ function sidebar3ed(): DefaultTheme.SidebarItem[] {
     },
     {
       text: '附录',
-      collapsed: true,
       items: [
         { text: '增长阶', link: '/3ed/orders-of-growth' },
         { text: 'Gleam 函数与控制', link: '/3ed/gleam-functions-and-control' },
