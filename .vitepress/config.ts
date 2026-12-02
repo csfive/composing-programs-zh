@@ -9,7 +9,7 @@ export default defineConfig({
   title: 'CS Five',
   titleTemplate: ':title',
   lang: 'zh-Hans',
-  description: 'UCB CS61A 教材 Composing Programs（SICP Python 版）中文翻译，含经典版与 3ed',
+  description: 'UCB CS61A 教材 Composing Programs 中文翻译，含经典版与面向 AI 时代的第三版',
   lastUpdated: true,
   cleanUrls: true,
   srcDir: './sicp',
@@ -38,7 +38,7 @@ export default defineConfig({
       'meta',
       {
         property: 'og:description',
-        content: 'UCB CS61A 教材 Composing Programs（SICP Python 版）中文翻译，含经典版与 3ed',
+        content: 'UCB CS61A 教材 Composing Programs 中文翻译，含经典版与面向 AI 时代的第三版',
       },
     ],
     ['meta', { property: 'og:image', content: `${HOST}/og-image.png` }],

@@ -6,10 +6,10 @@ UCB CS61A 配套教材 [Composing Programs](https://www.composingprograms.com/) 
 
 仓库同时收录两个版本，可在站点顶部切换：
 
-- **经典版**（Python / Scheme / SQL）：完整 4 章 29 节，已完成中文翻译与校对。
-- **第三版 3ed**（Python / Gleam / SQL）：CS61A 新版教材，随原站持续更新，目前暂为英文原版，后续陆续翻译。
+- **经典版**（Python + Scheme + SQL）：完整 4 章 29 节，对应历年经典 CS61A 课程体系。
+- **第三版 3ed**（Python + Gleam + SQL）：对应 CS61A 自 2026 秋季起面向 AI 时代更新的新版教材——先打牢编程基础与抽象思想，再在此基础上结合 AI 工具编写、扩展和理解程序，随原站持续更新。
 
-项目持续维护中。如果你在阅读时发现错漏、误译或读起来别扭的地方，欢迎提 [issue](https://github.com/csfive/composing-programs-zh/issues) 或直接发起 PR，翻译约定与术语表见 [`TRANSLATION.md`](./TRANSLATION.md) 和 [`GLOSSARY.md`](./GLOSSARY.md)。
+项目目前处于长期维护与持续打磨中。如果你在阅读时发现错漏、误译或读起来别扭的地方，欢迎提交 [issue](https://github.com/csfive/composing-programs-zh/issues) 或直接发起 PR（翻译约定与术语见 [`TRANSLATION.md`](./TRANSLATION.md) 和 [`GLOSSARY.md`](./GLOSSARY.md)）。
 
 ## 贡献者
 
