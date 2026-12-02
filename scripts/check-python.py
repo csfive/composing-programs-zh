@@ -32,7 +32,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-DEFAULT_PATHS = ("sicp/1", "sicp/2", "sicp/3", "sicp/4")
+DEFAULT_PATHS = ("docs/classic/1", "docs/classic/2", "docs/classic/3", "docs/classic/4")
 
 BUILTIN_NAMES = frozenset(dir(builtins))
 
@@ -231,7 +231,7 @@ def collect_markdown_files(raw_paths: Iterable[str]) -> list[Path]:
 
 
 def _section_sort_key(path: Path) -> tuple[str, int, int, str]:
-    """Sort Classic chapter/section files naturally (e.g., sicp/1/2.md before sicp/2/1.md)."""
+    """Sort Classic chapter/section files naturally (e.g., docs/classic/1/2.md before docs/classic/2/1.md)."""
     parts = path.parts
     if len(parts) >= 3 and parts[-2].isdigit() and path.stem.isdigit():
         return ("classic", int(parts[-2]), int(path.stem), str(path))
@@ -961,7 +961,7 @@ def main(argv: list[str] | None = None) -> int:
         "paths",
         nargs="*",
         default=list(DEFAULT_PATHS),
-        help="Markdown files or directories to scan (default: sicp/1 sicp/2 sicp/3 sicp/4)",
+        help="Markdown files or directories to scan (default: docs/classic/1 docs/classic/2 docs/classic/3 docs/classic/4)",
     )
     parser.add_argument(
         "--static-only",

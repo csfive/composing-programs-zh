@@ -26,5 +26,5 @@
 - 中英文、行内代码之间加空格；中文标点用全角，引号统一使用「」。
 - **加粗标点置外**：中文标点一律放在 `**...**` 外侧（例如 `**函数**。正文…`，不要写成 `**函数。**正文…`），避免 CommonMark 解析失效导致星号裸露。
 - 保留原有的外部链接（链接文字可译为中文）、公式与章节标题层级；原文链接放在页面顶部的 YAML frontmatter（`source` / `sourceTitle`）中，由站点统一渲染。
-- 图片统一放在 `sicp/public/img/`，正文写作 `![中文说明](/img/文件名.png)`。
+- 图片统一放在 `docs/public/img/`（第三版放在 `docs/public/3ed/img/`），正文写作 `![中文说明](/img/文件名.png)`（第三版写作 `![中文说明](/3ed/img/文件名.png)`）。
 - Python Tutor 可视化块使用 ` ```py tutor `（可附 `step=<N>`、`cumulative=false` 等参数）；可交互运行的 Scheme 代码块使用 ` ```scheme run `，普通 Scheme 展示块使用 ` ```scheme `。

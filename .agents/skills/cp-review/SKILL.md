@@ -2,12 +2,12 @@
 name: cp-review
 description: >-
   Use when reviewing, proofreading, or polishing Chinese translations of Composing
-  Programs (sicp/<chapter>/<section>.md) against the English source and GLOSSARY.md.
+  Programs (docs/classic/<chapter>/<section>.md or docs/3ed/<section>/<slug>.md) against the English source and GLOSSARY.md.
 ---
 
 # Composing Programs 审校指南
 
-对照英文原文与仓库规范，审校或润色《Composing Programs》中文译文（经典版 `sicp/<chapter>/<section>.md` 与第三版 `sicp/3ed/<slug>.md`）。
+对照英文原文与仓库规范，审校或润色《Composing Programs》中文译文（经典版 `docs/classic/<chapter>/<section>.md` 与第三版 `docs/3ed/<section>/<slug>.md`）。
 
 ## 审校原则
 

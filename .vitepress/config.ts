@@ -12,7 +12,11 @@ export default defineConfig({
   description: 'UCB CS61A 教材 Composing Programs 中文翻译，含经典版与面向 AI 时代的第三版',
   lastUpdated: true,
   cleanUrls: true,
-  srcDir: './sicp',
+  srcDir: './docs',
+  rewrites: {
+    'classic/:chapter/:page.md': ':chapter/:page.md',
+    '3ed/:section/:page.md': '3ed/:page.md',
+  },
 
   head: [
     ['link', { rel: 'icon', href: '/logo.svg' }],
@@ -109,7 +113,7 @@ export default defineConfig({
     },
 
     editLink: {
-      pattern: 'https://github.com/csfive/composing-programs-zh/edit/main/sicp/:path',
+      pattern: 'https://github.com/csfive/composing-programs-zh/edit/main/docs/:path',
       text: '在 GitHub 上编辑此页面',
     },
 

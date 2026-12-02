@@ -2,12 +2,12 @@
 name: cp-translate
 description: >-
   Use when translating or re-translating chapters or sections of Composing Programs
-  (sicp/<chapter>/<section>.md) into Chinese for this repository.
+  (docs/classic/<chapter>/<section>.md or docs/3ed/<section>/<slug>.md) into Chinese for this repository.
 ---
 
 # Composing Programs 翻译指南
 
-为本仓库翻译或重译《Composing Programs》的章节正文，涵盖经典版（`sicp/<chapter>/<section>.md`）与第三版（`sicp/3ed/<slug>.md`）。
+为本仓库翻译或重译《Composing Programs》的章节正文，涵盖经典版（`docs/classic/<chapter>/<section>.md`）与第三版（`docs/3ed/<section>/<slug>.md`）。
 
 ## 风格定位
 
@@ -24,7 +24,7 @@ description: >-
 
 1. **只看英文原文，彻底脱离旧译文**
    - 直接从 `https://www.composingprograms.com/pages/<slug>.html`（或预处理提取出的英文原页 HTML）读取英文原文。
-   - 重译时**禁止阅读或基于旧 `sicp/<chapter>/<section>.md` 的中文正文改写**，从零按英文原页翻译，彻底摆脱旧句式、旧误译和旧结构包袱。
+   - 重译时**禁止阅读或基于旧 `docs/classic/<chapter>/<section>.md` 的中文正文改写**，从零按英文原页翻译，彻底摆脱旧句式、旧误译和旧结构包袱。
 
 2. **对齐术语与仓库约定**
    - 翻译前先读仓库根目录的 [GLOSSARY.md](../../../GLOSSARY.md) 和 [TRANSLATION.md](../../../TRANSLATION.md)。
@@ -40,7 +40,7 @@ description: >-
 
 4. **使用新版干净 Markdown 标记**
    - **Frontmatter 原文元信息**：文件顶部写 YAML frontmatter，包含 `source` 与 `sourceTitle` 字段，随后空一行接一级标题 `# <节号> <中文标题>`，**不要再写 `::: details INFO` 折叠块**。
-   - **图片路径**：经典版中的 `<img src="../img/<file>">` 统一写为 `![中文图注](/img/<file>)`（资源放在 `sicp/public/img/`）；第三版（`sicp/3ed/`）的图片放在 `sicp/public/3ed/img/`，正文写作 `![中文图注](/3ed/img/<file>)`。
+   - **图片路径**：经典版中的 `<img src="../img/<file>">` 统一写为 `![中文图注](/img/<file>)`（资源放在 `docs/public/img/`）；第三版（`docs/3ed/`）的图片放在 `docs/public/3ed/img/`，正文写作 `![中文图注](/3ed/img/<file>)`。
    - **Python Tutor 可视化块**：原页中的 `<div class="example" ...>` 代码块写为 ` ```py tutor `（若原 `data-step` 为正整数则加 `step=<N>`；需要隐藏历史帧时加 `cumulative=false`），**不要粘贴裸 `<iframe>` HTML**。
    - **Scheme 代码块**：默认 ` ```scheme ` 仅做语法高亮（适用于含 `<predicate>` 等占位符的语法模板或计算器交互记录）；原页 `<pre id="Coding-JS-...">` 中可实际运行的 Scheme 示例写为 ` ```scheme run `，**不再使用 `scheme off`**。
    - **代码块绝不手敲，统一 4 空格缩进**：直接从英文 HTML 同步代码块（只翻译注释与 docstring），禁止 Tab 与空格混用；标识符、变量名、函数名、大小写、`>>>` 输出及行内代码拼写逐字核对，并检查完整 Python 代码块的语法与缩进。
