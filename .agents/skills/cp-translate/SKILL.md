@@ -7,7 +7,7 @@ description: >-
 
 # Composing Programs 翻译指南
 
-为本仓库翻译或重译《Composing Programs》（`sicp/<chapter>/<section>.md`）的章节正文。
+为本仓库翻译或重译《Composing Programs》的章节正文，涵盖经典版（`sicp/<chapter>/<section>.md`）与第三版（`sicp/3ed/<slug>.md`）。
 
 ## 风格定位
 
@@ -22,9 +22,9 @@ description: >-
 
 ## 操作流程
 
-1. **获取并对照英文原文**
-   - 从目标章节顶部的 `::: details INFO` 来源链接（`https://www.composingprograms.com/pages/...`）读取英文原文。
-   - 重译时**务必以英文原文为准**，不要只在旧译文上做表面改写，以免沿袭旧误译或偏离原意。
+1. **只看英文原文，彻底脱离旧译文**
+   - 直接从 `https://www.composingprograms.com/pages/<slug>.html`（或预处理提取出的英文原页 HTML）读取英文原文。
+   - 重译时**禁止阅读或基于旧 `sicp/<chapter>/<section>.md` 的中文正文改写**，从零按英文原页翻译，彻底摆脱旧句式、旧误译和旧结构包袱。
 
 2. **对齐术语与仓库约定**
    - 翻译前先读仓库根目录的 [GLOSSARY.md](../../../GLOSSARY.md) 和 [TRANSLATION.md](../../../TRANSLATION.md)。
@@ -33,16 +33,22 @@ description: >-
 3. **通读后按小节翻译**
    - 先通读整节英文，理清全节的叙事线索和前后概念呼应，再逐个 `##` 小节翻译。
    - 根据中文表达习惯自然重组句式，保留原文的举例、转折、限定条件与教学节奏；不增删事实，不把「可能 / 通常」写成「一定 / 必然」。
+   - **高危逻辑逐词核对**：概念定义句、`and / or / not / only if / stronger than` 等逻辑限定、数字与小数点，以及函数 docstring 与代码实际行为必须严格一致，切忌把逻辑说反。
+   - **禁止擅自加粗「划重点」**：只保留英文原文确实存在的加粗/斜体强调（如小节引导词、术语定义），不要给正文普通短语乱加 `**...**`。
+   - **遵循已知代码勘误并使用脚注标注有意偏离**：如 `2.2` 用 `from math import gcd` 替代在 Python 3.9 中移除的 `from fractions import gcd`、`2.3.3` 完全数列表推导式输出为 `[1, 6, 28, 496]`，以及其它现代 Python 兼容性修复或原文明确勘误 / 输出不符之处，直接按勘误修订并使用 Markdown 脚注（`[^id]`）简明说明原因与原文写法；**若原文准确、仅修正普通翻译问题，不要添加脚注**。
    - 重要概念在本节首次出现时用全角括号附英文原词，如 `表达式（expression）`，后文只用中文；标题与「函数」「对象」等极常用词不括注。
 
-4. **保护站点结构与交互代码块**
-   - 完整保留 `::: details INFO` 来源块、标题层级、外部链接地址、图片路径、LaTeX 公式与 Python Tutor `iframe`（保留 `loading="lazy"` 与 `title` 属性）。
-   - 代码块（Python / Scheme）只翻译注释和 docstring；标识符、变量名、函数名、缩进以及 `>>>` 交互提示符后的输出逐字保留。
-   - 第三、四章的 ` ```scheme ` 块会被渲染为可交互运行块，` ```scheme off ` 则是纯展示代码块（见 `.vitepress/markdown/scheme-fence.js`），切勿改动 fence 标记。
-   - 章节引文译为中文并保留原作者署名；引文里的代码片段保持原样。
+4. **使用新版干净 Markdown 标记**
+   - **Frontmatter 原文元信息**：文件顶部写 YAML frontmatter，包含 `source` 与 `sourceTitle` 字段，随后空一行接一级标题 `# <节号> <中文标题>`，**不要再写 `::: details INFO` 折叠块**。
+   - **图片路径**：经典版中的 `<img src="../img/<file>">` 统一写为 `![中文图注](/img/<file>)`（资源放在 `sicp/public/img/`）；第三版（`sicp/3ed/`）的图片放在 `sicp/public/3ed/img/`，正文写作 `![中文图注](/3ed/img/<file>)`。
+   - **Python Tutor 可视化块**：原页中的 `<div class="example" ...>` 代码块写为 ` ```py tutor `（若原 `data-step` 为正整数则加 `step=<N>`；需要隐藏历史帧时加 `cumulative=false`），**不要粘贴裸 `<iframe>` HTML**。
+   - **Scheme 代码块**：默认 ` ```scheme ` 仅做语法高亮（适用于含 `<predicate>` 等占位符的语法模板或计算器交互记录）；原页 `<pre id="Coding-JS-...">` 中可实际运行的 Scheme 示例写为 ` ```scheme run `，**不再使用 `scheme off`**。
+   - **代码块绝不手敲，统一 4 空格缩进**：直接从英文 HTML 同步代码块（只翻译注释与 docstring），禁止 Tab 与空格混用；标识符、变量名、函数名、大小写、`>>>` 输出及行内代码拼写逐字核对，并检查完整 Python 代码块的语法与缩进。
+   - **加粗标点置外**：中文标点一律放在 `**...**` 外侧（例如 `**函数**。正文…`，不要写成 `**函数。**正文…`），避免 CommonMark 解析失效。
+   - 保留完整标题层级、外部链接地址与 LaTeX 公式；章节引文译为中文并保留原作者署名，引文里的代码片段保持原样。
 
-5. **通读自检与构建验证**
-   - 成稿后通读全文并对照英文原文，检查是否有漏译、误译、否定/因果/范围走样、术语不一致或中英文空格/标点疏漏。
+5. **收尾扫雷与构建验证**
+   - 成稿后通读全文并对照英文原文，检查是否有漏译、误译、残余未译英文段落、叠字漏字（如「将将」「和和」「信[息]」）、标题层级缺失（`##`）、LaTeX 公式里 `*` 被误写成 `_`、术语不一致或中英文空格/标点疏漏；不要私自塞入第三方博客链接译注。
    - 运行以下命令验证格式与构建：
      ```sh
      bun run format

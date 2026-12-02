@@ -1,0 +1,134 @@
+import footnotePlugin from 'markdown-it-footnote'
+import { createMarkdownRenderer } from 'vitepress'
+import { describe, expect, it } from 'vitest'
+import { buildPythonTutorUrl, parseTutorFlags, pytutorFencePlugin } from './pytutor-fence'
+import { schemeFencePlugin } from './scheme-fence'
+
+interface MockToken {
+  info: string
+  content: string
+}
+
+type MockFenceRule = (
+  tokens: MockToken[],
+  idx: number,
+  options: Record<string, unknown>,
+  env: Record<string, unknown>,
+  self: Record<string, unknown>,
+) => string
+
+function createMockMd() {
+  const defaultFence: MockFenceRule = (tokens, idx) =>
+    `DEFAULT:${tokens[idx].info}:${tokens[idx].content}`
+
+  const md = {
+    renderer: {
+      rules: {
+        fence: defaultFence,
+      },
+    },
+  }
+  return md
+}
+
+describe('schemeFencePlugin', () => {
+  it('leaves plain scheme blocks as default fences', () => {
+    const md = createMockMd()
+    schemeFencePlugin(md as never)
+    const out = md.renderer.rules.fence([{ info: 'scheme', content: '(+ 1 2)\n' }], 0, {}, {}, {})
+    expect(out).toBe('DEFAULT:scheme:(+ 1 2)\n')
+  })
+
+  it('renders scheme run blocks and increments page block index', () => {
+    const md = createMockMd()
+    schemeFencePlugin(md as never)
+    const env: Record<string, unknown> = {}
+
+    const first = md.renderer.rules.fence(
+      [{ info: 'scheme run', content: '(define x 1)\n' }],
+      0,
+      {},
+      env,
+      {},
+    )
+    const second = md.renderer.rules.fence(
+      [{ info: 'scheme run', content: '(+ x 2)\n' }],
+      0,
+      {},
+      env,
+      {},
+    )
+
+    expect(first).toBe(
+      '<ClientOnly><SchemeRunBlock :index="0" :code=\'"(define x 1)"\' /></ClientOnly>\n',
+    )
+    expect(second).toBe(
+      '<ClientOnly><SchemeRunBlock :index="1" :code=\'"(+ x 2)"\' /></ClientOnly>\n',
+    )
+  })
+})
+
+describe('pytutorFencePlugin', () => {
+  it('leaves plain python blocks as default fences', () => {
+    const md = createMockMd()
+    pytutorFencePlugin(md as never)
+    const out = md.renderer.rules.fence([{ info: 'py', content: 'x = 1\n' }], 0, {}, {}, {})
+    expect(out).toBe('DEFAULT:py:x = 1\n')
+  })
+
+  it('parses flags and normalizes negative steps', () => {
+    expect(parseTutorFlags(['tutor', 'step=3', 'cumulative=false', 'height=500'], 'x = 1')).toEqual(
+      {
+        step: 3,
+        cumulative: false,
+        height: 500,
+      },
+    )
+    expect(parseTutorFlags(['tutor', 'step=-1'], 'x = 1')).toEqual({
+      step: 0,
+      cumulative: true,
+      height: 380,
+    })
+  })
+
+  it('builds a valid Python Tutor URL', () => {
+    const url = buildPythonTutorUrl({ code: "print('hi')", step: -1, cumulative: false })
+    expect(url).toContain('curInstr=0')
+    expect(url).toContain('cumulative=false')
+    expect(url).toContain(encodeURIComponent("print('hi')"))
+  })
+
+  it('renders PythonTutorBlock and escapes single quotes', () => {
+    const md = createMockMd()
+    pytutorFencePlugin(md as never)
+    const out = md.renderer.rules.fence(
+      [{ info: 'py tutor step=2 cumulative=false height=500', content: "s = 'hi'\n" }],
+      0,
+      {},
+      {},
+      {},
+    )
+    expect(out).toBe(
+      '<ClientOnly><PythonTutorBlock :code=\'"s = &#39;hi&#39;"\' :step="2" :height="500" :cumulative="false" /></ClientOnly>\n',
+    )
+  })
+})
+
+describe('markdown-it-footnote', () => {
+  it('renders footnote references and definitions', async () => {
+    const md = await createMarkdownRenderer('.', {
+      config(instance) {
+        instance.use(footnotePlugin)
+      },
+    })
+
+    const html = md.render('正文示例[^1]。\n\n[^1]: 此处说明与英文原版的差异。\n')
+
+    expect(html).toContain('<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>')
+    expect(html).toContain('<hr class="footnotes-sep">')
+    expect(html).toContain('<section class="footnotes">')
+    expect(html).toContain('<li id="fn1" class="footnote-item">')
+    expect(html).toContain('此处说明与英文原版的差异。')
+    expect(html).toContain('<a href="#fnref1" class="footnote-backref">')
+  })
+})

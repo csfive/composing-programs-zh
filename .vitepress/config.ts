@@ -1,12 +1,16 @@
-import { schemeFencePlugin } from './markdown/scheme-fence.js'
+import footnotePlugin from 'markdown-it-footnote'
+import { defineConfig, type DefaultTheme } from 'vitepress'
+import { pytutorFencePlugin } from './markdown/pytutor-fence'
+import { schemeFencePlugin } from './markdown/scheme-fence'
 
 const HOST = 'https://composingprograms.netlify.app'
 
-export default {
+export default defineConfig({
   title: 'CS Five',
   titleTemplate: ':title',
   lang: 'zh-Hans',
-  description: 'SICP Python 版，CS61A 教材中文翻译',
+  description:
+    'SICP Python 版，伯克利 CS61A 教材《Composing Programs》经典版与第三版（3ed）中文翻译',
   lastUpdated: true,
   cleanUrls: true,
   srcDir: './sicp',
@@ -18,21 +22,21 @@ export default {
       {
         defer: '',
         src: 'https://a.mancuoj.me/script.js',
-        'data-website-id': 'e0195d42-d8e6-4770-a03e-4a6534773318',
+        'data-website-id': 'e0195d42-7171-4c22-a03e-4a6534773318',
       },
     ],
     [
       'meta',
       {
         name: 'keywords',
-        content: 'SICP, Python, CS61A, Composing Programs, 中文, 翻译',
+        content: 'SICP, Python, Gleam, CS61A, Composing Programs, 3ed, 中文, 翻译',
       },
     ],
     [
       'meta',
       {
         name: 'description',
-        content: 'Composing Programs, SICP Python, CS61A Textbook 教材中文翻译版本',
+        content: '伯克利 CS61A 教材《Composing Programs》中文译本，含经典版与第三版（3ed）',
       },
     ],
     ['meta', { name: 'author', content: 'CS Five' }],
@@ -43,7 +47,7 @@ export default {
       {
         property: 'og:description',
         content:
-          '伯克利 CS61A 教材《Composing Programs》（SICP 的 Python 版本）的中文译本，全书 4 章 29 节。',
+          '伯克利 CS61A 教材《Composing Programs》（SICP 的 Python 版本）中文译本，收录经典完整版（Python + Scheme + SQL）与面向 AI 时代的第三版 3ed（Python + Gleam + SQL）。',
       },
     ],
     ['meta', { property: 'og:image', content: `${HOST}/og-image.png` }],
@@ -75,6 +79,8 @@ export default {
       lazyLoading: true,
     },
     config(md) {
+      md.use(footnotePlugin)
+      pytutorFencePlugin(md)
       schemeFencePlugin(md)
     },
   },
@@ -104,7 +110,14 @@ export default {
   },
 
   themeConfig: {
-    sidebar: { '/': sidebar() },
+    nav: [
+      { text: '经典版', link: '/', activeMatch: '^/(?!3ed(?:/|$))' },
+      { text: '第三版（3ed）', link: '/3ed/', activeMatch: '^/3ed(?:/|$)' },
+    ],
+    sidebar: {
+      '/3ed/': sidebar3ed(),
+      '/': sidebarClassic(),
+    },
     search: { provider: 'local' },
     socialLinks: [{ icon: 'github', link: 'https://github.com/csfive/composing-programs-zh' }],
 
@@ -147,9 +160,9 @@ export default {
     lightModeSwitchTitle: '切换到浅色模式',
     darkModeSwitchTitle: '切换到深色模式',
   },
-}
+})
 
-function sidebar() {
+function sidebarClassic(): DefaultTheme.SidebarItem[] {
   return [
     { text: '简介', link: '/' },
     {
@@ -203,6 +216,59 @@ function sidebar() {
         { text: '4.6 分布式计算', link: '/4/6' },
         { text: '4.7 分布式数据处理', link: '/4/7' },
         { text: '4.8 并行计算', link: '/4/8' },
+      ],
+    },
+  ]
+}
+
+function sidebar3ed(): DefaultTheme.SidebarItem[] {
+  return [
+    { text: '第三版前言', link: '/3ed/' },
+    {
+      text: '第一章：函数',
+      collapsed: false,
+      items: [
+        { text: '1.1 开始', link: '/3ed/getting-started' },
+        { text: '1.2 编程要素', link: '/3ed/elements-of-programming' },
+        { text: '1.3 定义新的函数', link: '/3ed/defining-new-functions' },
+        { text: '1.4 设计函数', link: '/3ed/designing-functions' },
+        { text: '1.5 控制', link: '/3ed/control' },
+        { text: '1.6 高阶函数', link: '/3ed/higher-order-functions' },
+        { text: '1.7 递归函数', link: '/3ed/recursive-functions' },
+        { text: '函数参考', link: '/3ed/functions' },
+      ],
+    },
+    {
+      text: '第二章：数据',
+      collapsed: true,
+      items: [
+        { text: '2.1 引言', link: '/3ed/data' },
+        { text: '2.2 序列', link: '/3ed/sequences' },
+        { text: '2.3 复合数据', link: '/3ed/compound-data' },
+        { text: '2.4 可变数据', link: '/3ed/mutable-data' },
+        { text: '2.5 面向对象编程', link: '/3ed/object-oriented-programming' },
+        { text: '2.6 实现类和对象', link: '/3ed/implementing-classes-and-objects' },
+        { text: '2.7 对象抽象', link: '/3ed/object-abstraction' },
+        { text: '2.8 惰性求值', link: '/3ed/lazy-evaluation' },
+        { text: '2.9 效率', link: '/3ed/efficiency' },
+      ],
+    },
+    {
+      text: '第三章：计算机程序的解释',
+      collapsed: true,
+      items: [
+        { text: '3.1 引言', link: '/3ed/interpreting-computer-programs' },
+        { text: '3.2 函数式编程', link: '/3ed/functional-programming' },
+      ],
+    },
+    {
+      text: '附录',
+      collapsed: true,
+      items: [
+        { text: '增长阶', link: '/3ed/orders-of-growth' },
+        { text: 'Gleam 函数与控制', link: '/3ed/gleam-functions-and-control' },
+        { text: 'Gleam 数据类型', link: '/3ed/gleam-lists-and-data' },
+        { text: '示例', link: '/3ed/examples' },
       ],
     },
   ]

@@ -1,4 +1,4 @@
-import { useData, useRoute } from 'vitepress'
+import { useData, useRoute, type Theme } from 'vitepress'
 import giscusTalk from 'vitepress-plugin-comment-with-giscus'
 import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
@@ -9,18 +9,22 @@ import {
 import '@nolebase/vitepress-plugin-enhanced-readabilities/client/style.css'
 import './styles.css'
 import './scheme.css'
+import PythonTutorBlock from './components/PythonTutorBlock.vue'
 import SchemeRunBlock from './components/SchemeRunBlock.vue'
+import SourceLink from './components/SourceLink.vue'
 
-export default {
-  ...DefaultTheme,
+const theme: Theme = {
+  extends: DefaultTheme,
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
+      'doc-before': () => h(SourceLink),
       'nav-bar-content-after': () => h(NolebaseEnhancedReadabilitiesMenu),
       'nav-screen-content-after': () => h(NolebaseEnhancedReadabilitiesScreenMenu),
     })
   },
   enhanceApp(ctx) {
-    DefaultTheme.enhanceApp(ctx)
+    DefaultTheme.enhanceApp?.(ctx)
+    ctx.app.component('PythonTutorBlock', PythonTutorBlock)
     ctx.app.component('SchemeRunBlock', SchemeRunBlock)
   },
   setup() {
@@ -42,3 +46,5 @@ export default {
     )
   },
 }
+
+export default theme

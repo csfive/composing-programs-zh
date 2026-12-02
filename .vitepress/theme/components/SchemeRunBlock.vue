@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { EditorView, keymap } from '@codemirror/view'
 import { EditorState, Compartment } from '@codemirror/state'
@@ -7,22 +7,23 @@ import { HighlightStyle, StreamLanguage, syntaxHighlighting } from '@codemirror/
 import { tags } from '@lezer/highlight'
 import { scheme } from '@codemirror/legacy-modes/mode/scheme'
 import { useSchemePageSession } from '../composables/useSchemePageSession'
+import type { SchemeBlockHandle } from '../../scheme/session'
 
-const props = defineProps({
-  index: { type: Number, required: true },
-  code: { type: String, required: true },
-})
+const props = defineProps<{
+  index: number
+  code: string
+}>()
 
 const session = useSchemePageSession()
 
-const editorHost = ref(null)
+const editorHost = ref<HTMLElement | null>(null)
 const source = ref(props.code)
 const output = ref('')
 const outputError = ref(false)
 const running = ref(false)
 const focused = ref(false)
 
-let view = null
+let view: EditorView | null = null
 const readOnly = new Compartment()
 
 const highlightStyle = HighlightStyle.define([
@@ -38,18 +39,18 @@ const highlightStyle = HighlightStyle.define([
 ])
 
 const getSource = () => view?.state.doc.toString() ?? source.value
-const setOutput = (text, isError = false) => {
+const setOutput = (text: string, isError = false) => {
   output.value = text
   outputError.value = isError
 }
-const setRunning = (value) => {
+const setRunning = (value: boolean) => {
   running.value = value
 }
-const setEditable = (editable) => {
+const setEditable = (editable: boolean) => {
   view?.dispatch({ effects: readOnly.reconfigure(EditorState.readOnly.of(!editable)) })
 }
 
-const handle = { index: props.index, getSource, setOutput, setRunning }
+const handle: SchemeBlockHandle = { index: props.index, getSource, setOutput, setRunning }
 
 const editorExtensions = () => [
   keymap.of([...defaultKeymap]),

@@ -20,3 +20,88 @@
 ::-webkit-scrollbar-thumb:hover {
   background: var(--vp-c-text-3);
 }
+
+.cp-source-link {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+}
+
+.cp-source-link a {
+  color: var(--vp-c-text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+.cp-source-link a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.pytutor-block {
+  margin: 16px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.pytutor-block iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.footnotes-sep {
+  margin: 40px 0 16px;
+  border: none;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.footnotes {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+.footnotes ol {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.footnotes li {
+  margin: 6px 0;
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 16px);
+}
+
+.footnotes li p {
+  margin: 4px 0;
+}
+
+.footnote-ref {
+  line-height: 0;
+}
+
+.footnote-ref a {
+  padding: 0 2px;
+  font-size: 0.78em;
+  font-weight: 500;
+  text-decoration: none;
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 16px);
+}
+
+.footnote-ref a:hover {
+  text-decoration: underline;
+}
+
+.footnote-backref {
+  margin-left: 4px;
+  font-size: 0.85em;
+  color: var(--vp-c-text-3);
+  text-decoration: none;
+}
+
+.footnote-backref:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
