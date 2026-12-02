@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'bun:test'
 import type { SchemeSession } from './eval'
 import { SchemeSessionRegistry, type SchemeBlockHandle } from './session'
 
@@ -93,7 +93,8 @@ describe('SchemeSessionRegistry', () => {
 
     registry.scheduleBootstrap('/p')
     registry.scheduleBootstrap('/p')
-    await vi.runAllTimersAsync()
+    vi.runAllTimers()
+    await Promise.resolve()
 
     expect(calls.reset).toBe(1)
   })

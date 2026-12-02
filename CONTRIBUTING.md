@@ -28,7 +28,7 @@ bun run test         # 单元测试
 ## 修改站点与组件
 
 - 站点代码在 `.vitepress/`；第三、四章的 Scheme 交互块见 `.vitepress/scheme` 和 `.vitepress/theme/components/SchemeRunBlock.vue`。
-- 新增或修改逻辑时，请补上 `vitest` 测试（`*.test.ts`），不要降低现有覆盖。
+- 新增或修改逻辑时，请补上 `bun test` 测试（`*.test.ts`），不要降低现有覆盖。
 
 ## 提交信息
 

@@ -1,6 +1,6 @@
 import footnotePlugin from 'markdown-it-footnote'
 import { createMarkdownRenderer } from 'vitepress'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { buildPythonTutorUrl, parseTutorFlags, pytutorFencePlugin } from './pytutor-fence'
 import { schemeFencePlugin } from './scheme-fence'
 
