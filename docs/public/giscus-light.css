@@ -13,17 +13,17 @@ main {
   --color-btn-selected-bg: #f4f4f5;
 
   --color-btn-primary-text: #ffffff;
-  --color-btn-primary-bg: #18181b;
-  --color-btn-primary-border: #18181b;
+  --color-btn-primary-bg: #c05b4d;
+  --color-btn-primary-border: #c05b4d;
   --color-btn-primary-shadow: none;
   --color-btn-primary-inset-shadow: none;
-  --color-btn-primary-hover-bg: #27272a;
-  --color-btn-primary-hover-border: #27272a;
-  --color-btn-primary-selected-bg: #09090b;
+  --color-btn-primary-hover-bg: #a5473a;
+  --color-btn-primary-hover-border: #a5473a;
+  --color-btn-primary-selected-bg: #953e32;
   --color-btn-primary-selected-shadow: none;
   --color-btn-primary-disabled-text: rgba(255, 255, 255, 0.72);
-  --color-btn-primary-disabled-bg: #a1a1aa;
-  --color-btn-primary-disabled-border: #a1a1aa;
+  --color-btn-primary-disabled-bg: rgba(192, 91, 77, 0.5);
+  --color-btn-primary-disabled-border: transparent;
 
   --color-action-list-item-default-hover-bg: #f4f4f5;
   --color-segmented-control-bg: #f4f4f5;

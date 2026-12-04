@@ -12,17 +12,17 @@ main {
   --color-btn-active-border: rgba(255, 255, 255, 0.2);
   --color-btn-selected-bg: #27272a;
 
-  --color-btn-primary-text: #18181b;
-  --color-btn-primary-bg: #f4f4f5;
-  --color-btn-primary-border: #f4f4f5;
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #c05b4d;
+  --color-btn-primary-border: #c05b4d;
   --color-btn-primary-shadow: none;
   --color-btn-primary-inset-shadow: none;
-  --color-btn-primary-hover-bg: #e4e4e7;
-  --color-btn-primary-hover-border: #e4e4e7;
-  --color-btn-primary-selected-bg: #d4d4d8;
+  --color-btn-primary-hover-bg: #b34f41;
+  --color-btn-primary-hover-border: #b34f41;
+  --color-btn-primary-selected-bg: #a5473a;
   --color-btn-primary-selected-shadow: none;
-  --color-btn-primary-disabled-text: rgba(24, 24, 27, 0.55);
-  --color-btn-primary-disabled-bg: rgba(244, 244, 245, 0.45);
+  --color-btn-primary-disabled-text: rgba(255, 255, 255, 0.55);
+  --color-btn-primary-disabled-bg: rgba(192, 91, 77, 0.45);
   --color-btn-primary-disabled-border: transparent;
 
   --color-action-list-item-default-hover-bg: #27272a;
