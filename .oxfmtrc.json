@@ -5,5 +5,5 @@
   "trailingComma": "all",
   "printWidth": 100,
   "sortPackageJson": false,
-  "ignorePatterns": []
+  "ignorePatterns": [".vitepress/theme/fonts/**"]
 }
