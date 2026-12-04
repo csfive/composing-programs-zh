@@ -30,9 +30,9 @@ description: >-
    - 清理无实义填充词、叠字漏字（如「将将」「和和」）、错别字与生硬语序，同时保留 John DeNero 温和、清晰、面向初学者的教材语气，避免端腔或油滑口语。
 
 4. **代码块、排版与站点结构完整性**
-   - 检查新版文档元信息与交互块约定：顶部为包含 `source` 与 `sourceTitle` 的 YAML frontmatter（不含 `::: details INFO`）；图片路径经典版使用 `/img/<filename>`、第三版使用 `/3ed/img/<filename>`；Python Tutor 可视化块使用 ` ```py tutor `（无裸 `<iframe>` HTML）；可运行 Scheme 块使用 ` ```scheme run `（且内部不含 `<predicate>` 等语法占位符），静态 Scheme 代码使用 ` ```scheme `（无 `scheme off`）。
+   - 检查新版文档元信息与交互块约定：顶部为包含 `source` 与 `sourceTitle` 的 YAML frontmatter（不含 `::: details INFO`）；图片路径经典版使用 `/img/<filename>`、第三版使用 `/3ed/img/<filename>`；普通 Python 代码块统一使用 ` ```python `（无 `py`），语法模板与纯文本使用 ` ```text `（无裸围栏）；Python Tutor 可视化块使用 ` ```py tutor `（无裸 `<iframe>` HTML）；可运行 Scheme 块使用 ` ```scheme run `（且内部不含 `<predicate>` 等语法占位符），静态 Scheme 代码使用 ` ```scheme `（无 `scheme off`）。
    - 检查 Python 代码缩进（统一 4 空格、无 Tab）、行内代码与标识符拼写（如大小写、冒号、点号）以及 LaTeX 公式（如 `*` 误写为 `_`）。
-   - 清理非原文原有的滥用加粗（`**划重点**`），不留私自添加的第三方博客译注链接。
+   - 清理中文正文残留的斜体（`*...*` / `_..._`）：首次定义术语改为 `**粗体**`，重读修饰词直接去掉斜体，英文书名改用《》或正体括注，章节交叉引用改用「」；同时清理非原文原有的滥用加粗（`**划重点**`），不留私自添加的第三方博客译注链接。
    - 检查加粗标点位置：中文标点一律放在 `**...**` 外侧（例如 `**函数**。正文…`，不要写成 `**函数。**正文…`），修复因标点内置导致的 CommonMark 破损加粗。
    - 核对中英文与行内代码间的空格、全角标点、引号「」、书名号《》、`##` 小节标题层级及外部链接是否完整。
 
