@@ -70,6 +70,7 @@ export default defineConfig({
 
   markdown: {
     theme: { light: 'vitesse-light', dark: 'vitesse-dark' },
+    languageAlias: { logic: 'scheme' },
     math: true,
     image: {
       lazyLoading: true,

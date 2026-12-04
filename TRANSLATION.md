@@ -28,4 +28,4 @@
 - **禁用斜体**：中文正文不使用斜体（`*...*` / `_..._`）。英文原文中的斜体按语义转换：首次引入的核心术语改用 `**粗体**`，重读修饰词去掉斜体靠中文语序表达，英文书名用《》（外文原名正体括注），章节交叉引用用「」。
 - 保留原有的外部链接（链接文字可译为中文）、公式与章节标题层级；原文链接放在页面顶部的 YAML frontmatter（`source` / `sourceTitle`）中，由站点统一渲染。
 - 图片统一放在 `docs/public/img/`（第三版放在 `docs/public/3ed/img/`），正文写作 `![中文说明](/img/文件名.png)`（第三版写作 `![中文说明](/3ed/img/文件名.png)`）。
-- **代码块语言标记**：普通 Python 代码块统一使用 ` ```python `（不要混用 `py`），Python Tutor 可视化块使用 ` ```py tutor `（可附 `step=<N>`、`cumulative=false` 等参数）；可交互运行的 Scheme 代码块使用 ` ```scheme run `，普通 Scheme 展示块使用 ` ```scheme `；语法模板与纯文本输出统一使用 ` ```text `（不要留空裸围栏）。
+- **代码块语言标记**：普通 Python 代码块统一使用 ` ```python `（不要混用 `py`），Python Tutor 可视化块使用 ` ```py tutor `（可附 `step=<N>`、`cumulative=false` 等参数）；可交互运行的 Scheme 代码块使用 ` ```scheme run `，普通 Scheme 展示块使用 ` ```scheme `，第 4 章 `logic` 查询语言块使用 ` ```logic `；语法模板与纯文本输出统一使用 ` ```text `（不要留空裸围栏）。
