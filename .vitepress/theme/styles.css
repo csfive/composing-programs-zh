@@ -10,7 +10,7 @@
   --vp-c-text-1: #18181b;
 
   --vp-layout-max-width: 1440px;
-  --vp-sidebar-width: 260px;
+  --vp-sidebar-width: 244px;
 
   --vp-sidebar-bg-color: var(--vp-c-bg);
   --vp-nav-bg-color: color-mix(in srgb, var(--vp-c-bg) 88%, transparent);
@@ -936,7 +936,7 @@
   .Layout .VPSidebar {
     top: var(--vp-nav-height);
     height: calc(100vh - var(--vp-nav-height));
-    padding: 28px 12px 64px 16px;
+    padding: 32px 14px 64px 16px;
     border-right: 1px solid var(--vp-c-divider);
     background-color: var(--vp-c-bg);
     scrollbar-gutter: stable;
@@ -992,12 +992,12 @@
 
   .Layout .VPSidebar .group + .group {
     border-top: none;
-    padding-top: 18px;
+    padding-top: 24px;
   }
 
   .Layout .VPSidebar .group:first-child + .group {
-    margin-top: 10px;
-    padding-top: 14px;
+    margin-top: 12px;
+    padding-top: 18px;
     border-top: 1px solid var(--vp-c-divider);
   }
 
@@ -1006,7 +1006,7 @@
   }
 
   .Layout .VPSidebar .VPSidebarItem.level-0:not(.is-link) > .item > .text {
-    padding: 0 10px 8px;
+    padding: 0 12px 10px;
     font-size: 14px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -1016,8 +1016,8 @@
 
   .Layout .VPSidebar .VPSidebarItem.level-1 > .item > .link,
   .Layout .VPSidebar .VPSidebarItem.level-0.is-link > .item > .link {
-    padding: 5.5px 10px;
-    margin: 1px 0;
+    padding: 6.5px 12px;
+    margin: 2px 0;
     border-radius: 7px;
     transition:
       background-color 0.15s ease,
@@ -1028,7 +1028,7 @@
   .Layout .VPSidebar .VPSidebarItem.level-0.is-link > .item > .link > .text {
     padding: 0;
     font-size: 13.5px;
-    line-height: 1.4;
+    line-height: 1.45;
     font-weight: 400;
     color: var(--vp-c-text-2);
   }
@@ -1078,33 +1078,33 @@
 
 @media (min-width: 1280px) {
   .Layout .VPDoc {
-    padding: 36px 24px 0;
+    padding: 36px 20px 0;
   }
 
   .Layout .VPDoc > .container > .content {
     flex: 1 1 auto;
     min-width: 0;
-    padding: 0 40px 112px;
+    padding: 0 28px 112px;
   }
 
   .Layout .VPDoc.has-aside .content-container {
-    max-width: 740px;
+    max-width: 780px;
     margin: 0 auto;
   }
 
   .Layout .VPDoc .aside {
-    flex: 0 0 248px;
-    max-width: 248px;
-    padding-left: 16px;
+    flex: 0 0 204px;
+    max-width: 204px;
+    padding-left: 0;
   }
 
   .Layout .VPDoc .aside-container {
     padding-top: calc(var(--vp-nav-height) + 36px);
-    width: 224px;
+    width: 184px;
   }
 
   .Layout .VPDoc .aside-curtain {
-    width: 224px;
+    width: 184px;
   }
 
   .Layout .VPDocAsideOutline > .content {
