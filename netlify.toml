@@ -4,3 +4,8 @@ command = "bun run build"
 
 [build.environment]
 BUN_VERSION = "1.4.5"
+
+[[headers]]
+for = "/giscus-*.css"
+[headers.values]
+Access-Control-Allow-Origin = "*"

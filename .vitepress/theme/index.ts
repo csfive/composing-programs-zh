@@ -36,6 +36,8 @@ const theme: Theme = {
         categoryId: 'DIC_kwDOI7ryQ84CWSPL',
         mapping: 'title',
         strict: '1',
+        lightTheme: 'https://composingprograms.netlify.app/giscus-light.css',
+        darkTheme: 'https://composingprograms.netlify.app/giscus-dark.css',
       },
       {
         frontmatter,

@@ -1,0 +1,51 @@
+@import url('https://giscus.app/themes/transparent_dark.css');
+
+main {
+  --color-btn-text: rgba(255, 255, 245, 0.88);
+  --color-btn-bg: #1d1d20;
+  --color-btn-border: rgba(255, 255, 255, 0.12);
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #27272a;
+  --color-btn-hover-border: rgba(255, 255, 255, 0.2);
+  --color-btn-active-bg: #2e2e32;
+  --color-btn-active-border: rgba(255, 255, 255, 0.2);
+  --color-btn-selected-bg: #27272a;
+
+  --color-btn-primary-text: #18181b;
+  --color-btn-primary-bg: #f4f4f5;
+  --color-btn-primary-border: #f4f4f5;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #e4e4e7;
+  --color-btn-primary-hover-border: #e4e4e7;
+  --color-btn-primary-selected-bg: #d4d4d8;
+  --color-btn-primary-selected-shadow: none;
+  --color-btn-primary-disabled-text: rgba(24, 24, 27, 0.55);
+  --color-btn-primary-disabled-bg: rgba(244, 244, 245, 0.45);
+  --color-btn-primary-disabled-border: transparent;
+
+  --color-action-list-item-default-hover-bg: #27272a;
+  --color-segmented-control-bg: #101012;
+  --color-segmented-control-button-bg: #1d1d20;
+  --color-segmented-control-button-selected-border: rgba(255, 255, 255, 0.2);
+
+  --color-fg-default: rgba(255, 255, 245, 0.88);
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #71717a;
+  --color-canvas-default: transparent;
+  --color-canvas-overlay: #1d1d20;
+  --color-canvas-inset: #101012;
+  --color-canvas-subtle: #18181b;
+  --color-border-default: rgba(255, 255, 255, 0.12);
+  --color-border-muted: rgba(255, 255, 255, 0.08);
+  --color-neutral-muted: rgba(255, 255, 255, 0.08);
+
+  --color-accent-fg: #e08275;
+  --color-accent-emphasis: #e08275;
+  --color-accent-muted: rgba(224, 130, 117, 0.4);
+  --color-accent-subtle: rgba(224, 130, 117, 0.14);
+
+  --color-social-reaction-bg-hover: #27272a;
+  --color-social-reaction-bg-reacted-hover: rgba(224, 130, 117, 0.2);
+}
