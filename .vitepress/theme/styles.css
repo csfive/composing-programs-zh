@@ -688,6 +688,10 @@
   border-top: none;
 }
 
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+
 .vp-doc h3 {
   margin: 2.25rem 0 0.85rem;
   font-family: var(--vp-font-family-base);
