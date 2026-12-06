@@ -113,9 +113,12 @@ const codeLines = computed<PyToken[][]>(() => {
   return raw.split('\n').map((line) => tokenizePythonLine(line))
 })
 
-const paneMaxHeightStyle = computed(() => ({
-  '--pytutor-pane-max-h': `${Math.max(340, props.height)}px`,
-}))
+const exceptionDisplayMessage = computed(() => {
+  const exc = currentStep.value?.exception
+  if (!exc) return ''
+  const prefix = `${exc.type}: `
+  return exc.message.startsWith(prefix) ? exc.message.slice(prefix.length) : exc.message
+})
 
 const stepPillText = computed(() => {
   if (totalSteps.value > 0) {
@@ -450,23 +453,26 @@ function scheduleArrowUpdate(): void {
   })
 }
 
-function scrollActiveCodeLineIntoView(): void {
-  const container = codeScrollEl.value
+function scrollChildIntoContainer(
+  container: HTMLElement | null,
+  selector: string,
+  margin: number,
+): void {
   if (!container) return
-  const activeEl = container.querySelector<HTMLElement>(
-    '.pytutor-code-line--current, .pytutor-code-line--error',
-  )
-  if (!activeEl) return
+  const target = container.querySelector<HTMLElement>(selector)
+  if (!target) return
 
-  const top = activeEl.offsetTop
-  const bottom = top + activeEl.offsetHeight
+  const cRect = container.getBoundingClientRect()
+  const tRect = target.getBoundingClientRect()
+  const elTop = tRect.top - cRect.top + container.scrollTop
+  const elBottom = elTop + tRect.height
   const viewTop = container.scrollTop
   const viewBottom = viewTop + container.clientHeight
 
-  if (top < viewTop + 12) {
-    container.scrollTop = Math.max(0, top - 24)
-  } else if (bottom > viewBottom - 12) {
-    container.scrollTop = bottom - container.clientHeight + 24
+  if (elTop < viewTop + margin) {
+    container.scrollTop = Math.max(0, elTop - margin)
+  } else if (elBottom > viewBottom - margin) {
+    container.scrollTop = Math.min(elTop - margin, elBottom - container.clientHeight + margin)
   }
 }
 
@@ -475,7 +481,14 @@ function goToStep(next: number): void {
   const clamped = clampStepIndex(next, totalSteps.value)
   if (clamped === stepIndex.value) return
   stepIndex.value = clamped
-  void nextTick().then(scrollActiveCodeLineIntoView)
+  void nextTick().then(() => {
+    scrollChildIntoContainer(
+      codeScrollEl.value,
+      '.pytutor-code-line--current, .pytutor-code-line--error',
+      24,
+    )
+    scrollChildIntoContainer(diagramScrollEl.value, '.pytutor-frame-card--highlighted', 16)
+  })
 }
 
 function onScrubberInput(event: Event): void {
@@ -572,10 +585,9 @@ onUnmounted(() => {
 
 <template>
   <div class="pytutor-block pytutor-card" tabindex="0" @keydown="onRootKeydown">
-    <div class="pytutor-bar">
+    <div class="pytutor-block__bar">
       <div class="pytutor-bar__left">
-        <span class="pytutor-bar__label">环境图</span>
-        <span v-if="!showFallbackIframe" class="pytutor-step-pill">{{ stepPillText }}</span>
+        <span class="pytutor-block__label">环境图</span>
         <span v-if="!cumulative" class="pytutor-mode-tag">仅活跃帧</span>
       </div>
       <a class="pytutor-block__open" :href="viewUrl" target="_blank" rel="noreferrer">
@@ -594,285 +606,52 @@ onUnmounted(() => {
     />
 
     <template v-else>
-      <div class="pytutor-body" :style="paneMaxHeightStyle">
-        <div class="pytutor-code-pane">
-          <div ref="codeScrollEl" class="pytutor-code-scroll">
-            <div class="pytutor-code-lines">
-              <div
-                v-for="(tokens, idx) in codeLines"
-                :key="idx"
-                class="pytutor-code-line"
-                :class="{
-                  'pytutor-code-line--current':
-                    currentStep && currentStep.line === idx + 1 && !currentStep.exception,
-                  'pytutor-code-line--error':
-                    currentStep && currentStep.line === idx + 1 && Boolean(currentStep.exception),
-                  'pytutor-code-line--prev':
-                    currentStep && currentStep.prevLine === idx + 1 && currentStep.line !== idx + 1,
-                }"
-              >
-                <span class="pytutor-gutter" aria-hidden="true">
-                  <span class="pytutor-gutter__marker">
-                    {{
-                      currentStep && currentStep.line === idx + 1
-                        ? '▸'
-                        : currentStep && currentStep.prevLine === idx + 1
-                          ? '·'
-                          : ''
-                    }}
-                  </span>
-                  <span class="pytutor-gutter__num">{{ idx + 1 }}</span>
+      <div class="pytutor-code-pane">
+        <div ref="codeScrollEl" class="pytutor-code-scroll">
+          <div class="pytutor-code-lines">
+            <div
+              v-for="(tokens, idx) in codeLines"
+              :key="idx"
+              class="pytutor-code-line"
+              :class="{
+                'pytutor-code-line--current':
+                  currentStep && currentStep.line === idx + 1 && !currentStep.exception,
+                'pytutor-code-line--error':
+                  currentStep && currentStep.line === idx + 1 && Boolean(currentStep.exception),
+                'pytutor-code-line--prev':
+                  currentStep && currentStep.prevLine === idx + 1 && currentStep.line !== idx + 1,
+              }"
+            >
+              <span class="pytutor-gutter" aria-hidden="true">
+                <span class="pytutor-gutter__marker">
+                  {{
+                    currentStep && currentStep.line === idx + 1
+                      ? '▸'
+                      : currentStep && currentStep.prevLine === idx + 1
+                        ? '·'
+                        : ''
+                  }}
                 </span>
-                <span class="pytutor-code-text">
-                  <template v-if="tokens.length === 0">&nbsp;</template>
-                  <template v-else>
-                    <span
-                      v-for="(tok, tIdx) in tokens"
-                      :key="tIdx"
-                      :class="`pytutor-tok--${tok.type}`"
-                      >{{ tok.text }}</span
-                    >
-                  </template>
-                </span>
-              </div>
+                <span class="pytutor-gutter__num">{{ idx + 1 }}</span>
+              </span>
+              <span class="pytutor-code-text">
+                <template v-if="tokens.length === 0">&nbsp;</template>
+                <template v-else>
+                  <span
+                    v-for="(tok, tIdx) in tokens"
+                    :key="tIdx"
+                    :class="`pytutor-tok--${tok.type}`"
+                    >{{ tok.text }}</span
+                  >
+                </template>
+              </span>
             </div>
-          </div>
-
-          <div v-if="currentStep?.exception" class="pytutor-error-banner" role="status">
-            <span class="pytutor-error-banner__badge">{{ currentStep.exception.type }}</span>
-            <span>{{ currentStep.exception.message }}</span>
           </div>
         </div>
 
-        <div ref="diagramScrollEl" class="pytutor-diagram">
-          <div v-if="!tracesLoaded" class="pytutor-diagram__empty">正在加载环境图…</div>
-          <div v-else-if="visibleState" ref="stageEl" class="pytutor-diagram__stage">
-            <svg class="pytutor-arrows" aria-hidden="true">
-              <path
-                v-for="arrow in arrows"
-                :key="arrow.key"
-                :d="arrow.pathD"
-                class="pytutor-arrow-path"
-                :class="{ 'pytutor-arrow-path--highlighted': arrow.highlighted }"
-              />
-              <polygon
-                v-for="arrow in arrows"
-                :key="`${arrow.key}-head`"
-                :points="arrow.headPoints"
-                class="pytutor-arrow-head"
-                :class="{ 'pytutor-arrow-head--highlighted': arrow.highlighted }"
-              />
-            </svg>
-
-            <div class="pytutor-frames-col">
-              <div class="pytutor-col-heading">Frames</div>
-              <div v-if="visibleState.frames.length === 0" class="pytutor-frame-card">
-                <div class="pytutor-frame-card__header">
-                  <span class="pytutor-frame-card__title">Global frame</span>
-                </div>
-                <div class="pytutor-frame-card__body">
-                  <div class="pytutor-frame-card__empty">(empty)</div>
-                </div>
-              </div>
-              <div
-                v-for="frame in visibleState.frames"
-                :key="frame.id"
-                class="pytutor-frame-card"
-                :class="{
-                  'pytutor-frame-card--highlighted': frame.highlighted,
-                  'pytutor-frame-card--returned': !frame.active,
-                }"
-              >
-                <div class="pytutor-frame-card__header">
-                  <span class="pytutor-frame-card__title">{{ formatFrameLabel(frame) }}</span>
-                  <span v-if="getParentLabel(frame.parentId)" class="pytutor-parent-tag">
-                    {{ getParentLabel(frame.parentId) }}
-                  </span>
-                </div>
-                <div class="pytutor-frame-card__body">
-                  <div
-                    v-if="frame.locals.length === 0 && frame.returnVal === undefined"
-                    class="pytutor-frame-card__empty"
-                  >
-                    (empty)
-                  </div>
-                  <div v-for="[name, val] in frame.locals" :key="name" class="pytutor-binding">
-                    <span class="pytutor-binding__name">{{ name }}</span>
-                    <span class="pytutor-binding__val">
-                      <span
-                        v-if="isTutorRef(val)"
-                        class="pytutor-ptr-dot"
-                        :class="{
-                          'pytutor-ptr-dot--active': isDotActive(
-                            `frame-${frame.id}-${name}`,
-                            frame,
-                          ),
-                          'pytutor-ptr-dot--hovered': hoveredSrc === `frame-${frame.id}-${name}`,
-                        }"
-                        :data-pt-src="`frame-${frame.id}-${name}`"
-                        :data-pt-target="val.ref"
-                        @mouseenter="hoveredSrc = `frame-${frame.id}-${name}`"
-                        @mouseleave="hoveredSrc = null"
-                      />
-                      <span v-else :class="getPrimitiveDisplay(val)?.className">
-                        {{ getPrimitiveDisplay(val)?.text }}
-                      </span>
-                    </span>
-                  </div>
-                  <div
-                    v-if="frame.returnVal !== undefined"
-                    class="pytutor-binding pytutor-binding--return"
-                  >
-                    <span class="pytutor-binding__name">Return value</span>
-                    <span class="pytutor-binding__val">
-                      <span
-                        v-if="isTutorRef(frame.returnVal)"
-                        class="pytutor-ptr-dot"
-                        :class="{
-                          'pytutor-ptr-dot--active': isDotActive(
-                            `frame-${frame.id}-__return__`,
-                            frame,
-                          ),
-                          'pytutor-ptr-dot--hovered': hoveredSrc === `frame-${frame.id}-__return__`,
-                        }"
-                        :data-pt-src="`frame-${frame.id}-__return__`"
-                        :data-pt-target="frame.returnVal.ref"
-                        @mouseenter="hoveredSrc = `frame-${frame.id}-__return__`"
-                        @mouseleave="hoveredSrc = null"
-                      />
-                      <span v-else :class="getPrimitiveDisplay(frame.returnVal)?.className">
-                        {{ getPrimitiveDisplay(frame.returnVal)?.text }}
-                      </span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div v-if="visibleState.columns.length > 0" class="pytutor-objects-cols">
-              <div
-                v-for="(col, colIdx) in visibleState.columns"
-                :key="colIdx"
-                class="pytutor-objects-col"
-              >
-                <div class="pytutor-col-heading">{{ colIdx === 0 ? 'Objects' : '&nbsp;' }}</div>
-                <div
-                  v-for="entry in col"
-                  :key="entry.id"
-                  :data-pt-obj="entry.id"
-                  class="pytutor-heap-card"
-                  :class="{
-                    'pytutor-heap-card--highlighted': activeTargetObjIds.has(entry.id),
-                  }"
-                  @mouseenter="hoveredObj = entry.id"
-                  @mouseleave="hoveredObj = null"
-                >
-                  <template v-if="entry.obj.type === 'function'">
-                    <div class="pytutor-heap-card__head">
-                      <span class="pytutor-type-pill">func</span>
-                      <span
-                        v-if="getParentLabel(entry.obj.parentId, true)"
-                        class="pytutor-parent-tag"
-                      >
-                        {{ getParentLabel(entry.obj.parentId, true) }}
-                      </span>
-                    </div>
-                    <div class="pytutor-fn-sig">
-                      <span class="pytutor-fn-sig__name">{{ entry.obj.name }}</span
-                      ><span class="pytutor-fn-sig__params">({{ entry.obj.params }})</span>
-                    </div>
-                  </template>
-
-                  <template v-else-if="entry.obj.type === 'list' || entry.obj.type === 'tuple'">
-                    <div class="pytutor-heap-card__head">
-                      <span class="pytutor-type-pill">{{ entry.obj.type }}</span>
-                    </div>
-                    <div v-if="entry.obj.items.length === 0" class="pytutor-seq-empty">
-                      {{ getEmptySeqText(entry.obj) }}
-                    </div>
-                    <div v-else class="pytutor-seq-cells">
-                      <div
-                        v-for="(item, itemIdx) in entry.obj.items"
-                        :key="itemIdx"
-                        class="pytutor-seq-cell"
-                      >
-                        <div class="pytutor-seq-cell__idx">{{ itemIdx }}</div>
-                        <div class="pytutor-seq-cell__val">
-                          <span
-                            v-if="isTutorRef(item)"
-                            class="pytutor-ptr-dot"
-                            :class="{
-                              'pytutor-ptr-dot--active': isDotActive(`heap-${entry.id}-${itemIdx}`),
-                              'pytutor-ptr-dot--hovered':
-                                hoveredSrc === `heap-${entry.id}-${itemIdx}`,
-                            }"
-                            :data-pt-src="`heap-${entry.id}-${itemIdx}`"
-                            :data-pt-target="item.ref"
-                            @mouseenter="hoveredSrc = `heap-${entry.id}-${itemIdx}`"
-                            @mouseleave="hoveredSrc = null"
-                          />
-                          <span v-else :class="getPrimitiveDisplay(item)?.className">
-                            {{ getPrimitiveDisplay(item)?.text }}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </template>
-
-                  <template v-else-if="entry.obj.type === 'dict'">
-                    <div class="pytutor-heap-card__head">
-                      <span class="pytutor-type-pill">dict</span>
-                    </div>
-                    <div v-if="entry.obj.entries.length === 0" class="pytutor-seq-empty">{}</div>
-                    <div v-else class="pytutor-dict-rows">
-                      <div
-                        v-for="([k, v], rowIdx) in entry.obj.entries"
-                        :key="rowIdx"
-                        class="pytutor-dict-row"
-                      >
-                        <div class="pytutor-dict-key">
-                          <span
-                            v-if="isTutorRef(k)"
-                            class="pytutor-ptr-dot"
-                            :class="{
-                              'pytutor-ptr-dot--active': isDotActive(`heap-${entry.id}-k${rowIdx}`),
-                              'pytutor-ptr-dot--hovered':
-                                hoveredSrc === `heap-${entry.id}-k${rowIdx}`,
-                            }"
-                            :data-pt-src="`heap-${entry.id}-k${rowIdx}`"
-                            :data-pt-target="k.ref"
-                            @mouseenter="hoveredSrc = `heap-${entry.id}-k${rowIdx}`"
-                            @mouseleave="hoveredSrc = null"
-                          />
-                          <span v-else :class="getPrimitiveDisplay(k)?.className">
-                            {{ getPrimitiveDisplay(k)?.text }}
-                          </span>
-                        </div>
-                        <div class="pytutor-dict-val">
-                          <span
-                            v-if="isTutorRef(v)"
-                            class="pytutor-ptr-dot"
-                            :class="{
-                              'pytutor-ptr-dot--active': isDotActive(`heap-${entry.id}-v${rowIdx}`),
-                              'pytutor-ptr-dot--hovered':
-                                hoveredSrc === `heap-${entry.id}-v${rowIdx}`,
-                            }"
-                            :data-pt-src="`heap-${entry.id}-v${rowIdx}`"
-                            :data-pt-target="v.ref"
-                            @mouseenter="hoveredSrc = `heap-${entry.id}-v${rowIdx}`"
-                            @mouseleave="hoveredSrc = null"
-                          />
-                          <span v-else :class="getPrimitiveDisplay(v)?.className">
-                            {{ getPrimitiveDisplay(v)?.text }}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </template>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div v-if="currentStep?.exception" class="pytutor-error-banner" role="status">
+          <span class="pytutor-error-banner__badge">{{ currentStep.exception.type }}</span>
+          <span>{{ exceptionDisplayMessage }}</span>
         </div>
       </div>
 
@@ -948,6 +727,237 @@ onUnmounted(() => {
           :disabled="totalSteps <= 1"
           @input="onScrubberInput"
         />
+
+        <span class="pytutor-step-pill">{{ stepPillText }}</span>
+      </div>
+
+      <div ref="diagramScrollEl" class="pytutor-diagram">
+        <div v-if="!tracesLoaded" class="pytutor-diagram__empty">正在加载环境图…</div>
+        <div v-else-if="visibleState" ref="stageEl" class="pytutor-diagram__stage">
+          <svg class="pytutor-arrows" aria-hidden="true">
+            <path
+              v-for="arrow in arrows"
+              :key="arrow.key"
+              :d="arrow.pathD"
+              class="pytutor-arrow-path"
+              :class="{ 'pytutor-arrow-path--highlighted': arrow.highlighted }"
+            />
+            <polygon
+              v-for="arrow in arrows"
+              :key="`${arrow.key}-head`"
+              :points="arrow.headPoints"
+              class="pytutor-arrow-head"
+              :class="{ 'pytutor-arrow-head--highlighted': arrow.highlighted }"
+            />
+          </svg>
+
+          <div class="pytutor-frames-col">
+            <div class="pytutor-col-heading">Frames</div>
+            <div v-if="visibleState.frames.length === 0" class="pytutor-frame-card">
+              <div class="pytutor-frame-card__header">
+                <span class="pytutor-frame-card__title">Global frame</span>
+              </div>
+              <div class="pytutor-frame-card__body">
+                <div class="pytutor-frame-card__empty">(empty)</div>
+              </div>
+            </div>
+            <div
+              v-for="frame in visibleState.frames"
+              :key="frame.id"
+              class="pytutor-frame-card"
+              :class="{
+                'pytutor-frame-card--highlighted': frame.highlighted,
+                'pytutor-frame--highlighted': frame.highlighted,
+                'pytutor-frame-card--returned': !frame.active,
+              }"
+            >
+              <div class="pytutor-frame-card__header">
+                <span class="pytutor-frame-card__title">{{ formatFrameLabel(frame) }}</span>
+                <span v-if="getParentLabel(frame.parentId)" class="pytutor-parent-tag">
+                  {{ getParentLabel(frame.parentId) }}
+                </span>
+              </div>
+              <div class="pytutor-frame-card__body">
+                <div
+                  v-if="frame.locals.length === 0 && frame.returnVal === undefined"
+                  class="pytutor-frame-card__empty"
+                >
+                  (empty)
+                </div>
+                <div v-for="[name, val] in frame.locals" :key="name" class="pytutor-binding">
+                  <span class="pytutor-binding__name">{{ name }}</span>
+                  <span class="pytutor-binding__val">
+                    <span
+                      v-if="isTutorRef(val)"
+                      class="pytutor-ptr-dot"
+                      :class="{
+                        'pytutor-ptr-dot--active': isDotActive(`frame-${frame.id}-${name}`, frame),
+                        'pytutor-ptr-dot--hovered': hoveredSrc === `frame-${frame.id}-${name}`,
+                      }"
+                      :data-pt-src="`frame-${frame.id}-${name}`"
+                      :data-pt-target="val.ref"
+                      @mouseenter="hoveredSrc = `frame-${frame.id}-${name}`"
+                      @mouseleave="hoveredSrc = null"
+                    />
+                    <span v-else :class="getPrimitiveDisplay(val)?.className">
+                      {{ getPrimitiveDisplay(val)?.text }}
+                    </span>
+                  </span>
+                </div>
+                <div
+                  v-if="frame.returnVal !== undefined"
+                  class="pytutor-binding pytutor-binding--return"
+                >
+                  <span class="pytutor-binding__name">Return value</span>
+                  <span class="pytutor-binding__val">
+                    <span
+                      v-if="isTutorRef(frame.returnVal)"
+                      class="pytutor-ptr-dot"
+                      :class="{
+                        'pytutor-ptr-dot--active': isDotActive(
+                          `frame-${frame.id}-__return__`,
+                          frame,
+                        ),
+                        'pytutor-ptr-dot--hovered': hoveredSrc === `frame-${frame.id}-__return__`,
+                      }"
+                      :data-pt-src="`frame-${frame.id}-__return__`"
+                      :data-pt-target="frame.returnVal.ref"
+                      @mouseenter="hoveredSrc = `frame-${frame.id}-__return__`"
+                      @mouseleave="hoveredSrc = null"
+                    />
+                    <span v-else :class="getPrimitiveDisplay(frame.returnVal)?.className">
+                      {{ getPrimitiveDisplay(frame.returnVal)?.text }}
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="visibleState.columns.length > 0" class="pytutor-objects-cols">
+            <div
+              v-for="(col, colIdx) in visibleState.columns"
+              :key="colIdx"
+              class="pytutor-objects-col"
+            >
+              <div class="pytutor-col-heading">{{ colIdx === 0 ? 'Objects' : '&nbsp;' }}</div>
+              <div
+                v-for="entry in col"
+                :key="entry.id"
+                :data-pt-obj="entry.id"
+                class="pytutor-heap-card"
+                :class="{
+                  'pytutor-heap-card--highlighted': activeTargetObjIds.has(entry.id),
+                }"
+                @mouseenter="hoveredObj = entry.id"
+                @mouseleave="hoveredObj = null"
+              >
+                <template v-if="entry.obj.type === 'function'">
+                  <div class="pytutor-heap-card__head">
+                    <span class="pytutor-type-pill">func</span>
+                    <span
+                      v-if="getParentLabel(entry.obj.parentId, true)"
+                      class="pytutor-parent-tag"
+                    >
+                      {{ getParentLabel(entry.obj.parentId, true) }}
+                    </span>
+                  </div>
+                  <div class="pytutor-fn-sig">
+                    <span class="pytutor-fn-sig__name">{{ entry.obj.name }}</span
+                    ><span class="pytutor-fn-sig__params">({{ entry.obj.params }})</span>
+                  </div>
+                </template>
+
+                <template v-else-if="entry.obj.type === 'list' || entry.obj.type === 'tuple'">
+                  <div class="pytutor-heap-card__head">
+                    <span class="pytutor-type-pill">{{ entry.obj.type }}</span>
+                  </div>
+                  <div v-if="entry.obj.items.length === 0" class="pytutor-seq-empty">
+                    {{ getEmptySeqText(entry.obj) }}
+                  </div>
+                  <div v-else class="pytutor-seq-cells">
+                    <div
+                      v-for="(item, itemIdx) in entry.obj.items"
+                      :key="itemIdx"
+                      class="pytutor-seq-cell"
+                    >
+                      <div class="pytutor-seq-cell__idx">{{ itemIdx }}</div>
+                      <div class="pytutor-seq-cell__val">
+                        <span
+                          v-if="isTutorRef(item)"
+                          class="pytutor-ptr-dot"
+                          :class="{
+                            'pytutor-ptr-dot--active': isDotActive(`heap-${entry.id}-${itemIdx}`),
+                            'pytutor-ptr-dot--hovered':
+                              hoveredSrc === `heap-${entry.id}-${itemIdx}`,
+                          }"
+                          :data-pt-src="`heap-${entry.id}-${itemIdx}`"
+                          :data-pt-target="item.ref"
+                          @mouseenter="hoveredSrc = `heap-${entry.id}-${itemIdx}`"
+                          @mouseleave="hoveredSrc = null"
+                        />
+                        <span v-else :class="getPrimitiveDisplay(item)?.className">
+                          {{ getPrimitiveDisplay(item)?.text }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+
+                <template v-else-if="entry.obj.type === 'dict'">
+                  <div class="pytutor-heap-card__head">
+                    <span class="pytutor-type-pill">dict</span>
+                  </div>
+                  <div v-if="entry.obj.entries.length === 0" class="pytutor-seq-empty">{}</div>
+                  <div v-else class="pytutor-dict-rows">
+                    <div
+                      v-for="([k, v], rowIdx) in entry.obj.entries"
+                      :key="rowIdx"
+                      class="pytutor-dict-row"
+                    >
+                      <div class="pytutor-dict-key">
+                        <span
+                          v-if="isTutorRef(k)"
+                          class="pytutor-ptr-dot"
+                          :class="{
+                            'pytutor-ptr-dot--active': isDotActive(`heap-${entry.id}-k${rowIdx}`),
+                            'pytutor-ptr-dot--hovered':
+                              hoveredSrc === `heap-${entry.id}-k${rowIdx}`,
+                          }"
+                          :data-pt-src="`heap-${entry.id}-k${rowIdx}`"
+                          :data-pt-target="k.ref"
+                          @mouseenter="hoveredSrc = `heap-${entry.id}-k${rowIdx}`"
+                          @mouseleave="hoveredSrc = null"
+                        />
+                        <span v-else :class="getPrimitiveDisplay(k)?.className">
+                          {{ getPrimitiveDisplay(k)?.text }}
+                        </span>
+                      </div>
+                      <div class="pytutor-dict-val">
+                        <span
+                          v-if="isTutorRef(v)"
+                          class="pytutor-ptr-dot"
+                          :class="{
+                            'pytutor-ptr-dot--active': isDotActive(`heap-${entry.id}-v${rowIdx}`),
+                            'pytutor-ptr-dot--hovered':
+                              hoveredSrc === `heap-${entry.id}-v${rowIdx}`,
+                          }"
+                          :data-pt-src="`heap-${entry.id}-v${rowIdx}`"
+                          :data-pt-target="v.ref"
+                          @mouseenter="hoveredSrc = `heap-${entry.id}-v${rowIdx}`"
+                          @mouseleave="hoveredSrc = null"
+                        />
+                        <span v-else :class="getPrimitiveDisplay(v)?.className">
+                          {{ getPrimitiveDisplay(v)?.text }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </template>
   </div>

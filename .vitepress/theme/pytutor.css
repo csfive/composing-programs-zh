@@ -17,7 +17,7 @@
 }
 
 /* Top bar (34px) */
-.pytutor-bar {
+.pytutor-block__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,7 +36,7 @@
   min-width: 0;
 }
 
-.pytutor-bar__label {
+.pytutor-block__label {
   color: var(--vp-c-text-2);
   font-weight: 500;
   white-space: nowrap;
@@ -97,35 +97,15 @@
   filter: invert(0.915) hue-rotate(180deg) contrast(1.06);
 }
 
-/* Split body */
-.pytutor-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-height: 200px;
-}
-
-@media (min-width: 680px) {
-  .pytutor-body {
-    grid-template-columns: minmax(215px, 0.8fr) minmax(330px, 1.6fr);
-  }
-}
-
-/* Left Code Pane */
+/* Full-width Code Pane (stacked layout) */
 .pytutor-code-pane {
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  max-height: var(--pytutor-pane-max-h, 460px);
+  max-height: 290px;
   background: var(--vp-code-block-bg);
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-@media (min-width: 680px) {
-  .pytutor-code-pane {
-    border-bottom: none;
-    border-right: 1px solid var(--vp-c-divider);
-  }
+  border-bottom: none;
 }
 
 .pytutor-code-scroll {
@@ -133,8 +113,20 @@
   min-height: 0;
   overflow: auto;
   padding: 10px 0;
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--vp-c-text-1) 16%, transparent) transparent;
+  --cp-pt-sb-thumb: transparent;
+}
+
+.pytutor-code-scroll:hover,
+.pytutor-diagram:hover {
+  --cp-pt-sb-thumb: color-mix(in srgb, var(--vp-c-text-1) 20%, transparent);
+}
+
+@supports (-moz-appearance: none) {
+  .pytutor-code-scroll,
+  .pytutor-diagram {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cp-pt-sb-thumb) transparent;
+  }
 }
 
 .pytutor-code-scroll::-webkit-scrollbar,
@@ -143,15 +135,32 @@
   height: 6px;
 }
 
+.pytutor-code-scroll::-webkit-scrollbar-button,
+.pytutor-code-scroll::-webkit-scrollbar-corner,
+.pytutor-diagram::-webkit-scrollbar-button,
+.pytutor-diagram::-webkit-scrollbar-corner {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+.pytutor-code-scroll::-webkit-scrollbar-track,
+.pytutor-code-scroll::-webkit-scrollbar-track-piece,
+.pytutor-diagram::-webkit-scrollbar-track,
+.pytutor-diagram::-webkit-scrollbar-track-piece {
+  background: transparent;
+}
+
 .pytutor-code-scroll::-webkit-scrollbar-thumb,
 .pytutor-diagram::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--vp-c-text-1) 16%, transparent);
+  background-color: var(--cp-pt-sb-thumb);
   border-radius: 9999px;
 }
 
 .pytutor-code-scroll::-webkit-scrollbar-thumb:hover,
 .pytutor-diagram::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--vp-c-text-1) 30%, transparent);
+  background-color: color-mix(in srgb, var(--vp-c-text-1) 34%, transparent);
 }
 
 .pytutor-code-lines {
@@ -160,16 +169,17 @@
   width: max-content;
   font-family: var(--vp-font-family-mono);
   font-size: 13px;
-  line-height: 1.65;
+  line-height: 22px;
   color: var(--cp-code-fg);
 }
 
 .pytutor-code-line {
   position: relative;
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  height: 22px;
+  line-height: 22px;
   padding: 0 14px 0 10px;
-  min-height: 22px;
   white-space: pre;
   transition: background-color 0.12s ease;
 }
@@ -194,15 +204,19 @@
   justify-content: space-between;
   flex-shrink: 0;
   width: 34px;
+  height: 22px;
+  line-height: 22px;
   margin-right: 10px;
   user-select: none;
   font-variant-numeric: tabular-nums;
 }
 
 .pytutor-gutter__marker {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 12px;
-  text-align: center;
+  height: 22px;
   font-size: 11px;
   line-height: 1;
   color: transparent;
@@ -222,10 +236,15 @@
 }
 
 .pytutor-gutter__num {
-  font-size: 11.5px;
-  color: var(--vp-c-text-3);
-  text-align: right;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
   min-width: 18px;
+  height: 22px;
+  line-height: 1;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-text-3);
 }
 
 .pytutor-code-line--current .pytutor-gutter__num {
@@ -239,7 +258,10 @@
 }
 
 .pytutor-code-text {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  line-height: 22px;
   color: var(--cp-code-fg);
 }
 
@@ -304,34 +326,33 @@
   letter-spacing: 0.02em;
 }
 
-/* Right Environment Diagram Canvas */
+/* Full-width Environment Diagram Canvas */
 .pytutor-diagram {
   position: relative;
   min-width: 0;
-  min-height: 200px;
-  max-height: var(--pytutor-pane-max-h, 460px);
+  min-height: 150px;
+  max-height: 440px;
   overflow: auto;
   background: var(--vp-c-bg);
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--vp-c-text-1) 16%, transparent) transparent;
+  --cp-pt-sb-thumb: transparent;
 }
 
 .pytutor-diagram__stage {
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 20px;
+  gap: 22px;
   min-width: 100%;
   width: max-content;
   min-height: 100%;
-  padding: 12px 16px 18px 12px;
+  padding: 14px 18px 18px 14px;
   box-sizing: border-box;
 }
 
-@media (min-width: 680px) {
+@media (min-width: 640px) {
   .pytutor-diagram__stage {
-    gap: 26px;
-    padding: 14px 20px 20px 14px;
+    gap: 36px;
+    padding: 18px 24px 22px 18px;
   }
 }
 
@@ -340,7 +361,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 160px;
+  min-height: 150px;
   font-size: 12.5px;
   color: var(--vp-c-text-3);
 }
@@ -352,13 +373,13 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-width: 140px;
+  min-width: 148px;
   flex-shrink: 0;
 }
 
-@media (min-width: 680px) {
+@media (min-width: 640px) {
   .pytutor-frames-col {
-    min-width: 152px;
+    min-width: 176px;
   }
 }
 
@@ -552,8 +573,14 @@
   z-index: 2;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 20px;
   flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .pytutor-objects-cols {
+    gap: 28px;
+  }
 }
 
 .pytutor-objects-col {
@@ -748,14 +775,15 @@
   opacity: 1;
 }
 
-/* Bottom Playback Bar (40px) */
+/* Middle Playback Bar (38px) */
 .pytutor-controls {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 40px;
+  height: 38px;
   padding: 0 12px;
   border-top: 1px solid var(--vp-c-divider);
+  border-bottom: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
 }
 
