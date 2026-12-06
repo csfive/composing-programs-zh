@@ -5,5 +5,5 @@
   "trailingComma": "all",
   "printWidth": 100,
   "sortPackageJson": false,
-  "ignorePatterns": [".vitepress/theme/fonts/**"]
+  "ignorePatterns": [".vitepress/theme/fonts/**", ".vitepress/data/pytutor-traces.json"]
 }

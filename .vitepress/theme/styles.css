@@ -821,54 +821,6 @@
   color: var(--vp-c-brand-1);
 }
 
-.pytutor-block {
-  margin: 16px 0;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  overflow: hidden;
-  background: #fff;
-}
-
-.dark .pytutor-block {
-  background: var(--vp-c-bg-alt);
-}
-
-.pytutor-block__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 32px;
-  padding: 0 12px;
-  border-bottom: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  font-size: 12px;
-}
-
-.pytutor-block__label {
-  color: var(--vp-c-text-3);
-  font-weight: 500;
-}
-
-.pytutor-block__open {
-  color: var(--vp-c-text-2);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.pytutor-block__open:hover {
-  color: var(--vp-c-brand-1);
-}
-
-.pytutor-block iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-}
-
-.dark .pytutor-block iframe {
-  filter: invert(0.915) hue-rotate(180deg) contrast(1.06);
-}
-
 .vp-doc img[src*='/img/']:not([src*='vscode']) {
   border-radius: 10px;
 }

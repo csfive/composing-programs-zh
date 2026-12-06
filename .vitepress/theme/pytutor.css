@@ -1,0 +1,839 @@
+/* Native Python Tutor interactive visualizer — Coss + Vitesse + Terracotta aesthetic */
+
+.pytutor-block {
+  margin: 18px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.pytutor-block:focus-visible {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--vp-c-brand-1) 24%, transparent);
+}
+
+/* Top bar (34px) */
+.pytutor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 34px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  font-size: 12px;
+}
+
+.pytutor-bar__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pytutor-bar__label {
+  color: var(--vp-c-text-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pytutor-step-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pytutor-mode-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 1px solid var(--vp-c-divider);
+  background: transparent;
+  color: var(--vp-c-text-3);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pytutor-block__open {
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.pytutor-block__open:hover {
+  color: var(--vp-c-brand-1);
+}
+
+/* Fallback iframe (only if trace missing after JSON load) */
+.pytutor-block iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.dark .pytutor-block iframe {
+  filter: invert(0.915) hue-rotate(180deg) contrast(1.06);
+}
+
+/* Split body */
+.pytutor-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 200px;
+}
+
+@media (min-width: 680px) {
+  .pytutor-body {
+    grid-template-columns: minmax(215px, 0.8fr) minmax(330px, 1.6fr);
+  }
+}
+
+/* Left Code Pane */
+.pytutor-code-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: var(--pytutor-pane-max-h, 460px);
+  background: var(--vp-code-block-bg);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+@media (min-width: 680px) {
+  .pytutor-code-pane {
+    border-bottom: none;
+    border-right: 1px solid var(--vp-c-divider);
+  }
+}
+
+.pytutor-code-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px 0;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--vp-c-text-1) 16%, transparent) transparent;
+}
+
+.pytutor-code-scroll::-webkit-scrollbar,
+.pytutor-diagram::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.pytutor-code-scroll::-webkit-scrollbar-thumb,
+.pytutor-diagram::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--vp-c-text-1) 16%, transparent);
+  border-radius: 9999px;
+}
+
+.pytutor-code-scroll::-webkit-scrollbar-thumb:hover,
+.pytutor-diagram::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--vp-c-text-1) 30%, transparent);
+}
+
+.pytutor-code-lines {
+  display: block;
+  min-width: 100%;
+  width: max-content;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--cp-code-fg);
+}
+
+.pytutor-code-line {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  padding: 0 14px 0 10px;
+  min-height: 22px;
+  white-space: pre;
+  transition: background-color 0.12s ease;
+}
+
+.pytutor-code-line--current {
+  background: var(--vp-c-brand-soft);
+  box-shadow: inset 2px 0 0 var(--vp-c-brand-1);
+}
+
+.pytutor-code-line--error {
+  background: var(--vp-c-danger-soft);
+  box-shadow: inset 2px 0 0 var(--vp-c-danger-1);
+}
+
+.pytutor-code-line--prev:not(.pytutor-code-line--current):not(.pytutor-code-line--error) {
+  background: color-mix(in srgb, var(--vp-c-text-1) 4%, transparent);
+}
+
+.pytutor-gutter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 34px;
+  margin-right: 10px;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.pytutor-gutter__marker {
+  display: inline-block;
+  width: 12px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1;
+  color: transparent;
+}
+
+.pytutor-code-line--current .pytutor-gutter__marker {
+  color: var(--vp-c-brand-1);
+}
+
+.pytutor-code-line--error .pytutor-gutter__marker {
+  color: var(--vp-c-danger-1);
+}
+
+.pytutor-code-line--prev:not(.pytutor-code-line--current):not(.pytutor-code-line--error)
+  .pytutor-gutter__marker {
+  color: var(--vp-c-text-3);
+}
+
+.pytutor-gutter__num {
+  font-size: 11.5px;
+  color: var(--vp-c-text-3);
+  text-align: right;
+  min-width: 18px;
+}
+
+.pytutor-code-line--current .pytutor-gutter__num {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.pytutor-code-line--error .pytutor-gutter__num {
+  color: var(--vp-c-danger-1);
+  font-weight: 600;
+}
+
+.pytutor-code-text {
+  display: inline-block;
+  color: var(--cp-code-fg);
+}
+
+/* Syntax token colors mapped to Vitesse variables */
+.pytutor-tok--keyword {
+  color: var(--cp-code-keyword);
+}
+
+.pytutor-tok--string {
+  color: var(--cp-code-string);
+}
+
+.pytutor-tok--number {
+  color: var(--cp-code-number);
+}
+
+.pytutor-tok--comment {
+  color: var(--cp-code-comment);
+  font-style: italic;
+}
+
+.pytutor-tok--builtin {
+  color: var(--cp-code-atom);
+}
+
+.pytutor-tok--operator {
+  color: var(--cp-code-symbol);
+}
+
+.pytutor-tok--punct,
+.pytutor-tok--bracket {
+  color: var(--cp-code-bracket);
+}
+
+.pytutor-tok--plain,
+.pytutor-tok--ident {
+  color: var(--cp-code-fg);
+}
+
+/* Inline exception banner */
+.pytutor-error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid color-mix(in srgb, var(--vp-c-danger-1) 28%, transparent);
+  background: var(--vp-c-danger-soft);
+  color: var(--vp-c-danger-1);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.pytutor-error-banner__badge {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--vp-c-danger-1) 14%, transparent);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Right Environment Diagram Canvas */
+.pytutor-diagram {
+  position: relative;
+  min-width: 0;
+  min-height: 200px;
+  max-height: var(--pytutor-pane-max-h, 460px);
+  overflow: auto;
+  background: var(--vp-c-bg);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--vp-c-text-1) 16%, transparent) transparent;
+}
+
+.pytutor-diagram__stage {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 100%;
+  width: max-content;
+  min-height: 100%;
+  padding: 12px 16px 18px 12px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 680px) {
+  .pytutor-diagram__stage {
+    gap: 26px;
+    padding: 14px 20px 20px 14px;
+  }
+}
+
+.pytutor-diagram__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 160px;
+  font-size: 12.5px;
+  color: var(--vp-c-text-3);
+}
+
+/* Frames Column */
+.pytutor-frames-col {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 140px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 680px) {
+  .pytutor-frames-col {
+    min-width: 152px;
+  }
+}
+
+.pytutor-col-heading {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+  margin-bottom: -2px;
+  padding-left: 2px;
+}
+
+.pytutor-frame-card {
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
+  transition:
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.pytutor-frame-card--highlighted {
+  border-color: var(--vp-c-brand-1);
+}
+
+.pytutor-frame-card--returned {
+  opacity: 0.78;
+}
+
+.pytutor-frame-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-alt);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.pytutor-frame-card--highlighted .pytutor-frame-card__header {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  border-bottom-color: color-mix(in srgb, var(--vp-c-brand-1) 24%, transparent);
+}
+
+.pytutor-frame-card__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pytutor-parent-tag {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-3);
+  font-family: var(--vp-font-family-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.pytutor-frame-card__body {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+
+.pytutor-frame-card__empty {
+  padding: 5px 10px;
+  font-size: 11.5px;
+  color: var(--vp-c-text-3);
+  font-style: italic;
+}
+
+.pytutor-binding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 3px 10px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.pytutor-binding--return {
+  margin-top: 2px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+}
+
+.pytutor-binding__name {
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+.pytutor-binding--return .pytutor-binding__name {
+  font-family: var(--vp-font-family-base);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+}
+
+.pytutor-binding__val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+/* Primitives */
+.pytutor-val {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pytutor-val--number {
+  color: var(--cp-code-number);
+}
+
+.pytutor-val--string {
+  color: var(--cp-code-string);
+}
+
+.pytutor-val--keyword {
+  color: var(--cp-code-atom);
+}
+
+.pytutor-val--none {
+  color: var(--vp-c-text-3);
+  font-style: italic;
+}
+
+.pytutor-val--repr {
+  color: var(--vp-c-text-2);
+}
+
+/* Pointer anchor dot */
+.pytutor-ptr-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.pytutor-ptr-dot::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--vp-c-bg);
+  border: 2px solid var(--vp-c-text-2);
+  transition:
+    border-color 0.12s ease,
+    background-color 0.12s ease,
+    transform 0.12s ease;
+}
+
+.pytutor-ptr-dot--active::before,
+.pytutor-ptr-dot--hovered::before,
+.pytutor-ptr-dot:hover::before {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-1);
+}
+
+.pytutor-ptr-dot--hovered::before,
+.pytutor-ptr-dot:hover::before {
+  transform: scale(1.18);
+}
+
+/* Heap Object Columns */
+.pytutor-objects-cols {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.pytutor-objects-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 108px;
+}
+
+.pytutor-heap-card {
+  position: relative;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  overflow: hidden;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.pytutor-heap-card--highlighted {
+  border-color: var(--vp-c-brand-1);
+  background: color-mix(in srgb, var(--vp-c-brand-soft) 45%, var(--vp-c-bg));
+}
+
+.pytutor-heap-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.pytutor-type-pill {
+  font-family: var(--vp-font-family-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--vp-c-text-3);
+  letter-spacing: 0.02em;
+}
+
+/* Function heap card */
+.pytutor-fn-sig {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  padding: 5px 9px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.pytutor-fn-sig__name {
+  font-weight: 600;
+  color: var(--cp-code-keyword);
+}
+
+.pytutor-fn-sig__params {
+  color: var(--vp-c-text-2);
+}
+
+/* List / Tuple heap card */
+.pytutor-seq-cells {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}
+
+.pytutor-seq-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 34px;
+  border-right: 1px solid var(--vp-c-divider);
+}
+
+.pytutor-seq-cell:last-child {
+  border-right: none;
+}
+
+.pytutor-seq-cell__idx {
+  width: 100%;
+  padding: 2px 6px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-alt);
+  text-align: center;
+  font-family: var(--vp-font-family-mono);
+  font-size: 10px;
+  color: var(--vp-c-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pytutor-seq-cell__val {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 4px 8px;
+}
+
+.pytutor-seq-empty {
+  padding: 6px 12px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+  text-align: center;
+}
+
+/* Dict heap card */
+.pytutor-dict-rows {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+}
+
+.pytutor-dict-row {
+  display: table-row;
+}
+
+.pytutor-dict-row + .pytutor-dict-row .pytutor-dict-key,
+.pytutor-dict-row + .pytutor-dict-row .pytutor-dict-val {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.pytutor-dict-key,
+.pytutor-dict-val {
+  display: table-cell;
+  padding: 4px 8px;
+  vertical-align: middle;
+}
+
+.pytutor-dict-key {
+  border-right: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-2);
+}
+
+.pytutor-dict-val {
+  text-align: right;
+}
+
+/* Repr heap card */
+.pytutor-repr-val {
+  padding: 6px 10px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+/* SVG Arrow Overlay */
+.pytutor-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 3;
+}
+
+.pytutor-arrow-path {
+  fill: none;
+  stroke: var(--vp-c-text-3);
+  stroke-width: 1.35;
+  opacity: 0.65;
+  transition:
+    stroke 0.14s ease,
+    stroke-width 0.14s ease,
+    opacity 0.14s ease;
+}
+
+.pytutor-arrow-path--highlighted {
+  stroke: var(--vp-c-brand-1);
+  stroke-width: 1.75;
+  opacity: 0.95;
+}
+
+.pytutor-arrow-head {
+  fill: var(--vp-c-text-3);
+  opacity: 0.75;
+}
+
+.pytutor-arrow-head--highlighted {
+  fill: var(--vp-c-brand-1);
+  opacity: 1;
+}
+
+/* Bottom Playback Bar (40px) */
+.pytutor-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 12px;
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.pytutor-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.pytutor-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.pytutor-nav-btn:hover:not(:disabled) {
+  color: var(--vp-c-brand-1);
+  background-color: color-mix(in srgb, var(--vp-c-brand-1) 8%, transparent);
+}
+
+.pytutor-nav-btn:disabled {
+  color: var(--vp-c-text-3);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pytutor-scrubber {
+  flex: 1 1 auto;
+  min-width: 80px;
+  height: 4px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 9999px;
+  background: var(--vp-c-divider);
+  accent-color: var(--vp-c-brand-1);
+  cursor: pointer;
+}
+
+.pytutor-scrubber:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pytutor-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--vp-c-brand-1);
+  border: 2px solid var(--vp-c-bg);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
+  transition: transform 0.12s ease;
+}
+
+.pytutor-scrubber:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+.pytutor-scrubber::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--vp-c-brand-1);
+  border: 2px solid var(--vp-c-bg);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
+}
