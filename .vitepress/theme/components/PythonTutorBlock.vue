@@ -752,13 +752,13 @@ onUnmounted(() => {
           </svg>
 
           <div class="pytutor-frames-col">
-            <div class="pytutor-col-heading">Frames</div>
+            <div class="pytutor-col-heading">环境帧</div>
             <div v-if="visibleState.frames.length === 0" class="pytutor-frame-card">
               <div class="pytutor-frame-card__header">
-                <span class="pytutor-frame-card__title">Global frame</span>
+                <span class="pytutor-frame-card__title">Global</span>
               </div>
               <div class="pytutor-frame-card__body">
-                <div class="pytutor-frame-card__empty">(empty)</div>
+                <div class="pytutor-frame-card__empty">暂无绑定</div>
               </div>
             </div>
             <div
@@ -782,7 +782,7 @@ onUnmounted(() => {
                   v-if="frame.locals.length === 0 && frame.returnVal === undefined"
                   class="pytutor-frame-card__empty"
                 >
-                  (empty)
+                  暂无绑定
                 </div>
                 <div v-for="[name, val] in frame.locals" :key="name" class="pytutor-binding">
                   <span class="pytutor-binding__name">{{ name }}</span>
@@ -808,7 +808,7 @@ onUnmounted(() => {
                   v-if="frame.returnVal !== undefined"
                   class="pytutor-binding pytutor-binding--return"
                 >
-                  <span class="pytutor-binding__name">Return value</span>
+                  <span class="pytutor-binding__name">返回值</span>
                   <span class="pytutor-binding__val">
                     <span
                       v-if="isTutorRef(frame.returnVal)"
@@ -840,7 +840,7 @@ onUnmounted(() => {
               :key="colIdx"
               class="pytutor-objects-col"
             >
-              <div class="pytutor-col-heading">{{ colIdx === 0 ? 'Objects' : '&nbsp;' }}</div>
+              <div class="pytutor-col-heading">{{ colIdx === 0 ? '对象' : '&nbsp;' }}</div>
               <div
                 v-for="entry in col"
                 :key="entry.id"

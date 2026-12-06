@@ -384,10 +384,10 @@
 }
 
 .pytutor-col-heading {
-  font-size: 11px;
+  font-family: var(--vp-font-family-base);
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--vp-c-text-3);
   margin-bottom: -2px;
   padding-left: 2px;
@@ -458,9 +458,9 @@
 
 .pytutor-frame-card__empty {
   padding: 5px 10px;
+  font-family: var(--vp-font-family-base);
   font-size: 11.5px;
   color: var(--vp-c-text-3);
-  font-style: italic;
 }
 
 .pytutor-binding {

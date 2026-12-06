@@ -83,7 +83,7 @@ describe('hashTutorCode and primitive formatting helpers', () => {
         highlighted: true,
         locals: [],
       }),
-    ).toBe('Global frame')
+    ).toBe('Global')
     expect(
       formatFrameLabel({
         id: 2,

@@ -191,7 +191,7 @@ export function formatPrimitive(val: Exclude<TutorValue, TutorRef>): {
 }
 
 export function formatFrameLabel(frame: TutorFrame): string {
-  return frame.id === 0 ? 'Global frame' : `f${frame.id}: ${frame.name}`
+  return frame.id === 0 ? 'Global' : `f${frame.id}: ${frame.name}`
 }
 
 export function formatParentTag(parentId: number | null): string | null {
