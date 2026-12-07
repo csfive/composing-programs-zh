@@ -16,12 +16,12 @@
     "@types/bun": "^1.4.5",
     "markdown-it-footnote": "^4.0.0",
     "markdown-it-mathjax3": "^4.3.2",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^5.9.3",
     "vitepress": "^1.6.4",
     "vitepress-plugin-comment-with-giscus": "^1.1.15",
-    "vue": "^3.5.46",
+    "vue": "^3.5.47",
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
