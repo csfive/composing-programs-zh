@@ -1,8 +1,8 @@
-# Composing Programs ![Netlify Status](https://api.netlify.com/api/v1/badges/f3b9b563-03b5-484b-a4d1-ae24463ab40c/deploy-status)
+# Composing Programs
 
 UCB CS61A 配套教材 [Composing Programs](https://www.composingprograms.com/) 的中文翻译，也是经典教材 [SICP](https://book.douban.com/subject/1148282/) 的 Python 版本。
 
-在线阅读：<https://composingprograms.netlify.app>
+在线阅读：<https://composingprograms.csfive.org>
 
 仓库同时收录两个版本，可在站点顶部切换：
 

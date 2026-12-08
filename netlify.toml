@@ -5,6 +5,12 @@ command = "bun run build"
 [build.environment]
 BUN_VERSION = "1.4.5"
 
+[[redirects]]
+from = "https://composingprograms.netlify.app/*"
+to = "https://composingprograms.csfive.org/:splat"
+status = 301
+force = true
+
 [[headers]]
 for = "/giscus-*.css"
 [headers.values]

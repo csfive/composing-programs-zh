@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://composingprograms.netlify.app/sitemap.xml
+Sitemap: https://composingprograms.csfive.org/sitemap.xml

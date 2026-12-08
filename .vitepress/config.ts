@@ -4,7 +4,7 @@ import { defineConfig, type DefaultTheme } from 'vitepress'
 import { pytutorFencePlugin } from './markdown/pytutor-fence'
 import { schemeFencePlugin } from './markdown/scheme-fence'
 
-const HOST = 'https://composingprograms.netlify.app'
+const HOST = 'https://composingprograms.csfive.org'
 
 export default defineConfig({
   title: 'CS Five',
