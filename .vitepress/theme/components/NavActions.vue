@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useData } from 'vitepress'
 import { computed, onMounted, ref } from 'vue'
+import { data as buildStars } from '../../data/stars.data'
 
 const REPO = 'csfive/composing-programs-zh'
-const CACHE_KEY = 'cp-gh-stars-v1'
-const CACHE_TTL_MS = 24 * 60 * 60 * 1000
-const FALLBACK_STARS = 695
+const CACHE_KEY = 'cp-gh-stars-v2'
+const CACHE_TTL_MS = 6 * 60 * 60 * 1000
 
 const { isDark, theme } = useData()
-const stars = ref<number>(FALLBACK_STARS)
+const stars = ref<number>(buildStars.stars)
 
 const formattedStars = computed(() =>
   stars.value >= 1000 ? `${(stars.value / 1000).toFixed(1)}k` : stars.value.toLocaleString(),
@@ -22,6 +22,33 @@ const themeTitle = computed(() =>
 
 function toggleTheme() {
   isDark.value = !isDark.value
+}
+
+async function fetchStars(): Promise<number | null> {
+  try {
+    const res = await fetch(`https://ungh.cc/repos/${REPO}`)
+    if (res.ok) {
+      const data = (await res.json()) as { repo?: { stars?: unknown } }
+      const count = data.repo?.stars
+      if (typeof count === 'number' && count >= 0) return count
+    }
+  } catch {
+    // Fall through to GitHub API
+  }
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}`)
+    if (res.ok) {
+      const data = (await res.json()) as { stargazers_count?: unknown }
+      if (typeof data.stargazers_count === 'number' && data.stargazers_count >= 0) {
+        return data.stargazers_count
+      }
+    }
+  } catch {
+    // Keep build-time stars when offline or rate-limited
+  }
+
+  return null
 }
 
 onMounted(async () => {
@@ -43,23 +70,14 @@ onMounted(async () => {
     // Ignore storage access errors
   }
 
-  try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}`)
-    if (!res.ok) return
-    const data = (await res.json()) as { stargazers_count?: unknown }
-    if (typeof data.stargazers_count === 'number' && data.stargazers_count >= 0) {
-      stars.value = data.stargazers_count
-      try {
-        window.localStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({ count: data.stargazers_count, ts: Date.now() }),
-        )
-      } catch {
-        // Ignore storage write errors
-      }
+  const count = await fetchStars()
+  if (count !== null) {
+    stars.value = count
+    try {
+      window.localStorage.setItem(CACHE_KEY, JSON.stringify({ count, ts: Date.now() }))
+    } catch {
+      // Ignore storage write errors
     }
-  } catch {
-    // Keep fallback stars when offline or rate-limited
   }
 })
 </script>
