@@ -46,9 +46,9 @@ HARD_TERM_RULES: tuple[tuple[re.Pattern[str], str, str], ...] = (
         "术语漂移：dot notation 请统一为「点记法」（GLOSSARY.md）",
     ),
     (
-        re.compile(r"基线条件"),
+        re.compile(r"基线条件|基本情形"),
         "glossary-base-case",
-        "术语漂移：「基线条件」请统一为「基本情况」（GLOSSARY.md: base case）",
+        "术语漂移：「基线条件 / 基本情形」请统一为「基本情况」（GLOSSARY.md: base case）",
     ),
     (
         re.compile(r"元祖"),
