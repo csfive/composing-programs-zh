@@ -3,28 +3,28 @@ source: https://composingprograms.com/3ed/sequences
 sourceTitle: 2.2 Sequences
 ---
 
-# 2.2 Sequences
+# 2.2 序列
 
-A sequence is an ordered collection of values. A sequence is not an instance of a particular built-in type in Python, but instead an abstraction: a collection of behaviors.
+序列（sequence）是一组有序的值。在 Python 中，序列并不是某个特定内置类型的实例，而是一种抽象：一组共同的行为。
 
-**Length.** A sequence has a finite length. An empty sequence has length 0.
+**长度**。序列具有有限的长度。空序列的长度为 0。
 
-**Item selection.** A sequence has an item corresponding to any non-negative integer index less than its length, starting at 0 for the first item.
+**元素选取**。对于任意小于序列长度的非负整数索引（index），序列中都有一个与之对应的元素；第一个元素的索引从 0 开始。
 
-While sequences are collections of items, which are values, each sequence itself is also a value. That is, a sequence can be given a name, passed as an argument, or returned from a function.
+尽管序列由多个作为值的元素组成，但每个序列本身也是一个值。也就是说，序列可以被赋予名称、作为参数传入函数，或者作为函数的返回值。
 
-These behaviors are shared among several different data types, the most important of which is the `list`.
+这些行为由多种不同的数据类型共同拥有，其中最重要的一种就是 `list`（列表）。
 
-## Lists
+## 列表
 
-A list can be constructed by placing expressions within square brackets separated by commas. Such an expression is called a list literal.
+列表（list）可以通过将多个表达式放在方括号内、并用逗号分隔来构造。这种表达式称为列表字面值（list literal）。
 
 ```python
 >>> [10, 20]
 [10, 20]
 ```
 
-The items of a list can be accessed in two ways. The first way is via our familiar method of multiple assignment, which unpacks a list into its items and binds each item to a different name.
+访问列表元素有两种方式。第一种是我们已经熟悉的多重赋值（multiple assignment），它会把列表解包成各个元素，并分别绑定到不同的名称上。
 
 ```python
 >>> pair = [10, 20]
@@ -37,7 +37,7 @@ The items of a list can be accessed in two ways. The first way is via our famili
 20
 ```
 
-A second method for accessing the items in a list is by the item selection operator, also expressed using square brackets. Unlike a list literal, a square-brackets expression directly following another expression does not evaluate to a `list` value, but instead selects an item from the value of the preceding expression.
+第二种访问列表元素的方式是使用元素选取运算符，它同样用方括号表示。与列表字面值不同，紧跟在另一个表达式后面的方括号表达式不会求值为 `list` 值，而是从前一个表达式的值中选取一个元素。
 
 ```python
 >>> pair[0]
@@ -46,9 +46,9 @@ A second method for accessing the items in a list is by the item selection opera
 20
 ```
 
-Lists in Python (and sequences in most other programming languages) are 0-indexed, meaning that the index 0 selects the first item, index 1 selects the second, and so on. One intuition that supports this indexing convention is that the index represents how far an item is offset from the beginning of the list.
+Python 中的列表（以及大多数其他编程语言中的序列）采用从 0 开始的索引，这意味着索引 0 选取第一个元素，索引 1 选取第二个元素，依此类推。理解这一约定的一个直观角度是：索引表示某个元素相对于列表开头的偏移量。
 
-The equivalent function for the item selection operator is called `getitem`, and it also uses 0-indexed positions to select items from a list.
+元素选取运算符的等价函数叫做 `getitem`，它同样使用从 0 开始的位置索引来从列表中选取元素。
 
 ```python
 >>> from operator import getitem
@@ -58,9 +58,9 @@ The equivalent function for the item selection operator is called `getitem`, and
 20
 ```
 
-A `list` can have any finite length, and modern computers can work with lists that contain millions of items.
+`list` 可以有任意有限的长度，现代计算机能够轻松处理包含数百万个元素的列表。
 
-The built-in `len` function returns the length of a sequence. Below, `digits` is a list with four items. The item at index 3 is 8.
+内置函数 `len` 返回序列的长度。下面代码中，`digits` 是一个包含四个元素的列表，索引 3 处的元素是 8。
 
 ```python
 >>> digits = [1, 8, 2, 8]
@@ -70,14 +70,14 @@ The built-in `len` function returns the length of a sequence. Below, `digits` is
 8
 ```
 
-Lists can be added together and multiplied by integers. For sequences, addition and multiplication do not add or multiply items, but instead combine and replicate the sequences themselves. That is, the `+` operator (and the `add` function in the `operator` module) returns a list that is the concatenation of the added list arguments. The `*` operator (and the `mul` function in `operator`) can take a list and an integer `k` to return the list that consists of `k` repetitions of the original list.
+列表之间可以相加，也可以与整数相乘。对于序列而言，加法和乘法并不会把元素相加或相乘，而是拼接和重复序列本身。也就是说，`+` 运算符（以及 `operator` 模块中的 `add` 函数）返回两个列表参数拼接而成的新列表。`*` 运算符（以及 `operator` 模块中的 `mul` 函数）可以接收一个列表和一个整数 `k`，返回由原列表重复 `k` 次构成的新列表。
 
 ```python
 >>> [2, 7] + digits * 2
 [2, 7, 1, 8, 2, 8, 1, 8, 2, 8]
 ```
 
-Any values can be included in a list, including another list. Item selection can be applied multiple times in order to select a deeply nested item in a list containing lists.
+任何值都可以放进列表，包括另一个列表。当列表中包含列表时，可以连续多次使用元素选取来访问深层嵌套的元素。
 
 ```python
 >>> pairs = [[10, 20], [30, 40]]
@@ -87,7 +87,7 @@ Any values can be included in a list, including another list. Item selection can
 30
 ```
 
-Allowing lists to contain other lists enables us to create hierarchical structures --- structures made up of parts, which themselves are made up of parts, and so on.
+允许列表包含其他列表，使我们能够构建层次结构——即由多个部分组成的结构，而这些部分本身又由更小的部分组成，如此类推。
 
 ```python
 >>> dog = [['head', ['face', ['nose', 'eyes']], ['ears']], ['body', ['legs', ['paws']]], 'tail']
@@ -95,7 +95,7 @@ Allowing lists to contain other lists enables us to create hierarchical structur
 ['head', ['face', ['nose', 'eyes']], ['ears']]
 ```
 
-We can visualize lists in environment diagrams using _box-and-pointer_ notation. A list is depicted as adjacent boxes that contain the items of the list. Primitive values such as numbers, strings, boolean values, and `None` appear within an item box. Compound values, such as function values and other lists, are indicated by an arrow.
+在环境图中，我们可以用**箱子与指针**（box-and-pointer）表示法来可视化列表。一个列表被画成一组相邻的格子，里面存放着列表的各个元素。像数字、字符串、布尔值和 `None` 这样的基本值会直接写在格子里；而像函数值和其他列表这样的复合值，则通过箭头指向它们。
 
 ```py tutor cumulative=false
 one_two = [1, 2]
@@ -104,15 +104,15 @@ nested = [[1, 2], [],
            [4, lambda: 5]]]
 ```
 
-## Sequence Iteration
+## 序列迭代
 
-In many cases, we would like to iterate over the items of a sequence and perform some computation for each item in turn. This pattern is so common that Python has an additional control statement to process sequential data: the `for` statement.
+在很多情况下，我们希望遍历序列中的每个元素，并依次对每个元素执行某些计算。这种模式非常常见，因此 Python 专门提供了一种控制语句来处理序列数据：`for` 语句。
 
-Consider the problem of counting how many times a value appears in a sequence. We can implement a function to compute this count using a `while` loop.
+考虑这样一个问题：统计某个值在序列中出现的次数。我们可以用 `while` 循环实现一个函数来计算这个次数。
 
 ```python
 >>> def count(s, value):
-        """Count the number of occurrences of value in sequence s."""
+        """统计 value 在序列 s 中出现的次数。"""
         total, index = 0, 0
         while index < len(s):
             if s[index] == value:
@@ -124,11 +124,11 @@ Consider the problem of counting how many times a value appears in a sequence. W
 2
 ```
 
-The Python `for` statement can simplify this function body by iterating over the item values directly without introducing the name `index` at all.
+Python 的 `for` 语句可以直接遍历元素的值，完全不用引入 `index` 这个名称，从而简化函数体。
 
 ```python
 >>> def count(s, value):
-        """Count the number of occurrences of value in sequence s."""
+        """统计 value 在序列 s 中出现的次数。"""
         total = 0
         for item in s:
             if item == value:
@@ -139,39 +139,39 @@ The Python `for` statement can simplify this function body by iterating over the
 2
 ```
 
-A `for` statement consists of a single clause with the form:
+`for` 语句由单个子句构成，形式如下：
 
-```
+```text
 for <name> in <expression>:
     <suite>
 ```
 
-A `for` statement is executed by the following procedure:
+`for` 语句按以下步骤执行：
 
-1. Evaluate the header `<expression>`, which must yield an iterable value.
-2. For each item value in that iterable value, in order:
-   A. Bind `<name>` to that value in the current frame.
-   B. Execute the `<suite>`.
+1. 对头部的 `<expression>` 求值，结果必须是一个可迭代值。
+2. 按顺序针对该可迭代值中的每个元素值：
+   A. 在当前帧中将 `<name>` 绑定到该值。
+   B. 执行语句体 `<suite>`。
 
-This execution procedure refers to _iterable values_. Lists are a type of sequence, and sequences are iterable values. Their items are considered in their sequential order. Python includes other iterable types, but we will focus on sequences for now; the general definition of the term “iterable” appears in [Section 2.8](/3ed/lazy-evaluation#iterables).
+上述执行步骤提到了**可迭代值**（iterable value）。列表是一种序列，而序列属于可迭代值，其元素按序列顺序依次处理。Python 还包含其他可迭代类型，不过我们现在先聚焦于序列；「可迭代对象（iterable）」的通用定义将在「[第 2.8 节](/3ed/lazy-evaluation#可迭代对象)」中介绍。
 
-An important consequence of this evaluation procedure is that `<name>` will be bound to the last item of the sequence after the `for` statement is executed (unless the sequence is empty). The `for` loop introduces yet another way in which the environment can be updated by a statement.
+这一求值步骤带来了一个重要推论：在 `for` 语句执行结束后，`<name>` 会绑定到序列的最后一个元素（除非序列为空）。`for` 循环引入了另一种由语句更新环境的方式。
 
-### Sequence Unpacking
+### 序列解包
 
-A common pattern in programs is to have a sequence of items that are themselves sequences, but all of a fixed length. A `for` statement may include multiple names in its header to “unpack” each item sequence into its respective items. For example, we may have a list of two-item lists.
+程序中有一种常见模式：序列中的元素本身也是序列，而且长度都固定相同。此时，`for` 语句的头部可以包含多个名称，用来把每个元素序列「解包」成各自对应的元素。例如，假设我们有一个由二元素列表组成的列表：
 
 ```python
 >>> pairs = [[1, 2], [2, 2], [2, 3], [4, 4]]
 ```
 
-and wish to find the number of these pairs that have the same first and second item.
+并希望统计其中第一个元素与第二个元素相等的配对有多少个。
 
 ```python
 >>> same_count = 0
 ```
 
-The following `for` statement with two names in its header will bind each name `x` and `y` to the first and second items in each pair, respectively.
+下面这条在头部包含两个名称的 `for` 语句，会把名称 `x` 和 `y` 分别绑定到每个配对的第一个和第二个元素上。
 
 ```python
 >>> for x, y in pairs:
@@ -182,32 +182,32 @@ The following `for` statement with two names in its header will bind each name `
 2
 ```
 
-This pattern of binding multiple names to multiple values in a fixed-length sequence is called _sequence unpacking_; it is the same pattern that we see in assignment statements that bind multiple names to multiple values.
+这种将多个名称同时绑定到定长序列中多个值的模式，称为**序列解包**（sequence unpacking）；它与把多个名称绑定到多个值的赋值语句遵循的是同一种模式。
 
-### Ranges
+### 范围
 
-A `range` is another built-in type of sequence in Python, which represents a range of integers. Ranges are created with `range`, which takes two integer arguments: the first number and one beyond the last number in the desired range.
+`range`（范围）是 Python 中另一种内置的序列类型，用于表示一段连续的整数。范围通过 `range` 创建，它接收两个整数参数：目标范围的第一个数，以及最后一个数加 1 之后的值。
 
 ```python
->>> range(1, 10)  # Includes 1, but not 10
+>>> range(1, 10)  # 包含 1，但不包含 10
 range(1, 10)
 ```
 
-Calling the `list` constructor on a range evaluates to a list with the same items as the range, so that the items can be easily inspected.
+对范围调用 `list` 构造函数会求值为一个包含相同元素的列表，方便我们直接查看其中的元素。
 
 ```python
 >>> list(range(5, 8))
 [5, 6, 7]
 ```
 
-If only one argument is given, it is interpreted as one beyond the last value for a range that starts at 0.
+如果只传入一个参数，它会被解释为从 0 开始的范围中最后一个值加 1 之后的值。
 
 ```python
 >>> list(range(4))
 [0, 1, 2, 3]
 ```
 
-Ranges commonly appear as the expression in a `for` header to specify the number of times that the suite should be executed. A common convention is to use a single underscore character for the name in the `for` header if the name is unused in the suite.
+范围经常出现在 `for` 语句的头部表达式中，用来指定语句体要执行的次数。如果头部中的名称在语句体内根本用不到，一个常见约定是使用单个下划线字符作为该名称。
 
 ```python
 >>> for _ in range(3):
@@ -218,15 +218,15 @@ Go Bears!
 Go Bears!
 ```
 
-This underscore is just another name in the environment as far as the interpreter is concerned, but has a conventional meaning among programmers that indicates the name will not appear in any future expressions.
+对解释器而言，这个下划线只是环境中的一个普通名称，但在程序员的习惯约定中，它表示这个名称不会在后续表达式中出现。
 
-## Sequence Processing
+## 序列处理
 
-Sequences are such a common form of compound data that whole programs are often organized around this single abstraction. Modular components that have sequences as both inputs and outputs can be mixed and matched to perform data processing. Complex components can be defined by chaining together a pipeline of sequence processing operations, each of which is simple and focused.
+序列是一种极为常见的复合数据形式，以至于整个程序常常都围绕这一抽象来组织。输入和输出都是序列的模块化组件可以灵活组合、搭配使用，以完成数据处理。将一系列简单而专注的序列处理操作串联成流水线，就能定义出复杂的组件。
 
-### List Comprehensions
+### 列表推导式
 
-Many sequence processing operations can be expressed by evaluating a fixed expression for each item in a sequence and collecting the resulting values in a result sequence. In Python, a list comprehension is an expression that performs such a computation.
+许多序列处理操作都可以表述为：对序列中的每个元素求值一个固定表达式，并将结果值收集到新的结果序列中。在 Python 中，列表推导式（list comprehension）就是执行这类计算的表达式。
 
 ```python
 >>> odds = [1, 3, 5, 7, 9]
@@ -234,30 +234,30 @@ Many sequence processing operations can be expressed by evaluating a fixed expre
 [2, 4, 6, 8, 10]
 ```
 
-The `for` keyword above is not part of a `for` statement, but instead part of a list comprehension because it is contained within square brackets. The sub-expression `x+1` is evaluated with `x` bound to each item of `odds` in turn, and the resulting values are collected into a list.
+上面代码中的 `for` 关键字并不是 `for` 语句的一部分，而是列表推导式的一部分，因为它出现在方括号内部。子表达式 `x+1` 会在 `x` 依次绑定到 `odds` 的每个元素时求值，求得的结果会被收集进一个列表。
 
-Another common sequence processing operation is to select a subset of values that satisfy some condition. List comprehensions can also express this pattern, for instance selecting all items of `odds` that evenly divide `25`.
+另一种常见的序列处理操作是筛选出满足某种条件的一部分值。列表推导式同样可以表达这种模式，例如选出 `odds` 中所有能整除 `25` 的元素。
 
 ```python
 >>> [x for x in odds if 25 % x == 0]
 [1, 5]
 ```
 
-The general form of a list comprehension is:
+列表推导式的一般形式为：
 
-```
+```text
 [<map expression> for <name> in <sequence expression> if <filter expression>]
 ```
 
-To evaluate a list comprehension, Python evaluates the `<sequence expression>`, which must return an iterable value. Then, for each item in order, the item value is bound to `<name>`, the filter expression is evaluated (if present), and if it evaluates to a true value (or there is no filter), the map expression is evaluated. The values of the map expression are collected into a list.
+求值列表推导式时，Python 首先对 `<sequence expression>` 求值，它必须返回一个可迭代值。然后，按顺序针对其中的每个元素，将元素值绑定到 `<name>`，对过滤表达式求值（如果存在的话）；如果它求值为真值（或者没有过滤表达式），就对映射表达式求值。所有映射表达式求得的值会被收集进一个列表中。
 
-### Aggregation
+### 聚合
 
-A third common pattern in sequence processing is to aggregate all values in a sequence into a single value. The built-in functions `sum`, `min`, and `max` are all examples of aggregation functions.
+序列处理的第三种常见模式是将序列中的所有值聚合（aggregate）为单个值。内置函数 `sum`、`min` 和 `max` 都是聚合函数的例子。
 
-By combining the patterns of evaluating an expression for each item, selecting a subset of items, and aggregating items, we can solve problems using a sequence processing approach.
+把「对每个元素求值表达式」「筛选部分元素」和「聚合元素」这三种模式结合起来，我们就能用序列处理的思路解决问题。
 
-A perfect number is a positive integer that is equal to the sum of its divisors. The divisors of `n` are positive integers less than `n` that divide evenly into `n`. Listing the divisors of `n` can be expressed with a list comprehension.
+完全数是指等于其所有真因数之和的正整数。`n` 的真因数是指小于 `n` 且能整除 `n` 的正整数。列出 `n` 的所有真因数可以用列表推导式来表达。
 
 ```python
 >>> def divisors(n):
@@ -269,14 +269,14 @@ A perfect number is a positive integer that is equal to the sum of its divisors.
 [1, 2, 3, 4, 6]
 ```
 
-Using `divisors`, we can compute all perfect numbers up to 1000 with another list comprehension. (The range begins at 2 because `divisors(1)` is `[1]`, which sums to 1, but 1 is not a perfect number.)
+借助 `divisors`，我们可以再用一个列表推导式计算出 1000 以内的所有完全数。（范围从 2 开始，因为 `divisors(1)` 的结果是 `[1]`，其和为 1，但 1 并不是完全数。）
 
 ```python
 >>> [n for n in range(2, 1000) if sum(divisors(n)) == n]
 [6, 28, 496]
 ```
 
-We can reuse our definition of `divisors` to solve another problem, finding the minimum perimeter of a rectangle with integer side lengths, given its area. The area of a rectangle is its height times its width. Therefore, given the area and height, we can compute the width. We can assert that the height evenly divides the area to ensure that the side lengths are integers.
+我们还可以复用 `divisors` 来解决另一个问题：已知面积，求边长为整数的矩形的最小周长。矩形的面积等于高乘以宽。因此，给定面积和高，就能算出宽。我们可以断言高能整除面积，以确保边长是整数。
 
 ```python
 >>> def width(area, height):
@@ -284,14 +284,14 @@ We can reuse our definition of `divisors` to solve another problem, finding the 
         return area // height
 ```
 
-The perimeter of a rectangle is the sum of its side lengths.
+矩形的周长是各边长之和。
 
 ```python
 >>> def perimeter(width, height):
         return 2 * width + 2 * height
 ```
 
-The height of a rectangle with integer side lengths must be a divisor of its area. We can compute the minimum perimeter by considering all heights.
+边长为整数的矩形，其高一定是面积的因数。考察所有可能的高，就能计算出最小周长。
 
 ```python
 >>> def minimum_perimeter(area):
@@ -312,36 +312,36 @@ The height of a rectangle with integer side lengths must be a divisor of its are
 [4, 6, 8, 8, 12, 10, 16, 12, 12]
 ```
 
-**Type hints.** It is possible to indicate that a formal parameter or return value is a `list` and also that it is a list of items that all have a common type. For example, the type hint `list[int]` indicates that a name should be used for a list of integers.
+**类型提示**。我们既可以标明某个形式参数或返回值是 `list`，也可以进一步说明它是包含同一类型元素的列表。例如，类型提示 `list[int]` 表示该名称应当用于一个整数列表。
 
-A type hint describing `[[1, 2], [3, 4], [5, 6]]` would be `list[list[int]]`, since it is a list containing lists of integers. The fact that each list item contains exactly two integers is not something that a list type hint can specify in Python.
+描述 `[[1, 2], [3, 4], [5, 6]]` 的类型提示是 `list[list[int]]`，因为它是一个包含整数列表的列表。至于每个内层列表恰好包含两个整数这一事实，Python 中的列表类型提示无法指定。
 
 ```python
 >>> def divisible_by(s: list[int], k: int) -> list[int]:
-        "The items in s that are divisible by k."
+        "s 中能被 k 整除的元素。"
         return [n for n in s if n % k == 0]
 
 >>> divisible_by([3, 4, 5, 6, 7, 8], 4)
 [4, 8]
 ```
 
-### Higher-Order Functions
+### 高阶函数
 
-The common patterns we have observed in sequence processing can be expressed using higher-order functions. First, evaluating an expression for each item in a sequence can be expressed by applying a function to each item.
+前面我们在序列处理中观察到的常见模式，也可以用高阶函数（higher-order function）来表达。首先，对序列中的每个元素求值一个表达式，可以表述为将某个函数施加于每个元素。
 
 ```python
 >>> def apply_to_all(map_fn, s):
         return [map_fn(x) for x in s]
 ```
 
-Selecting only items for which some expression is true can be expressed by applying a function to each item.
+只选出使某个表达式为真的元素，可以表述为将一个函数施加于每个元素。
 
 ```python
 >>> def keep_if(filter_fn, s):
         return [x for x in s if filter_fn(x)]
 ```
 
-Finally, many forms of aggregation can be expressed as repeatedly applying a two-argument function to the `reduced` value so far and each item in turn.
+最后，许多形式的聚合操作都可以表述为：反复将一个双参数函数施加于当前累积的 `reduced` 值和序列中的每个元素。
 
 ```python
 >>> def reduce(reduce_fn, s, initial):
@@ -351,7 +351,7 @@ Finally, many forms of aggregation can be expressed as repeatedly applying a two
         return reduced
 ```
 
-Using `mul` as the `reduce_fn` and 1 as the `initial` value, `reduce` can be used to multiply together a sequence of numbers.
+以 `mul` 作为 `reduce_fn`、1 作为 `initial` 值，`reduce` 就可以用来把一个数字序列相乘。
 
 ```python
 >>> from operator import mul
@@ -359,7 +359,7 @@ Using `mul` as the `reduce_fn` and 1 as the `initial` value, `reduce` can be use
 64
 ```
 
-We can find perfect numbers using these higher-order functions as well.
+我们同样可以用这些高阶函数来寻找完全数。
 
 ```python
 >>> def divisors_of(n):
@@ -379,14 +379,14 @@ We can find perfect numbers using these higher-order functions as well.
 [6, 28, 496]
 ```
 
-**Conventional names.** In the computer science community, the more common name for `apply_to_all` is `map` and the more common name for `keep_if` is `filter`. In Python, the built-in `map` and `filter` are generalizations of these functions that do not return lists. These functions are discussed in [Section 2.8](/3ed/lazy-evaluation#built-in-iterators). The `apply_to_all` and `keep_if` functions above are equivalent to applying the `list` constructor to the result of built-in `map` and `filter` calls.
+**惯用名称**。在计算机科学界，`apply_to_all` 更常见的名称是 `map`，`keep_if` 更常见的名称是 `filter`。在 Python 中，内置的 `map` 和 `filter` 是这两个函数的推广，它们并不返回列表。这两个函数将在「[第 2.8 节](/3ed/lazy-evaluation#内置迭代器)」中讨论。上面的 `apply_to_all` 和 `keep_if` 等价于对内置 `map` 和 `filter` 的调用结果再施加 `list` 构造函数。
 
 ```python
 >>> apply_to_all = lambda map_fn, s: list(map(map_fn, s))
 >>> keep_if = lambda filter_fn, s: list(filter(filter_fn, s))
 ```
 
-The `reduce` function is built into the `functools` module of the Python standard library. In this version, the `initial` argument is optional.
+`reduce` 函数内置于 Python 标准库的 `functools` 模块中。在这个版本里，`initial` 参数是可选的。
 
 ```python
 >>> from functools import reduce
@@ -398,13 +398,13 @@ The `reduce` function is built into the `functools` module of the Python standar
 120
 ```
 
-In Python programs, it is more common to use list comprehensions directly rather than higher-order functions, but both approaches to sequence processing are widely used.
+在 Python 程序中，直接使用列表推导式比使用高阶函数更常见，但两种序列处理方式都得到了广泛运用。
 
-## Sequence Abstraction
+## 序列抽象
 
-We have introduced two native data types that satisfy the conditions with which we began this section: length and item selection. Python includes two more behaviors of sequence types that extend the sequence abstraction.
+我们已经介绍了两种原生数据类型，它们都满足本节开头提出的条件：长度和元素选取。Python 还为序列类型提供了另外两种行为，进一步扩展了序列抽象。
 
-**Membership.** A value can be tested for membership in a sequence. Python has two operators `in` and `not in` that evaluate to `True` or `False` depending on whether an item appears in a sequence.
+**成员资格**。我们可以测试某个值是否属于一个序列。Python 提供了 `in` 和 `not in` 两个运算符，根据元素是否出现在序列中而求值为 `True` 或 `False`。
 
 ```python
 >>> digits
@@ -415,9 +415,9 @@ True
 True
 ```
 
-**Slicing.** Sequences contain smaller sequences within them. A _slice_ of a sequence is any contiguous span of the original sequence, designated by a pair of integers. As with the `range` constructor, the first integer indicates the starting index of the slice and the second indicates one beyond the ending index.
+**切片**。序列内部还包含着更小的序列。序列的**切片**（slice）是指原序列中由一对整数指定的任意连续片段。与 `range` 构造函数类似，第一个整数表示切片的起始索引，第二个整数表示结束索引加 1 之后的位置。
 
-In Python, sequence slicing is expressed similarly to item selection, using square brackets. A colon separates the starting and ending indices. Any bound that is omitted is assumed to be an extreme value: 0 for the starting index, and the length of the sequence for the ending index.
+在 Python 中，序列切片的写法与元素选取相似，也使用方括号。起始索引和结束索引之间用冒号分隔。任何省略的边界都会默认为极值：起始索引默认为 0，结束索引默认为序列的长度。
 
 ```python
 >>> digits[0:2]
@@ -426,19 +426,19 @@ In Python, sequence slicing is expressed similarly to item selection, using squa
 [8, 2, 8]
 ```
 
-Enumerating these additional behaviors of the Python sequence abstraction gives us an opportunity to reflect upon what constitutes a useful data abstraction in general. The richness of an abstraction (that is, how many behaviors it includes) has consequences. For users of an abstraction, additional behaviors can be helpful. On the other hand, complicated abstractions take longer for users to learn.
+列举 Python 序列抽象的这些附加行为，正好让我们有机会思考：一般而言，怎样的数据抽象才算好用。抽象的丰富程度（即它包含多少种行为）会产生两方面的影响。对于抽象的使用者来说，更多的行为可以带来便利；但另一方面，复杂的抽象也需要花更多时间去学习。
 
-Sequences have a rich abstraction (with length, item selection, membership, and slicing) because they are so ubiquitous in computing that learning a few complex behaviors is justified. In general, most user-defined abstractions should be kept as simple as possible.
+序列拥有相当丰富的抽象（包含长度、元素选取、成员资格和切片），是因为它在计算中实在无处不在，多学几种稍复杂的行为是值得的。总体而言，大多数用户自定义的抽象都应当尽量保持简洁。
 
-**Further reading.** Slice notation admits a variety of special cases, such as negative starting values, ending values, and step sizes. A complete description appears in the subsection called [slicing a list](https://diveintopython3.net/native-datatypes.html#slicinglists) in Dive Into Python 3. In this chapter, we will only use the basic features described above.
+**延伸阅读**。切片表示法还支持多种特殊情形，例如负数起始值、负数结束值和步长。完整说明可见《Dive Into Python 3》中的[列表切片](https://diveintopython3.net/native-datatypes.html#slicinglists)一节。在本章中，我们只会用到上面介绍的基础特性。
 
-## Strings
+## 字符串
 
-Text values are perhaps more fundamental to computer science than even numbers. Python programs are written and stored as text. The native data type for text in Python is called a string, and corresponds to the constructor `str`.
+对于计算机科学而言，文本值甚至可能比数字更为基础。Python 程序本身就是以文本形式编写和存储的。Python 中表示文本的原生数据类型称为字符串（string），对应的构造函数是 `str`。
 
-There are many details of how strings are represented, expressed, and manipulated in Python. Strings are another example of a rich abstraction, one that requires a substantial commitment on the part of the programmer to master. This section serves as a condensed introduction to essential string behaviors.
+关于 Python 中字符串的表示、书写与操作，有很多细节。字符串是丰富抽象的另一个例子，程序员需要投入不少精力才能掌握它。本节只作为字符串核心行为的简明入门。
 
-String literals can express arbitrary text, surrounded by either single or double quotation marks.
+字符串字面值可以表示任意文本，两端既可以用单引号也可以用双引号括起来。
 
 ```python
 >>> 'I am string!'
@@ -449,9 +449,9 @@ String literals can express arbitrary text, surrounded by either single or doubl
 '您好'
 ```
 
-We have seen strings already in our code, as docstrings, in calls to `print`, and as error messages in `assert` statements.
+我们之前已经在代码中见过字符串了：文档字符串、`print` 调用中的参数，以及 `assert` 语句里的错误消息，都是字符串。
 
-Strings satisfy the two basic conditions of a sequence that we introduced at the beginning of this section: they have a length and they support item selection.
+字符串满足本节开头介绍的序列的两个基本条件：有长度，并且支持元素选取。
 
 ```python
 >>> city = 'Berkeley'
@@ -461,9 +461,9 @@ Strings satisfy the two basic conditions of a sequence that we introduced at the
 'k'
 ```
 
-The items of a string are themselves strings that have only a single character. A character is any single letter of the alphabet, punctuation mark, or other symbol. Unlike many other programming languages, Python does not have a separate character type; any text is a string, and strings that represent single characters have a length of 1.
+字符串中的元素本身也是只包含单个字符的字符串。字符可以是任意单个字母、标点符号或其他符号。与许多其他编程语言不同，Python 没有独立的字符类型；任何文本都是字符串，表示单个字符的字符串长度为 1。
 
-Like lists, strings can also be combined via addition and multiplication.
+与列表一样，字符串也可以通过加法和乘法进行组合。
 
 ```python
 >>> 'Berkeley' + ', CA'
@@ -472,14 +472,14 @@ Like lists, strings can also be combined via addition and multiplication.
 'Shabu Shabu '
 ```
 
-**Membership.** The behavior of strings diverges from other sequence types in Python. The string abstraction does not conform to the full sequence abstraction that we described for lists and ranges. In particular, the membership operator `in` applies to strings, but has an entirely different behavior than when it is applied to other sequences. It matches substrings rather than items.
+**成员资格**。在这里，字符串的行为与 Python 的其他序列类型有所不同。字符串抽象并没有完全遵循我们针对列表和范围描述的完整序列抽象。特别是，成员运算符 `in` 虽然也能用于字符串，但其行为与用于其他序列时完全不同：它匹配的是子字符串，而不是单个元素。
 
 ```python
 >>> 'here' in "Where's Waldo?"
 True
 ```
 
-**Multiline literals.** Strings aren’t limited to a single line. Triple quotes delimit string literals that span multiple lines. We have used this triple quoting extensively already for docstrings.
+**多行字面值**。字符串并不局限于单行。三引号用来界定跨越多行的字符串字面值。我们在文档字符串中已经大量使用过这种三引号写法了。
 
 ```python
 >>> """The Zen of Python
@@ -488,29 +488,29 @@ Read more: import this."""
 'The Zen of Python\nclaims, "Readability counts."\nRead more: import this.'
 ```
 
-In the printed result above, the `\n` (pronounced “_backslash en_”) is a single item that represents a new line. Although it appears as two characters (backslash and “n”), it is considered a single character for the purposes of length and item selection.
+在上面的打印结果中，`\n`（读作「反斜杠 n」）是一个表示换行的单个元素。虽然它看起来像是两个字符（反斜杠和「n」），但在计算长度和选取元素时，它被视作单个字符。
 
-**String coercion.** A string can be created from any object in Python by calling the `str` constructor function with an object value as its argument. This feature of strings is useful for constructing descriptive strings from objects of various types.
+**字符串强制转换**。只要把任意对象值作为参数传给 `str` 构造函数，就能在 Python 中从该对象创建一个字符串。这一特性很适合用来由各种类型的对象构造描述性字符串。
 
 ```python
 >>> str(1 + 1) + ' is an item of ' + str(digits)
 '2 is an item of [1, 8, 2, 8]'
 ```
 
-**String interpolation.** A string can also be created by inserting the string representation of the values of expressions into a larger template, called an f-string or _formatted string literal_. Preceding a string literal by the letter f directs Python to evaluate all expressions contained within braces and include the string representations of their values.
+**字符串插值**。我们还可以把表达式值的字符串表示插入到更大的模板中来创建字符串，这种模板称为 f-string 或**格式化字符串字面值**（formatted string literal）。在字符串字面值前加上字母 `f`，就会指示 Python 对花括号内的所有表达式求值，并将其值的字符串表示包含进来。
 
 ```python
 >>> f'{1 + 1} is an item of {digits}'
 '2 is an item of [1, 8, 2, 8]'
 ```
 
-**Further reading.** Encoding text in computers is a complex topic. In this chapter, we will abstract away the details of how strings are represented. However, for many applications, the particular details of how strings are encoded by computers are essential knowledge. [The strings chapter of Dive Into Python 3](https://diveintopython3.net/strings.html) provides a description of character encodings and Unicode. The [Python tutorial section on f-strings](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals) describes the many ways that the format of values can be specified.
+**延伸阅读**。在计算机中对文本进行编码是一个复杂的话题。在本章中，我们会抽象掉字符串具体表示的细节。然而，对许多应用程序来说，理解计算机如何编码字符串至关重要。[《Dive Into Python 3》的字符串一章](https://diveintopython3.net/strings.html)介绍了字符编码和 Unicode。[Python 教程中关于 f-string 的小节](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals)则说明了指定值格式的各种方式。
 
-## Dictionaries
+## 字典
 
-Dictionaries are Python’s built-in data type for storing and manipulating correspondence relationships. A dictionary is an ordered collection of key-value pairs. The purpose of a dictionary is to provide an abstraction for storing and retrieving values that are looked up not by consecutive integers, but by descriptive keys.
+字典（dictionary）是 Python 用来存储和操作对应关系的内置数据类型。字典是一组有序的键值对（key-value pair）。字典的用途是提供一种抽象，让我们可以不按连续整数、而是通过富有描述性的键（key）来存储和查找值。
 
-Strings commonly serve as keys, because strings are our conventional representation for names of things. This dictionary literal gives the values of various Roman numerals.
+字符串常被用作键，因为我们习惯用字符串来表示事物的名称。下面这个字典字面值给出了几个罗马数字对应的数值。
 
 ```python
 >>> numerals = {'I': 1, 'V': 5, 'X': 10}
@@ -520,23 +520,23 @@ Strings commonly serve as keys, because strings are our conventional representat
 3
 ```
 
-Looking up values by their keys uses the item selection operator that we previously applied to sequences.
+按键查找值时，使用的正是我们之前用于序列的元素选取运算符。
 
 ```python
 >>> numerals['X']
 10
 ```
 
-A dictionary can have at most one value for each key. The order of key-value pairs is determined by the order that the keys first appear, but only the last value is retained.
+字典中每个键最多只能对应一个值。键值对的顺序由键首次出现的顺序决定，但只会保留最后一个值。
 
 ```python
 >>> {'X': 11, 'V': 5, 'X': 10}
 {'X': 10, 'V': 5}
 ```
 
-A key of a dictionary cannot be a list or another dictionary (or, more generally, any other [unhashable](https://docs.python.org/3/glossary.html#term-hashable) value). This restriction is tied to the underlying implementation of [dictionaries in Python](https://docs.python.org/3/library/stdtypes.html#dict).
+字典的键不能是列表或另一个字典（更一般地说，不能是任何其他[不可哈希](https://docs.python.org/3/glossary.html#term-hashable)的值）。这一限制与 [Python 中字典](https://docs.python.org/3/library/stdtypes.html#dict)的底层实现有关。
 
-Dictionaries also support ways of iterating over the key-value pairs of a dictionary. The simplest approach iterates over the keys using a `for` statement.
+字典也支持多种方式来遍历其中的键值对。最简单的方式是使用 `for` 语句遍历键。
 
 ```python
 >>> for k in numerals:
@@ -546,24 +546,24 @@ key: V value: 5
 key: X value: 10
 ```
 
-Similarly, it’s possible to create a list of a dictionary’s keys.
+同样，也可以把字典的所有键转换成列表。
 
 ```python
 >>> list(numerals)
 ['I', 'V', 'X']
 ```
 
-Dictionaries can appear in environment diagrams as well.
+字典同样可以出现在环境图中。
 
 ```py tutor cumulative=false
 numerals = {'I': 1, 'V': 5, 'X': 10}
 ```
 
-The type hint for a dictionary can be just `dict` or specify a type for the keys and a type for the values. For example, the type hint describing the `numerals` dictionary would be `dict[str, int]`.
+字典的类型提示可以只写 `dict`，也可以同时指定键的类型和值的类型。例如，描述 `numerals` 字典的类型提示是 `dict[str, int]`。
 
-### Dot Notation
+### 点记法
 
-Using a _dot expression_, it is also possible to iterate over the values or key-value pairs of a dictionary. A dot expression is a way to access parts of compound data or access behavior that is specific to the type of the value. The many details of dot notation are discussed in section 2.5 on object-oriented programming. For now, it is sufficient to know that `.values()` accesses the values of a dictionary and `.items()` accesses the key-value pairs. These are called _methods_ of the dictionary.
+借助**点表达式**（dot expression），我们还可以遍历字典的值或键值对。点表达式是一种用来访问复合数据的组成部分，或者访问与某值类型相关的特定行为的方式。关于点记法的更多细节将在「第 2.5 节」面向对象编程部分讨论。目前，只需知道 `.values()` 可以访问字典的所有值，`.items()` 可以访问所有键值对就够了。这些称为字典的**方法**（method）。
 
 ```python
 >>> for v in numerals.values():
@@ -578,7 +578,7 @@ V 5
 X 10
 ```
 
-Another useful method on dictionaries is `get`, which returns either the value for a key, if the key is present, or a default value. The arguments to `get` are the key and the default value.
+字典上另一个实用的方法是 `get`：如果键存在，它返回该键对应的值，否则返回一个默认值。`get` 接收两个参数，分别是键和默认值。
 
 ```python
 >>> numerals.get('A', 0)
@@ -587,23 +587,23 @@ Another useful method on dictionaries is `get`, which returns either the value f
 5
 ```
 
-A list of key-value pairs can be converted into a dictionary by calling `dict`.
+调用 `dict` 可以把一个键值对列表转换为字典。
 
 ```python
 >>> dict([[3, 9], [4, 16], [5, 25]])
 {3: 9, 4: 16, 5: 25}
 ```
 
-Dictionaries also have a comprehension syntax analogous to those of lists. A key expression and a value expression are separated by a colon. Evaluating a dictionary comprehension creates a new dictionary object.
+字典也有类似列表推导式的推导式语法。键表达式和值表达式之间用冒号分隔。求值字典推导式会创建一个新的字典对象。
 
 ```python
 >>> {x: x*x for x in range(3,6)}
 {3: 9, 4: 16, 5: 25}
 ```
 
-## Tuples
+## 元组
 
-A tuple is a sequence that can be the key of a dictionary (as long as the tuple contains no disallowed values such as lists or dictionaries). It is created using a tuple literal that separates item expressions by commas. Parentheses are optional but almost always included in practice. Any values can be placed within tuples.
+元组（tuple）是一种可以作为字典键的序列（只要该元组不包含列表或字典等不允许作为键的值）。它通过元组字面值创建，用逗号分隔各个元素表达式。圆括号是可选的，但在实践中几乎总是会加上。任何值都可以放进元组中。
 
 ```python
 >>> 1, 2 + 3
@@ -614,16 +614,16 @@ A tuple is a sequence that can be the key of a dictionary (as long as the tuple 
 <class 'tuple'>
 ```
 
-Empty and one-item tuples have special literal syntax.
+空元组和单元素元组有特殊的字面值语法。
 
 ```python
->>> ()    # 0 items
+>>> ()    # 0 个元素
 ()
->>> (10,) # 1 item
+>>> (10,) # 1 个元素
 (10,)
 ```
 
-Like lists, tuples have a finite length and support item selection, slicing, and membership. Their items can also be unpacked using assignment.
+与列表一样，元组具有有限的长度，并支持元素选取、切片和成员资格测试。它的元素也可以通过赋值来解包。
 
 ```python
 >>> code = ('up', 'up', 'down', 'down') + ('left', 'right') * 2
@@ -642,7 +642,7 @@ True
 'down'
 ```
 
-The type hint for a tuple can specify the type of value in each position, since tuples are often used to hold multiple types. The example below contains a type hint `tuple[str, int]` for a two-item tuple holding a `str` and then an `int`. This format of type hint differs from list type hints, which only specify one shared type for all the items in the list. As a consequence, the type hint for a tuple can specify the length of a tuple, while the type hint for a list cannot.
+由于元组常常用来存放多种类型的值，因此元组的类型提示可以逐个指定每个位置上值的类型。下面的例子包含一个类型提示 `tuple[str, int]`，表示一个二元素元组，依次存放一个 `str` 和一个 `int`。这种类型提示格式与列表的类型提示不同，列表的类型提示只能为所有元素指定一个共同类型。因此，元组的类型提示能够指定元组的长度，而列表的类型提示不能。
 
 ```python
 >>> def display_age(person: tuple[str, int], year: int) -> None:
@@ -654,7 +654,7 @@ The type hint for a tuple can specify the type of value in each position, since 
 Keanu Reeves was 35 years old in 1999
 ```
 
-If a dictionary needs compound keys, tuples are a common choice. This dictionary distinguishes between Michael Jordan the basketball player and Michael B. Jordan the actor by associating each with his birth year.
+如果字典需要复合键，元组是一个常见选择。下面这个字典通过出生年份来区分篮球运动员迈克尔·乔丹（Michael Jordan）和演员迈克尔·B·乔丹（Michael B. Jordan）。
 
 ```python
 >>> top_movies = {
@@ -665,4 +665,4 @@ If a dictionary needs compound keys, tuples are a common choice. This dictionary
 'Space Jam'
 ```
 
-A precise type hint describing the `top_movies` dictionary would be `dict[tuple[str, int], str]`, which describes that the keys are two-element tuples and the values are strings.
+描述 `top_movies` 字典的精确类型提示是 `dict[tuple[str, int], str]`，表明它的键是二元素元组，值是字符串。

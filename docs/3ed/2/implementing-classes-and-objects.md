@@ -3,17 +3,17 @@ source: https://composingprograms.com/3ed/implementing-classes-and-objects
 sourceTitle: 2.6 Implementing Classes and Objects
 ---
 
-# 2.6 Implementing Classes and Objects
+# 2.6 实现类和对象
 
-When working in the object-oriented programming paradigm, we use the object metaphor to guide the organization of our programs. Most logic about how to represent and manipulate data is expressed within class declarations. In this section, we see that classes and objects can themselves be represented using just functions and dictionaries. The purpose of implementing an object system in this way is to illustrate that using the object metaphor does not require a special programming language. Programs can be object-oriented, even in programming languages that do not have a built-in object system.
+在使用面向对象编程范式（object-oriented programming paradigm）时，我们借助对象隐喻（object metaphor）来指导程序的组织方式。关于如何表示和操作数据的大部分逻辑，都写在类声明中。在本节中，我们将看到，类和对象本身也可以仅用函数和字典来表示。用这种方式实现一个对象系统，是为了说明使用对象隐喻并不需要特殊的编程语言。即使在没有内置对象系统的编程语言中，程序同样可以采用面向对象的方式来编写。
 
-In order to implement objects, we will abandon dot notation (which does require built-in language support), but create dictionaries that behave in much the same way as built-in classes and instances. Mirroring Python’s built-in object system, we will send messages between instances, classes, and base classes. In our implementation, the messages are strings rather than attribute names, and the attributes themselves are stored in dictionaries.
+为了实现对象，我们将放弃点记法（dot notation）——它确实需要内置的语言支持——转而创建在行为上与内置类和实例非常相似的字典。模仿 Python 的内置对象系统，我们将在实例、类和基类（base class）之间发送消息。在我们的实现中，消息是字符串而不是属性名，而属性本身则存储在字典中。
 
-Our implementation is not meant to follow every detail of the Python type system, but instead to capture the core functionality that supports object-oriented programming.
+我们的实现并不打算复刻 Python 类型系统的每一个细节，而是旨在抓住支持面向对象编程的核心功能。
 
-## Dispatch Dictionaries
+## 分派字典
 
-Our implementation will be designed around _dispatch dictionaries_, which are dictionaries with string keys and function values that are used to respond to messages. An example of a dispatch dictionary appears below. This one responds to messages `"add"` and `"subtract"` that manipulate a count stored as the item in a one-item list.
+我们的实现将围绕**分派字典**（dispatch dictionary）来设计。分派字典是以字符串为键、以函数为值的字典，用于响应消息。下面是一个分派字典的示例。它响应 `"add"` 和 `"subtract"` 两条消息，用来操作保存在一个单元素列表中的计数值。
 
 ```python
 >>> def counter():
@@ -43,15 +43,15 @@ Our implementation will be designed around _dispatch dictionaries_, which are di
 7
 ```
 
-## Instances
+## 实例
 
-We begin with instances. An instance has named attributes, such as the balance of an account, which can be set and retrieved. We implement an instance using a dispatch dictionary that responds to messages that “get” and “set” attribute values. Attributes themselves are stored in a local dictionary called `attributes`.
+我们从实例开始。实例具有命名属性（例如账户余额），这些属性可以被设置和获取。我们用一个分派字典来实现实例，它响应用来「获取」和「设置」属性值的消息。属性本身存储在一个名为 `attributes` 的局部字典中。
 
-To begin our implementation, we assume that we have a class implementation that can look up any names that are not part of the instance. We pass in a class to `make_instance` as the parameter `cls`.
+为了开始我们的实现，先假设我们已经有了一个类的实现，能够查找不属于实例的任何名称。我们将类作为形参 `cls` 传入 `make_instance`。
 
 ```python
 >>> def make_instance(cls):
-        """Return a new object instance, which is a dispatch dictionary."""
+        """返回一个新的对象实例（即分派字典）。"""
         def get_value(name):
             if name in attributes:
                 return attributes[name]
@@ -65,13 +65,13 @@ To begin our implementation, we assume that we have a class implementation that 
         return instance
 ```
 
-The `instance` is a dispatch dictionary that responds to the messages `get` and `set`. The `set` message corresponds to attribute assignment in Python’s object system: all assigned attributes are stored directly within the object’s local attribute dictionary. In `get`, if `name` does not appear in the local `attributes` dictionary, then it is looked up in the class. If the `value` returned by `cls` is a function, it must be bound to the instance.
+`instance` 是一个分派字典，响应 `get` 和 `set` 消息。`set` 消息对应 Python 对象系统中的属性赋值：所有赋值的属性都直接存储在对象的局部属性字典中。在 `get` 中，如果 `name` 没有出现在局部的 `attributes` 字典里，就会去类中查找。如果 `cls` 返回的 `value` 是一个函数，它就必须绑定到该实例上。
 
-**Bound method values.** The `get_value` function in `make_instance` finds a named attribute in its class with `get`, then calls `bind_method`. Binding a method only applies to function values, and it creates a bound method value from a function value by inserting the instance as the first argument:
+**绑定方法值**（bound method value）。`make_instance` 中的 `get_value` 函数通过 `get` 在其类中查找命名属性，然后调用 `bind_method`。方法绑定仅适用于函数值，它通过把实例作为第一个参数插入函数调用，从而从函数值创建出一个绑定方法值：
 
 ```python
 >>> def bind_method(value, instance):
-        """Return a bound method if value is callable, or value otherwise."""
+        """如果 value 可调用，则返回绑定方法，否则返回 value。"""
         if callable(value):
             def method(*args):
                 return value(instance, *args)
@@ -80,17 +80,17 @@ The `instance` is a dispatch dictionary that responds to the messages `get` and 
             return value
 ```
 
-The `def method(*args)` syntax allows `method` to take any number of arguments and binds the name `args` to a tuple containing all of the arguments passed in. Similarly, the `value(instance, *args)` syntax calls `value` on multiple arguments, including `instance` as the first argument and each item within `args` as an additional argument. The built-in `callable` function returns whether its argument can be called.
+`def method(*args)` 语法允许 `method` 接收任意数量的参数，并将名称 `args` 绑定到一个包含所有传入参数的元组。同样，`value(instance, *args)` 语法会用多个参数调用 `value`，其中包括作为第一个参数的 `instance` 以及 `args` 中的每一个元素。内置函数 `callable` 返回其参数是否可调用。
 
-When a method is called, the first parameter `self` will be bound to the value of `instance` by this definition.
+按照这个定义，当一个方法被调用时，第一个形参 `self` 将被绑定到 `instance` 的值。
 
-## Classes
+## 类
 
-A class is also an object, both in Python’s object system and the system we are implementing here. For simplicity, we say that classes do not themselves have a class. (In Python, classes do have classes; almost all classes share the same class, called `type`.) A class can respond to `get` and `set` messages, as well as the `new` message:
+无论是在 Python 的对象系统中，还是在我们这里实现的系统中，类本身也是对象。为了简化起见，我们规定类本身不再有类。（在 Python 中，类确实有类；几乎所有类都共享同一个类，称为 `type`。）类可以响应 `get` 和 `set` 消息，也可以响应 `new` 消息：
 
 ```python
 >>> def make_class(attributes, base_class=None):
-        """Return a new class, which is a dispatch dictionary."""
+        """返回一个新类（即分派字典）。"""
         def get_value(name):
             if name in attributes:
                 return attributes[name]
@@ -104,13 +104,13 @@ A class is also an object, both in Python’s object system and the system we ar
         return cls
 ```
 
-Unlike an instance, the `get` function for classes does not query its class when an attribute is not found, but instead queries its `base_class`. No method binding is required for classes.
+与实例不同，类的 `get` 函数在找不到属性时不会查询它自己的类，而是查询它的 `base_class`。类不需要进行方法绑定。
 
-**Initialization.** The `new` function in `make_class` calls `init_instance`, which first makes a new instance, then invokes a method called `__init__`.
+**初始化**（initialization）。`make_class` 中的 `new` 函数会调用 `init_instance`，后者先创建一个新实例，再调用名为 `__init__` 的方法。
 
 ```python
 >>> def init_instance(cls, *args):
-        """Return a new object with type cls, initialized with args."""
+        """返回一个类型为 cls、用 args 初始化的新对象。"""
         instance = make_instance(cls)
         init = cls['get']('__init__')
         if init:
@@ -118,30 +118,30 @@ Unlike an instance, the `get` function for classes does not query its class when
         return instance
 ```
 
-This final function completes our object system. We now have instances, which `set` locally but fall back to their classes on `get`. After an instance looks up a name in its class, it binds itself to function values to create methods. Finally, classes can create `new` instances, and they apply their `__init__` constructor function immediately after instance creation.
+这最后一个函数完成了我们的对象系统。如今我们有了实例，它在 `set` 时把属性保存在本地，在 `get` 时如果本地没有，就会回退到所属的类中查找。实例在类中找到某个名称后，会把自身绑定到函数值上以创建方法。最后，类可以创建 `new` 实例，并在实例创建后立即应用它们的 `__init__` 构造函数。
 
-In this object system, the only function that should be called by the user is `make_class`. All other functionality is enabled through message passing. Similarly, Python’s object system is invoked via the `class` statement, and all of its other functionality is enabled through dot expressions and calls to classes.
+在这个对象系统中，用户唯一应该调用的函数是 `make_class`。其他所有功能都通过消息传递（message passing）来实现。同样，Python 的对象系统通过 `class` 语句调用，其余所有功能都通过点表达式（dot expression）和类调用来实现。
 
-## Using Implemented Objects
+## 使用实现的对象
 
-We now return to use the bank account example from the previous section. Using our implemented object system, we will create an `Account` class, a `CheckingAccount` subclass, and an instance of each.
+现在我们回到上一节的银行账户示例。使用我们实现的对象系统，我们将创建一个 `Account` 类、一个 `CheckingAccount` 子类（subclass），以及它们各自的实例。
 
-The `Account` class is created through a `make_account_class` function, which has structure similar to a `class` statement in Python, but concludes with a call to `make_class`.
+`Account` 类通过 `make_account_class` 函数创建，它的结构类似于 Python 中的 `class` 语句，但最后以调用 `make_class` 结尾。
 
 ```python
 >>> def make_account_class():
-        """Return the Account class, which has deposit and withdraw methods."""
+        """返回具有 deposit 和 withdraw 方法的 Account 类。"""
         interest = 0.02
         def __init__(self, account_holder):
             self['set']('holder', account_holder)
             self['set']('balance', 0)
         def deposit(self, amount):
-            """Increase the account balance by amount and return the new balance."""
+            """将账户余额增加 amount，并返回新余额。"""
             new_balance = self['get']('balance') + amount
             self['set']('balance', new_balance)
             return self['get']('balance')
         def withdraw(self, amount):
-            """Decrease the account balance by amount and return the new balance."""
+            """将账户余额减少 amount，并返回新余额。"""
             balance = self['get']('balance')
             if amount > balance:
                 return 'Insufficient funds'
@@ -150,21 +150,21 @@ The `Account` class is created through a `make_account_class` function, which ha
         return make_class(locals())
 ```
 
-The final call to `locals` returns a dictionary with string keys that contains the name-value bindings in the current local frame.
+最后的 `locals` 调用返回一个以字符串为键的字典，其中包含当前局部帧（local frame）中的所有名称-值绑定。
 
-The `Account` class is finally instantiated via assignment.
+最后通过赋值得到 `Account` 类。
 
 ```python
 >>> Account = make_account_class()
 ```
 
-Then, an account instance is created via the `new` message, which requires a name to go with the newly created account.
+然后，通过 `new` 消息创建一个账户实例，创建时需要传入新账户的持有者名称。
 
 ```python
 >>> kirk_account = Account['new']('Kirk')
 ```
 
-Then, `get` messages passed to `kirk_account` retrieve properties and methods. Methods can be called to update the balance of the account.
+接着，向 `kirk_account` 传递 `get` 消息可以获取属性和方法。调用方法可以更新账户余额。
 
 ```python
 >>> kirk_account['get']('holder')
@@ -177,7 +177,7 @@ Then, `get` messages passed to `kirk_account` retrieve properties and methods. M
 15
 ```
 
-As with the Python object system, setting an attribute of an instance does not change the corresponding attribute of its class.
+与 Python 的对象系统一样，设置实例的某个属性不会改变其类中对应的属性。
 
 ```python
 >>> kirk_account['set']('interest', 0.04)
@@ -185,11 +185,11 @@ As with the Python object system, setting an attribute of an instance does not c
 0.02
 ```
 
-**Inheritance.** We can create a subclass `CheckingAccount` by overloading a subset of the class attributes. In this case, we change the `withdraw` method to impose a fee, and we reduce the interest rate.
+**继承**（inheritance）。我们可以通过重载一部分类属性来创建子类 `CheckingAccount`。在这里，我们修改 `withdraw` 方法以收取手续费，并降低利率。
 
 ```python
 >>> def make_checking_account_class():
-        """Return the CheckingAccount class, which imposes a $1 withdrawal fee."""
+        """返回收取 1 美元取款手续费的 CheckingAccount 类。"""
         interest = 0.01
         withdraw_fee = 1
         def withdraw(self, amount):
@@ -198,14 +198,14 @@ As with the Python object system, setting an attribute of an instance does not c
         return make_class(locals(), Account)
 ```
 
-In this implementation, we call the `withdraw` function of the base class `Account` from the `withdraw` function of the subclass, as we would in Python’s built-in object system. We can create the subclass itself and an instance, as before.
+在这个实现中，我们从子类的 `withdraw` 函数内部调用基类 `Account` 的 `withdraw` 函数，就像在 Python 的内置对象系统中那样。我们可以像之前一样创建子类本身以及它的实例。
 
 ```python
 >>> CheckingAccount = make_checking_account_class()
 >>> spock_acct = CheckingAccount['new']('Spock')
 ```
 
-Deposits behave identically, as does the constructor function. withdrawals impose the $1 fee from the specialized `withdraw` method, and `interest` has the new lower value from `CheckingAccount`.
+存款的行为和构造函数的行为都完全一样。取款时会按特化后的 `withdraw` 方法收取 1 美元手续费，而 `interest` 则取 `CheckingAccount` 中更低的新值。
 
 ```python
 >>> spock_acct['get']('interest')
@@ -216,4 +216,4 @@ Deposits behave identically, as does the constructor function. withdrawals impos
 14
 ```
 
-Our object system built upon dictionaries is quite similar in implementation to the built-in object system in Python. In Python, an instance of any user-defined class has a special attribute `__dict__` that stores the local instance attributes for that object in a dictionary, much like our `attributes` dictionary. Python differs because it distinguishes certain special methods that interact with built-in functions to ensure that those functions behave correctly for arguments of many different types. Functions that operate on different types are the subject of the next section.
+我们基于字典构建的对象系统，在实现上与 Python 的内置对象系统非常相似。在 Python 中，任何用户定义类的实例都有一个特殊属性 `__dict__`，它把该对象的局部实例属性存储在一个字典中，就像我们的 `attributes` 字典一样。Python 的不同之处在于，它区分了某些与内置函数交互的特殊方法（special method），以确保这些函数面对许多不同类型的参数时都能正确运行。能够操作不同类型参数的函数，将是下一节的主题。

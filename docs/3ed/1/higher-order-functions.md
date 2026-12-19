@@ -3,18 +3,18 @@ source: https://composingprograms.com/3ed/higher-order-functions
 sourceTitle: 1.6 Higher-Order Functions
 ---
 
-# 1.6 Higher-Order Functions
+# 1.6 高阶函数
 
-> Video: [Higher-Order Functions](https://www.youtube.com/watch?v=UlXvz-34Me0)
+> 视频：[Higher-Order Functions](https://www.youtube.com/watch?v=UlXvz-34Me0)
 
-We have seen that functions describe compound operations independent of the particular values of their arguments. That is, in `square`,
+我们已经看到，函数描述的是不依赖具体参数值的复合运算。也就是说，在 `square` 中：
 
 ```python
 >>> def square(x):
         return x * x
 ```
 
-we are not talking about the square of a particular number, but rather about a method for obtaining the square of any number. Of course, we could get along without ever defining this function, by always writing expressions such as
+我们谈论的并不是某个特定数的平方，而是求任意一个数平方的方法。当然，我们也可以根本不定义这个函数，每次都直接写这样的表达式：
 
 ```python
 >>> 3 * 3
@@ -23,15 +23,15 @@ we are not talking about the square of a particular number, but rather about a m
 25
 ```
 
-and never mentioning `square` explicitly. This practice would suffice for simple computations such as `square`, but would become arduous for more complex examples such as `abs` or `fib`. In general, lacking function definition would put us at the disadvantage of forcing us to work always at the level of the particular operations that happen to be primitives in the language (multiplication, in this case) rather than in terms of functional abstractions. Our programs would be able to compute squares, but our language would lack the ability to express the concept of squaring.
+自始至终都不显式提到 `square`。对于像 `square` 这样简单的计算，这么做还勉强应付得来；但换作 `abs` 或 `fib` 这类更复杂的例子，就会变得非常繁琐。总的来说，缺少函数定义会迫使我们始终停留在语言自带的基本运算（在这里就是乘法）这一层面上工作，而无法使用函数抽象。我们的程序虽然能算出平方值，但语言本身却无法表达「平方」这个概念。
 
-One of the things we should demand from a powerful programming language is the ability to build abstractions by assigning names to common patterns and then to work in terms of the names directly. Functions provide this ability. As we will see in the following examples, there are common programming patterns that recur in code, but are used with a number of different functions. These patterns can also be abstracted, by giving them names.
+一门强大的编程语言应当具备这样一种能力：给常见的模式赋予名称，借此构建抽象，然后直接通过这些名称来工作。函数就提供了这种能力。正如接下来的例子所示，有些常见的编程模式会在代码中反复出现，只不过每次搭配的是不同的函数。我们同样可以通过给这些模式命名，把它们抽象出来。
 
-To express certain general patterns as named concepts, we will need to construct functions that can accept other functions as arguments or return functions as values. Functions that manipulate functions are called higher-order functions. This section shows how higher-order functions can serve as powerful abstraction mechanisms, vastly increasing the expressive power of our language.
+为了将某些通用模式表达成具名概念，我们需要构造能够接收其他函数作为参数，或者将函数作为值返回的函数。操作函数的函数称为**高阶函数**（higher-order function）。本节将展示高阶函数如何充当强大的抽象机制，极大增强语言的表达能力。
 
-## Functions as Arguments
+## 函数作为参数
 
-Consider the following three functions, which all compute summations. The first, `sum_naturals`, computes the sum of natural numbers up to `n`:
+先来看下面三个函数，它们都用来计算求和。第一个函数 `sum_naturals` 计算从 1 到 `n` 的自然数之和：
 
 ```python
 >>> def sum_naturals(n):
@@ -45,7 +45,7 @@ Consider the following three functions, which all compute summations. The first,
 5050
 ```
 
-The second, `sum_cubes`, computes the sum of the cubes of natural numbers up to `n`.
+第二个函数 `sum_cubes` 计算从 1 到 `n` 的自然数立方之和：
 
 ```python
 >>> def sum_cubes(n):
@@ -59,13 +59,13 @@ The second, `sum_cubes`, computes the sum of the cubes of natural numbers up to 
 25502500
 ```
 
-The third, `pi_sum`, computes the sum of terms in the series
+第三个函数 `pi_sum` 计算下面这个级数各项之和：
 
 $$
 \frac{8}{1 \cdot 3} + \frac{8}{5 \cdot 7} + \frac{8}{9 \cdot 11} + \dots
 $$
 
-which converges to $\pi$ (very slowly).
+它会（非常缓慢地）收敛到 $\pi$。
 
 ```python
 >>> def pi_sum(n):
@@ -79,9 +79,9 @@ which converges to $\pi$ (very slowly).
 3.1365926848388144
 ```
 
-These three functions clearly share a common underlying pattern. They are for the most part identical, differing only in name and the expression involving `k` used to compute the term to be added. We could generate each of the functions by filling in slots in the same template:
+这三个函数显然共享同一个底层模式。它们绝大部分内容都一模一样，唯一不同的地方在于函数名，以及那个用来计算待累加项、包含 `k` 的表达式。我们其实可以把同一个模板里的空位填上，从而生成这三个函数：
 
-```
+```text
 def <name>(n):
     total, k = 0, 1
     while k <= n:
@@ -90,9 +90,9 @@ def <name>(n):
     return total
 ```
 
-The presence of such a common pattern is strong evidence that there is a useful abstraction waiting to be brought to the surface. Each of these functions is a summation of terms. As program designers, we would like our language to be powerful enough so that we can write a function that expresses the concept of summation itself rather than only functions that compute particular sums. We can do so readily in Python by taking the common template shown above and transforming the “slots” into formal parameters:
+出现如此明显的公共模式，说明背后正隐藏着一个值得提炼出来的有用抽象。这些函数本质上都是对一系列项求和。作为程序设计者，我们希望语言足够强大，能让我们直接写出一个表达「求和」本身概念的函数，而不是只能编写一个个计算特定总和的函数。在 Python 中，我们很容易做到这一点：把上面这个公共模板里的「空位」变成形式参数。
 
-In the example below, `summation` takes as its two arguments the upper bound `n` together with the function `term` that computes the kth term. We can use `summation` just as we would any function, and it expresses summations succinctly. Take the time to step through this example, and notice how binding `cube` to the local name `term` ensures that the result `1*1*1 + 2*2*2 + 3*3*3 = 36` is computed correctly. In this example, frames which are no longer needed are removed to save space.
+在下面的例子中，`summation` 接收两个参数：上界 `n`，以及用来计算第 k 项的函数 `term`。我们可以像调用任何其他函数一样使用 `summation`，它非常简洁地表达了求和这一概念。请花点时间单步执行下面的示例，留意把 `cube` 绑定到局部名称 `term` 后，程序是如何正确算出 `1*1*1 + 2*2*2 + 3*3*3 = 36` 的。为了节省空间，这个示例中不再需要的帧会被移除。
 
 ```py tutor step=3 cumulative=false
 def summation(n, term):
@@ -111,7 +111,7 @@ def sum_cubes(n):
 result = sum_cubes(3)
 ```
 
-Using an `identity` function that returns its argument, we can also sum natural numbers using exactly the same `summation` function.
+借助一个直接返回其参数的 `identity` 函数，我们同样可以用这个 `summation` 函数来计算自然数之和。
 
 ```python
 >>> def summation(n, term):
@@ -131,14 +131,14 @@ Using an `identity` function that returns its argument, we can also sum natural 
 55
 ```
 
-The `summation` function can also be called directly, without defining another function for a specific sequence.
+`summation` 函数也可以直接调用，不必为某个特定数列再专门定义一个新函数。
 
 ```python
 >>> summation(10, square)
 385
 ```
 
-We can define `pi_sum` using our `summation` abstraction by defining a function `pi_term` to compute each term. We pass the argument `1e6`, a shorthand for `1 * 10^6 = 1000000`, to generate a close approximation to pi.
+我们还可以用 `summation` 抽象来重新定义 `pi_sum`，只需先定义一个计算每一项的函数 `pi_term`。传入参数 `1e6`（即 `1 * 10^6 = 1000000` 的简写），就能得到相当接近 $\pi$ 的近似值。
 
 ```python
 >>> def pi_term(x):
@@ -151,15 +151,15 @@ We can define `pi_sum` using our `summation` abstraction by defining a function 
 3.141592153589902
 ```
 
-## Functions as General Methods
+## 函数作为通用方法
 
-We introduced user-defined functions as a mechanism for abstracting patterns of numerical operations so as to make them independent of the particular numbers involved. With higher-order functions, we begin to see a more powerful kind of abstraction: some functions express general methods of computation, independent of the particular functions they call.
+前面我们引入用户定义函数，是为了把数值运算的模式抽象出来，使它们不依赖于所涉及的具体数字。借助高阶函数，我们开始见到一种更强大的抽象：有些函数能够表达通用的计算方法，而不依赖于它们所调用的具体函数。
 
-Despite this conceptual extension of what a function means, our environment model of how to evaluate a call expression extends gracefully to the case of higher-order functions, without change. When a user-defined function is applied to some arguments, the formal parameters are bound to the values of those arguments (which may be functions) in a new local frame.
+尽管函数含义在概念上有了这样的扩展，但我们用于描述调用表达式求值过程的环境模型无需任何修改，就能自然地推广到高阶函数的情形。将用户定义函数施加于某些参数时，会在一个新的局部帧中把形式参数绑定到这些参数的值（这些值本身可以是函数）。
 
-Consider the following example, which implements a general method for iterative improvement and uses it to compute the [golden ratio](https://www.geom.uiuc.edu/~demo5337/s97b/art.htm). The golden ratio, often called “phi” or $\phi$, is a number near 1.6 that appears frequently in nature, art, and architecture. It’s the number that’s exactly one more than its reciprocal: $\phi = 1 + \frac{1}{\phi}$.
+来看下面这个例子，它实现了一个通用的迭代改进（iterative improvement）方法，并用它计算[黄金分割比](https://www.geom.uiuc.edu/~demo5337/s97b/art.htm)。黄金分割比常称作「phi」或 $\phi$，它是一个接近 1.6 的数，频繁出现在自然界、艺术和建筑中。它恰好等于自己的倒数加 1：$\phi = 1 + \frac{1}{\phi}$。
 
-An iterative improvement algorithm begins with a `guess` of a solution to an equation. It repeatedly applies an `update` function to improve that guess, and applies a `close` comparison to check whether the current `guess` is “close enough” to be considered correct.
+迭代改进算法从方程解的一个猜测值 `guess` 出发，反复施加 `update` 函数来改进这个猜测，同时调用 `close` 比较函数来判断当前 `guess` 是否已经「足够接近」，可以视作正确答案。
 
 ```python
 >>> def improve(update, close, guess=1):
@@ -168,9 +168,9 @@ An iterative improvement algorithm begins with a `guess` of a solution to an equ
         return guess
 ```
 
-This `improve` function is a general expression of repetitive refinement. It doesn’t specify what problem is being solved: those details are left to the `update` and `close` functions passed in as arguments.
+`improve` 函数是重复改进过程的通用表达。它并没有指明正在解决什么问题：这些细节全部交给了作为参数传入的 `update` 和 `close` 函数。
 
-Among the well-known properties of the golden ratio are that it can be computed by repeatedly summing the inverse of any positive number with 1, and that it is one less than its square. We can express these properties as functions to be used with `improve`.
+黄金分割比有两条广为人知的性质：反复取任意正数的倒数并加 1 可以收敛到它；而且它的平方比它本身大 1。我们可以把这两条性质写成函数，交给 `improve` 使用。
 
 ```python
 >>> def golden_update(guess):
@@ -180,21 +180,21 @@ Among the well-known properties of the golden ratio are that it can be computed 
         return approx_eq(guess * guess, guess + 1)
 ```
 
-Above, we introduce a call to `approx_eq` that is meant to return `True` if its arguments are approximately equal to each other. To implement `approx_eq`, we can compare the absolute value of the difference between two numbers to a small tolerance value.
+上面我们调用了 `approx_eq`，它应当在两个参数近似相等时返回 `True`。要实现 `approx_eq`，只需将两数之差的绝对值与一个很小的容差（tolerance）值比较即可。
 
 ```python
 >>> def approx_eq(x, y, tolerance=1e-15):
         return abs(x - y) < tolerance
 ```
 
-Calling `improve` with the arguments `golden_update` and `square_close_to_successor` will compute a finite approximation to the golden ratio.
+用 `golden_update` 和 `square_close_to_successor` 作为参数调用 `improve`，就能算出黄金分割比的一个有限近似值。
 
 ```python
 >>> improve(golden_update, square_close_to_successor)
 1.6180339887498951
 ```
 
-By tracing through the steps of evaluation, we can see how this result is computed. First, a local frame for `improve` is constructed with bindings for `update`, `close`, and `guess`. In the body of `improve`, the name `close` is bound to `square_close_to_successor`, which is called on the initial value of `guess`. Trace through the rest of the steps to see the computational process that evolves to compute the golden ratio.
+逐步跟踪求值过程，就能看清这个结果是如何算出来的。首先，系统会为 `improve` 创建一个局部帧，并在其中建立 `update`、`close` 和 `guess` 的绑定。在 `improve` 的函数体内，名称 `close` 绑定到了 `square_close_to_successor`，随后它会以 `guess` 的初始值为参数被调用。继续跟踪剩下的步骤，看看计算黄金分割比的过程是如何展开的。
 
 ```py tutor step=6 cumulative=false
 def improve(update, close, guess=1):
@@ -216,9 +216,9 @@ phi = improve(golden_update,
               square_close_to_successor)
 ```
 
-This example illustrates two related big ideas in computer science. First, naming and functions allow us to abstract away a vast amount of complexity. While each function definition has been trivial, the computational process set in motion by our evaluation procedure is quite intricate. Second, it is only by virtue of the fact that we have an extremely general evaluation procedure for the Python language that small components can be composed into complex processes. Understanding the procedure of interpreting programs allows us to validate and inspect the process we have created.
+这个例子体现了计算机科学中两个紧密相关的重要思想。第一，命名和函数让我们能够把大量复杂性抽象掉。尽管这里的每个函数定义都十分简单，但求值过程启动的计算过程却相当精巧。第二，正因为 Python 语言拥有一套极其通用的求值规则，我们才能把小组件组合成复杂的计算过程。理解程序的解释过程，能让我们检查并验证自己构建出来的过程。
 
-As always, our new general method `improve` needs a test to check its correctness. The golden ratio can provide such a test, because it also has an exact closed-form solution, which we can compare to this iterative result.
+和往常一样，我们这个新的通用方法 `improve` 也需要一个测试来验证正确性。黄金分割比恰好能充当这样的测试，因为它有精确的闭式解，我们可以拿它与迭代结果进行比对。
 
 ```python
 >>> from math import sqrt
@@ -230,13 +230,13 @@ As always, our new general method `improve` needs a test to check its correctnes
 >>> improve_test()
 ```
 
-For this test, no news is good news: `improve_test` returns `None` after its `assert` statement is executed successfully.
+对于这个测试来说，没有消息就是好消息：`assert` 语句顺利执行后，`improve_test` 返回 `None`。
 
-## Defining Functions III: Nested Definitions
+## 定义函数（三）：嵌套定义
 
-The above examples demonstrate how the ability to pass functions as arguments significantly enhances the expressive power of our programming language. Each general concept or equation maps onto its own short function. One negative consequence of this approach is that the global frame becomes cluttered with names of small functions, which must all be unique. Another problem is that we are constrained by particular function signatures: the `update` argument to `improve` must take exactly one argument. Nested function definitions address both of these problems, but require us to enrich our environment model.
+上面的例子展示了将函数作为参数传递能如何显著增强编程语言的表达能力。每个通用概念或方程都能对应到一个独立的短函数。不过，这种做法也有一个副作用：全局帧里会堆满各种小函数的名称，而且这些名称必须互不相同。另一个问题是，我们会受到函数签名的限制：传给 `improve` 的 `update` 参数必须只接收一个参数。嵌套函数定义可以同时解决这两个问题，不过它也要求我们进一步充实环境模型。
 
-Let’s consider a new problem: computing the square root of a number. In programming languages, “square root” is often abbreviated as `sqrt`. Repeated application of the following update converges to the square root of `a`:
+来看一个新问题：计算一个数的平方根。在编程语言中，「square root」通常缩写为 `sqrt`。反复施加下面这个更新步骤，就会收敛到 `a` 的平方根：
 
 ```python
 >>> def average(x, y):
@@ -246,7 +246,7 @@ Let’s consider a new problem: computing the square root of a number. In progra
         return average(x, a/x)
 ```
 
-This two-argument update function is incompatible with `improve` (it takes two arguments, not one), and it provides only a single update, while we really care about taking square roots by repeated updates. The solution to both of these issues is to place function definitions inside the body of other definitions.
+这个接收两个参数的更新函数与 `improve` 并不兼容（它接收两个参数，而不是一个），而且它只做单次更新，而我们真正想要的是通过反复更新求出平方根。同时解决这两个问题的办法，就是把函数定义放进另一个函数定义的函数体内。
 
 ```python
 >>> def sqrt(a):
@@ -257,25 +257,25 @@ This two-argument update function is incompatible with `improve` (it takes two a
         return improve(sqrt_update, sqrt_close)
 ```
 
-Like local assignment, local `def` statements only affect the current local frame. These functions are only in scope while `sqrt` is being evaluated. Consistent with our evaluation procedure, these local `def` statements don’t even get evaluated until `sqrt` is called.
+与局部赋值一样，局部 `def` 语句只影响当前的局部帧。这些函数只在 `sqrt` 求值期间处于作用域内。按照我们的求值规则，在 `sqrt` 被调用之前，这些局部 `def` 语句甚至不会被求值。
 
-### Lexical Scope
+### 词法作用域
 
-Locally defined functions also have access to the name bindings in the scope in which they are defined. In this example, `sqrt_update` refers to the name `a`, which is a formal parameter of its enclosing function `sqrt`. This discipline of sharing names among nested definitions is called _lexical scoping_. Critically, the inner functions have access to the names in the environment where they are defined (not where they are called).
+局部定义的函数也可以访问定义它时所在作用域中的名称绑定。在这个例子中，`sqrt_update` 引用了名称 `a`，而 `a` 正是外层函数 `sqrt` 的形式参数。这种在嵌套定义之间共享名称的规则称为**词法作用域**（lexical scoping）。关键在于：内部函数能够访问的是**定义**它时所处环境中的名称（而非**调用**它时的环境）。
 
-We require two extensions to our environment model to enable lexical scoping.
+为了支持词法作用域，我们需要对环境模型做两条扩展。
 
-1. Each user-defined function has a parent environment: the environment in which it was defined.
-2. When a user-defined function is called, its local frame’s parent is that parent environment.
+1. 每个用户定义函数都有一个父环境（parent environment）：即定义该函数时所处的环境。
+2. 当用户定义函数被调用时，为它创建的局部帧以这个父环境作为父级。
 
-Previous to `sqrt`, all functions were defined in the global environment, and so they all had the same parent: global. By contrast, when Python evaluates the first two clauses of `sqrt`, it creates functions that are associated with a local environment. In the call
+在 `sqrt` 之前，所有函数都是在全局环境中定义的，所以它们的父环境都是同一个：全局环境。相比之下，当 Python 对 `sqrt` 的前两条子句求值时，创建的函数会关联到一个局部环境。在下面这个调用中：
 
 ```python
 >>> sqrt(256)
 16.0
 ```
 
-the environment first adds a local frame for `sqrt` and evaluates the `def` statements for `sqrt_update` and `sqrt_close`.
+环境会先添加一个 `sqrt` 的局部帧，然后对 `sqrt_update` 和 `sqrt_close` 的 `def` 语句求值。
 
 ```py tutor step=7 cumulative=false
 def average(x, y):
@@ -299,9 +299,9 @@ def sqrt(a):
 result = sqrt(256)
 ```
 
-Function values each have a new annotation that we will include in environment diagrams from now on, a _parent_. The parent of a function value is the first frame of the environment in which that function was defined. Functions without parent annotations were defined in the global environment. When a user-defined function is called, the frame created has the same parent as that function.
+从现在开始，我们在环境图中会为每个函数值加上一个新标注：**父帧**（parent）。函数值的父帧，就是定义该函数时所在环境中的第一个帧；没有标注父帧的函数，都是在全局环境中定义的。调用用户定义函数时，新创建的帧会沿用该函数的父帧。
 
-Subsequently, the name `sqrt_update` resolves to this newly defined function, which is passed as an argument to `improve`. Within the body of `improve`, we must apply our `update` function (bound to `sqrt_update`) to the initial guess `x` of 1. This final application creates an environment for `sqrt_update` that begins with a local frame containing only `x`, but with the parent frame `sqrt` still containing a binding for `a`.
+接着，名称 `sqrt_update` 会解析为这个新定义的函数，并作为参数传给 `improve`。在 `improve` 的函数体内，我们必须把 `update` 函数（它绑定到了 `sqrt_update`）施加于初始猜测值 `x = 1`。这次调用会为 `sqrt_update` 创建一个环境：它以一个仅包含 `x` 的局部帧开头，但其父帧 `sqrt` 中仍然保存着 `a` 的绑定。
 
 ```py tutor step=14 cumulative=false
 def average(x, y):
@@ -325,26 +325,26 @@ def sqrt(a):
 result = sqrt(256)
 ```
 
-The most critical part of this evaluation procedure is the transfer of the parent for `sqrt_update` to the frame created by calling `sqrt_update`. This frame is also annotated with `[parent=f1]`.
+这个求值过程中最关键的一步，就是把 `sqrt_update` 自身的父帧传递给调用 `sqrt_update` 时创建的帧。这个帧同样被标注为 `[parent=f1]`。
 
-**Extended environments.** An environment can consist of an arbitrarily long chain of frames, which always concludes with the global frame. Previous to this `sqrt` example, environments had at most two frames: a local frame and the global frame. By calling functions that were defined within other functions, via nested `def` statements, we can create longer chains. The environment for this call to `sqrt_update` consists of three frames: the local `sqrt_update` frame, the `sqrt` frame in which `sqrt_update` was defined (labeled `f1`), and the global frame.
+**扩展环境**。一个环境可以由任意长度的帧链构成，并且总是以全局帧结尾。在 `sqrt` 这个例子之前，环境最多只有两个帧：一个局部帧和全局帧。通过嵌套 `def` 语句调用定义在其他函数内部的函数，就能形成更长的帧链。这次调用 `sqrt_update` 的环境就由三个帧组成：局部的 `sqrt_update` 帧、定义 `sqrt_update` 时的 `sqrt` 帧（标为 `f1`），以及全局帧。
 
-The return expression in the body of `sqrt_update` can resolve a value for `a` by following this chain of frames. Looking up a name finds the first value bound to that name in the current environment. Python checks first in the `sqrt_update` frame -- no `a` exists. Python checks next in the parent frame, `f1`, and finds a binding for `a` to 256.
+`sqrt_update` 函数体中的返回表达式就是沿着这条帧链找到 `a` 的值的。查找一个名称时，会返回当前环境中绑定到该名称的第一个值。Python 先在 `sqrt_update` 帧中查找，没有找到 `a`；接着去父帧 `f1` 中查找，于是找到了绑定到 256 的 `a`。
 
-Hence, we realize two key advantages of lexical scoping in Python.
+由此，我们获得了 Python 中词法作用域的两个主要优点：
 
-- The names of a local function do not interfere with names external to the function in which it is defined, because the local function name will be bound in the current local environment in which it was defined, rather than the global environment.
-- A local function can access the environment of the enclosing function, because the body of the local function is evaluated in an environment that extends the evaluation environment in which it was defined.
+- 局部函数的名称不会干扰定义它的函数外部的名称，因为局部函数名绑定在定义它时的当前局部环境中，而不是全局环境中。
+- 局部函数可以访问外层函数的环境，因为局部函数的函数体是在「扩展了定义它时所在求值环境」的环境中求值的。
 
-The `sqrt_update` function carries with it some data: the value for `a` referenced in the environment in which it was defined. Because they “enclose” information in this way, locally defined functions are often called _closures_.
+`sqrt_update` 函数随身携带了一份数据：它在定义环境中引用的 `a` 的值。正因为它们用这种方式「封闭」了环境信息，局部定义的函数通常被称为**闭包**（closure）。
 
-## Functions as Returned Values
+## 函数作为返回值
 
-> Video: [Functions as Return Values](https://www.youtube.com/watch?v=Q9ztlG4ezVs)
+> 视频：[Functions as Return Values](https://www.youtube.com/watch?v=Q9ztlG4ezVs)
 
-We can achieve even more expressive power in our programs by creating functions whose returned values are themselves functions. An important feature of lexically scoped programming languages is that locally defined functions maintain their parent environment when they are returned. The following example illustrates the utility of this feature.
+如果创建的函数本身就能返回函数作为结果，程序的表达能力还会更上一层楼。支持词法作用域的编程语言有一个重要特性：局部定义的函数在被返回时，依然保留着它的父环境。下面这个例子说明了这个特性有多实用。
 
-Once many simple functions are defined, function _composition_ is a natural method of combination to include in our programming language. That is, given two functions `f(x)` and `g(x)`, we might want to define `h(x) = f(g(x))`. We can define function composition using our existing tools:
+一旦定义了很多简单函数，函数**复合**（composition）就是一种很自然地应该纳入编程语言的组合方法。也就是说，给定两个函数 `f(x)` 和 `g(x)`，我们可能想定义 `h(x) = f(g(x))`。利用现有工具就能定义函数复合：
 
 ```python
 >>> def compose1(f, g):
@@ -353,7 +353,7 @@ Once many simple functions are defined, function _composition_ is a natural meth
         return h
 ```
 
-The environment diagram for this example shows how the names `f` and `g` are resolved correctly, even in the presence of conflicting names.
+下面这个例子的环境图展示了，即使存在重名冲突，名称 `f` 和 `g` 依然能被正确解析。
 
 ```py tutor
 def square(x):
@@ -368,36 +368,36 @@ def compose1(f, g):
     return h
 
 def f(x):
-    """Never called."""
+    """不会被调用。"""
     return -x
 
 square_successor = compose1(square, successor)
 result = square_successor(12)
 ```
 
-The 1 in `compose1` is meant to signify that the composed functions all take a single argument. This naming convention is not enforced by the interpreter; the 1 is just part of the function name.
+`compose1` 里的 `1` 表示被复合的函数都只接收一个参数。这种命名约定并不是由解释器强制要求的，`1` 只是函数名的一部分。
 
-At this point, we begin to observe the benefits of our effort to define precisely the environment model of computation. No modification to our environment model is required to explain our ability to return functions in this way.
+到了这里，我们开始体会到先前费心精确定义计算的环境模型所带来的回报：要解释以这种方式返回函数的能力，环境模型根本不需要做任何修改。
 
-## Example: Newton’s Method
+## 示例：牛顿法
 
-> Video: [Newton's Method](https://www.youtube.com/watch?v=zJlcbEOw1VU)
+> 视频：[Newton's Method](https://www.youtube.com/watch?v=zJlcbEOw1VU)
 
-This extended example shows how function return values and local definitions can work together to express general ideas concisely. We will implement an algorithm that is used broadly in machine learning, scientific computing, hardware design, and optimization.
+下面这个较长的示例将展示函数返回值与局部定义如何相互配合，简洁地表达通用思想。我们要实现一个广泛应用于机器学习、科学计算、硬件设计和最优化领域的算法。
 
-Newton’s method is a classic iterative approach to finding the arguments of a mathematical function that yield a return value of 0. These values are called the _zeros_ of the function. Finding a zero of a function is often equivalent to solving some other problem of interest, such as computing a square root.
+牛顿法是一种经典的迭代方法，用来寻找数学函数中使返回值为 0 的参数。这些值称为函数的**零点**（zero）。求一个函数的零点，往往等价于解决另一个我们关心的问题，比如计算平方根。
 
-A motivating comment before we proceed: it is easy to take for granted the fact that we know how to compute square roots. Not just Python, but your phone, web browser, or pocket calculator can do so for you. However, part of learning computer science is understanding how quantities like these can be computed, and the general approach presented here is applicable to solving a large class of equations beyond those built into Python.
+开始之前先说一句动机：我们很容易把「会算平方根」当成理所当然的事。不光是 Python，你的手机、浏览器、袖珍计算器都能帮你算出来。但学习计算机科学的一部分内容，正是理解这些量究竟是如何算出来的；而且这里介绍的通用方法适用范围很广，可以用来求解大量 Python 没有内置的方程。
 
-Newton’s method is an iterative improvement algorithm: it improves a guess of the zero for any function that is _differentiable_, which means that it can be approximated by a straight line at any point. Newton’s method follows these linear approximations to find function zeros.
+牛顿法是一种迭代改进算法：对于任何**可微**（differentiable）函数——也就是在任意一点都能用一条直线来近似的函数——它都能不断改进对零点的猜测。牛顿法就是沿着这些线性近似来寻找函数零点的。
 
-Imagine a line through the point $(x, f(x))$ that has the same slope as the curve for function $f(x)$ at that point. Such a line is called the _tangent_, and its slope is called the _derivative_ of $f$ at $x$.
+想象一条经过点 $(x, f(x))$、且与函数 $f(x)$ 的曲线在该点具有相同斜率的直线。这样的直线称为**切线**（tangent），它的斜率称为 $f$ 在 $x$ 处的**导数**（derivative）。
 
-This line’s slope is the ratio of the change in function value to the change in function argument. Hence, translating $x$ by $f(x)$ divided by the slope will give the argument value at which this tangent line touches 0.
+这条直线的斜率等于函数值变化量与参数变化量之比。因此，把 $x$ 平移 $f(x)$ 除以斜率那么多的距离，就能得到这条切线与 0 相交时的参数值。
 
 ![](/3ed/img/newton-c5c0c192a3d3e38dcb70cfc9336974ee.png)
 
-A `newton_update` expresses the computational process of following this tangent line to 0, for a function `f` and its derivative `df`.
+对于函数 `f` 和它的导数 `df`，`newton_update` 表达了沿着这条切线走到 0 的计算过程。
 
 ```python
 >>> def newton_update(f, df):
@@ -406,7 +406,7 @@ A `newton_update` expresses the computational process of following this tangent 
         return update
 ```
 
-Finally, we can define the `find_zero` function in terms of `newton_update`, our `improve` algorithm, and a comparison to see if $f(x)$ is near 0.
+最后，我们可以借助 `newton_update`、`improve` 算法，以及一个判断 $f(x)$ 是否接近 0 的比较函数，来定义 `find_zero` 函数。
 
 ```python
 >>> def find_zero(f, df):
@@ -415,28 +415,28 @@ Finally, we can define the `find_zero` function in terms of `newton_update`, our
         return improve(newton_update(f, df), near_zero)
 ```
 
-### Computing Roots
+### 计算方根
 
-Using Newton’s method, we can compute roots of arbitrary degree $n$. The degree $n$ root of $a$ is $x$ such that $x \cdot x \cdot x \dots x = a$ with $x$ repeated $n$ times. For example,
+借助牛顿法，我们可以计算任意 $n$ 次方根。$a$ 的 $n$ 次方根指的是这样的数 $x$：把 $x$ 连续自乘 $n$ 次，即 $x \cdot x \cdot x \dots x = a$。例如：
 
-- The square (second) root of 64 is 8, because $8 \cdot 8 = 64$.
-- The cube (third) root of 64 is 4, because $4 \cdot 4 \cdot 4 = 64$.
-- The sixth root of 64 is 2, because $2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 64$.
+- 64 的平方根（二次方根）是 8，因为 $8 \cdot 8 = 64$。
+- 64 的立方根（三次方根）是 4，因为 $4 \cdot 4 \cdot 4 = 64$。
+- 64 的六次方根是 2，因为 $2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 64$。
 
-We can compute roots using Newton’s method with the following observations:
+结合下面两条观察，就能用牛顿法求方根：
 
-- The square root of 64 (written $\sqrt{64}$) is the value $x$ such that $x^2 - 64 = 0$
-- More generally, the degree $n$ root of $a$ (written $\sqrt[n]{a}$) is the value $x$ such that $x^n - a = 0$
+- 64 的平方根（写作 $\sqrt{64}$）是满足 $x^2 - 64 = 0$ 的值 $x$
+- 更一般地，$a$ 的 $n$ 次方根（写作 $\sqrt[n]{a}$）是满足 $x^n - a = 0$ 的值 $x$
 
-If we can find a zero of this last equation, then we can compute degree $n$ roots. By plotting the curves for $n$ equal to 2, 3, and 6 and $a$ equal to 64, we can visualize this relationship.
+只要能找到后一个方程的零点，我们就能算出 $n$ 次方根。画出 $a$ 为 64、$n$ 分别取 2、3 和 6 时的曲线，就能直观地看到这种关系。
 
 ![](/3ed/img/curves-ba850b8116c401136155fa92a30a3379.png)
 
-> Video: [Iterative Improvement](https://www.youtube.com/watch?v=71Vp90zsSds)
+> 视频：[Iterative Improvement](https://www.youtube.com/watch?v=71Vp90zsSds)
 
-> Video: [Implementing Newton's Method](https://www.youtube.com/watch?v=OtNBPOKpB30)
+> 视频：[Implementing Newton's Method](https://www.youtube.com/watch?v=OtNBPOKpB30)
 
-We first implement `square_root_newton` by defining `f` and its derivative `df`. We use from calculus the fact that the derivative of $f(x) = x^2 - a$ is the linear function $df(x) = 2x$.
+我们先通过定义 `f` 和它的导数 `df` 来实现 `square_root_newton`。这里用到微积分里的一个结论：$f(x) = x^2 - a$ 的导数是线性函数 $df(x) = 2x$。
 
 ```python
 >>> def square_root_newton(a):
@@ -450,11 +450,11 @@ We first implement `square_root_newton` by defining `f` and its derivative `df`.
 8.0
 ```
 
-Generalizing to roots of arbitrary degree $n$, we compute $f(x) = x^n - a$ and its derivative $df(x) = n \cdot x^{n-1}$.
+推广到任意 $n$ 次方根，我们计算 $f(x) = x^n - a$ 及其导数 $df(x) = n \cdot x^{n-1}$。
 
 ```python
 >>> def power(x, n):
-        """Return x * x * x * ... * x for x repeated n times."""
+        """返回 n 个 x 相乘的结果 x * x * x * ... * x。"""
         product, k = 1, 0
         while k < n:
             product, k = product * x, k + 1
@@ -475,17 +475,17 @@ Generalizing to roots of arbitrary degree $n$, we compute $f(x) = x^n - a$ and i
 2.0
 ```
 
-The approximation error in all of these computations can be reduced by changing the `tolerance` in `approx_eq` to a smaller number.
+以上所有计算的近似误差，都可以通过把 `approx_eq` 中的 `tolerance` 调小来进一步降低。
 
-As you experiment with Newton’s method, be aware that it will not always converge. The initial guess of `improve` must be sufficiently close to the zero, and various conditions about the function must be met. Despite this shortcoming, Newton’s method is a powerful general computational method for solving differentiable equations. Very fast algorithms for logarithms and large integer division employ variants of the technique in modern computers.
+在自己尝试牛顿法时需要注意，它并不总是收敛的。`improve` 的初始猜测值必须离零点足够近，而且函数本身也必须满足若干条件。尽管有这个局限，牛顿法依然是求解可微方程的一种极其强大的通用计算方法。现代计算机中用于计算对数和大整数除法的超快算法，就采用了它的各种变体。
 
-## Currying
+## 柯里化
 
-> Video: [Currying](https://www.youtube.com/watch?v=6HMa5hfhRVc)
+> 视频：[Currying](https://www.youtube.com/watch?v=6HMa5hfhRVc)
 
-We can use higher-order functions to convert a function that takes multiple arguments into a chain of functions that each take a single argument. More specifically, given a function `f(x, y)`, we can define a function `g` such that `g(x)(y)` is equivalent to `f(x, y)`. Here, `g` is a higher-order function that takes in a single argument `x` and returns another function that takes in a single argument `y`. This transformation is called _currying_.
+我们可以用高阶函数把一个接收多个参数的函数，转换成一串各自只接收单个参数的函数。更具体地说，给定一个函数 `f(x, y)`，我们可以定义一个函数 `g`，使得 `g(x)(y)` 等价于 `f(x, y)`。这里的 `g` 是一个高阶函数，它接收单个参数 `x`，返回另一个接收单个参数 `y` 的函数。这种变换称为**柯里化**（currying）。
 
-As an example, we can define a curried version of the `pow` function:
+举个例子，我们可以定义 `pow` 函数的柯里化版本：
 
 ```python
 >>> def curried_pow(x):
@@ -497,7 +497,7 @@ As an example, we can define a curried version of the `pow` function:
 8
 ```
 
-Some programming languages, such as Haskell, only allow functions that take a single argument, so the programmer must curry all multi-argument procedures. In more general languages such as Python, currying is useful when we require a function that takes in only a single argument. For example, the _map_ pattern applies a single-argument function to a sequence of values. In later chapters, we will see more general examples of the map pattern, but for now, we can implement the pattern in a function:
+像 Haskell 这样的编程语言只允许函数接收单个参数，因此程序员必须把所有多参数过程都柯里化。而在 Python 这样更通用的语言中，当我们需要一个只接收单个参数的函数时，柯里化同样非常有用。比如，**映射**（map）模式会把一个单参数函数施加于一组序列值上。后面的章节会看到更通用的映射模式示例，现在我们先用一个函数来实现它：
 
 ```python
 >>> def map_to_range(start, end, f):
@@ -506,7 +506,7 @@ Some programming languages, such as Haskell, only allow functions that take a si
             start = start + 1
 ```
 
-We can use `map_to_range` and `curried_pow` to compute the first ten powers of two, rather than specifically writing a function to do so:
+我们可以配合使用 `map_to_range` 和 `curried_pow` 来计算 2 的前十次幂，而不必为此专门写一个函数：
 
 ```python
 >>> map_to_range(0, 10, curried_pow(2))
@@ -522,13 +522,13 @@ We can use `map_to_range` and `curried_pow` to compute the first ten powers of t
 512
 ```
 
-We can similarly use the same two functions to compute powers of other numbers. Currying allows us to do so without writing a specific function for each number whose powers we wish to compute.
+同样，我们也能用这两个函数去计算其他底数的幂。柯里化让我们不必为每一个想算幂的数都单独写一个函数。
 
-In the above examples, we manually performed the currying transformation on the `pow` function to obtain `curried_pow`. Instead, we can define functions to automate currying, as well as the inverse _uncurrying_ transformation:
+上面的例子里，是我们手动对 `pow` 做了柯里化变换才得到 `curried_pow`。其实我们也可以定义函数来自动完成柯里化，以及它的逆变换——**反柯里化**（uncurrying）：
 
 ```python
 >>> def curry2(f):
-        """Return a curried version of the given two-argument function."""
+        """返回给定双参数函数的柯里化版本。"""
         def g(x):
             def h(y):
                 return f(x, y)
@@ -536,7 +536,7 @@ In the above examples, we manually performed the currying transformation on the 
         return g
 
 >>> def uncurry2(g):
-        """Return a two-argument version of the given curried function."""
+        """返回给定柯里化函数的双参数版本。"""
         def f(x, y):
             return g(x)(y)
         return f
@@ -557,32 +557,32 @@ In the above examples, we manually performed the currying transformation on the 
 512
 ```
 
-The `curry2` function takes in a two-argument function `f` and returns a single-argument function `g`. When `g` is applied to an argument `x`, it returns a single-argument function `h`. When `h` is applied to `y`, it calls `f(x, y)`. Thus, `curry2(f)(x)(y)` is equivalent to `f(x, y)`. The `uncurry2` function reverses the currying transformation, so that `uncurry2(curry2(f))` is equivalent to `f`.
+`curry2` 函数接收双参数函数 `f`，返回单参数函数 `g`。将 `g` 施加于参数 `x` 时，它会返回单参数函数 `h`；再将 `h` 施加于 `y` 时，就会调用 `f(x, y)`。因此，`curry2(f)(x)(y)` 等价于 `f(x, y)`。`uncurry2` 函数则是柯里化的逆变换，因此 `uncurry2(curry2(f))` 等价于 `f`。
 
 ```python
 >>> uncurry2(pow_curried)(2, 5)
 32
 ```
 
-## Lambda Expressions
+## Lambda 表达式
 
-> Video: [Lambda Expressions](https://www.youtube.com/watch?v=vCeNq_P3akI)
+> 视频：[Lambda Expressions](https://www.youtube.com/watch?v=vCeNq_P3akI)
 
-So far, each time we have wanted to define a new function, we needed to give it a name. But for other types of expressions, we don’t need to associate intermediate values with a name. That is, we can compute `a*b + c*d` without having to name the subexpressions `a*b` or `c*d`, or the full expression. In Python, we can create function values on the fly using `lambda` expressions, which evaluate to unnamed functions. A lambda expression evaluates to a function that has a single return expression as its body. Assignment and control statements are not allowed.
+到目前为止，每次想定义一个新函数，我们都必须给它起个名称。但对于其他类型的表达式，我们并不需要把中间值关联到某个名称上。也就是说，我们可以直接计算 `a*b + c*d`，而不必给子表达式 `a*b`、`c*d` 或整个表达式命名。在 Python 中，我们可以使用 `lambda` 表达式随时随地创建函数值，它会求值为一个没有名称的函数。lambda 表达式求值得到的函数，函数体只能包含单个返回表达式，不允许出现赋值语句和控制语句。
 
 ```python
 >>> def compose1(f, g):
         return lambda x: f(g(x))
 ```
 
-We can understand the structure of a `lambda` expression by constructing a corresponding English sentence:
+我们可以把 `lambda` 表达式的结构对照成一句自然语言来理解：
 
-```
+```text
 lambda            x            :          f(g(x))
-"A function that    takes x    and returns     f(g(x))"
+"接收 x 并返回 f(g(x)) 的函数"
 ```
 
-The result of a lambda expression is called a lambda function. It has no intrinsic name (and so Python prints `<lambda>` for the name), but otherwise it behaves like any other function.
+lambda 表达式求值的结果称为 lambda 函数。它本身没有固有的名称（因此 Python 会把它的名称打印成 `<lambda>`），除此之外，它的行为与任何其他函数完全一样。
 
 ```python
 >>> s = lambda x: x * x
@@ -592,7 +592,7 @@ The result of a lambda expression is called a lambda function. It has no intrins
 144
 ```
 
-In an environment diagram, the result of a lambda expression is a function as well, named with the Greek letter λ (lambda). Our compose example can be expressed quite compactly with lambda expressions.
+在环境图中，lambda 表达式的结果同样是一个函数，用希腊字母 λ（lambda）来标识。借助 lambda 表达式，我们之前的复合函数示例可以写得相当紧凑。
 
 ```py tutor
 def compose1(f, g):
@@ -603,46 +603,46 @@ f = compose1(lambda x: x * x,
 result = f(12)
 ```
 
-Some programmers find using unnamed functions from lambda expressions to be shorter and more direct. However, compound `lambda` expressions are notoriously illegible, despite their brevity. The following definition is correct, but many programmers have trouble understanding it quickly.
+有些程序员觉得使用 lambda 表达式创建的匿名函数更简短、更直接。然而，复合的 `lambda` 表达式尽管短小，可读性却出了名地差。下面这个定义虽然正确，但许多程序员很难一眼看懂。
 
 ```python
 >>> compose1 = lambda f,g: lambda x: f(g(x))
 ```
 
-In general, Python style prefers explicit `def` statements to lambda expressions, but allows them in cases where a simple function is needed as an argument or return value.
+一般来说，Python 风格更推荐显式的 `def` 语句而非 lambda 表达式；只有在需要把简单函数作为参数或返回值传递时，才允许使用它们。
 
-Such stylistic rules are merely guidelines; you can program any way you wish. However, as you write programs, think about the audience of people who might read your program one day. When you can make your program easier to understand, you do those people a favor.
+这类风格规则只是建议，你可以按自己喜欢的方式编程。不过，写程序时不妨想想以后可能会读你代码的人。能把程序写得更容易理解，也是在帮他们一个忙。
 
-The term _lambda_ is a historical accident resulting from the incompatibility of written mathematical notation and the constraints of early type-setting systems.
+**lambda** 这个术语来自一段历史意外——源于手写数学记号与早期排版系统限制之间的不兼容。
 
-> > It may seem perverse to use lambda to introduce a procedure/function. The notation goes back to Alonzo Church, who in the 1930’s started with a “hat” symbol; he wrote the square function as “ŷ . y × y”. But frustrated typographers moved the hat to the left of the parameter and changed it to a capital lambda: “Λy . y × y”; from there the capital lambda was changed to lowercase, and now we see “λy . y × y” in math books and `(lambda (y) (* y y))` in Lisp.
+> > 用 lambda 来引入过程或函数看起来可能有点古怪。这个记号要追溯到 Alonzo Church，他在 1930 年代最初使用的是「帽号」，把平方函数写作「ŷ . y × y」。但无奈的排版工人把帽号挪到了形参左边，还把它改成了大写希腊字母 lambda：「Λy . y × y」；后来大写的 lambda 又变成了小写，于是我们如今在数学书里看到的是「λy . y × y」，在 Lisp 里看到的是 `(lambda (y) (* y y))`。
 >
-> Peter Norvig ([norvig​.com​/lispy2​.html](http://norvig.com/lispy2.html))
+> Peter Norvig（[norvig.com/lispy2.html](http://norvig.com/lispy2.html)）
 
-Despite their unusual etymology, `lambda` expressions and the corresponding formal language for function application, the _lambda calculus_, are fundamental computer science concepts shared far beyond the Python programming community. We will revisit this topic when we study the design of interpreters in Chapter 3.
+尽管词源有些奇特，`lambda` 表达式以及与之对应的函数应用形式语言——**λ 演算**（lambda calculus）——却是计算机科学中最基本的概念之一，其影响远不止于 Python 编程社区。我们在第 3 章学习解释器设计时，还会再次回到这个话题。
 
-## Abstractions and First-Class Functions
+## 抽象与一等函数
 
-> Video: [Abstraction](https://www.youtube.com/watch?v=bi_2gAetCiI)
+> 视频：[Abstraction](https://www.youtube.com/watch?v=bi_2gAetCiI)
 
-We began this section with the observation that user-defined functions are a crucial abstraction mechanism, because they permit us to express general methods of computing as explicit elements in our programming language. Now we’ve seen how higher-order functions permit us to manipulate these general methods to create further abstractions.
+本节一开始我们就指出，用户定义函数是一项至关重要的抽象机制，因为它允许我们把通用的计算方法作为编程语言中的显式元素来表达。现在我们又看到，高阶函数还能让我们进一步操纵这些通用方法，从而构建出更高层次的抽象。
 
-As programmers, we should be alert to opportunities to identify the underlying abstractions in our programs, build upon them, and generalize them to create more powerful abstractions. This is not to say that one should always write programs in the most abstract way possible; expert programmers know how to choose the level of abstraction appropriate to their task. But it is important to be able to think in terms of these abstractions, so that we can be ready to apply them in new contexts. The significance of higher-order functions is that they enable us to represent these abstractions explicitly as elements in our programming language, so that they can be handled just like other computational elements.
+作为程序员，我们应当敏锐地发现程序中潜在的抽象机会，在它们的基础上继续构建和推广，创造出更强大的抽象。这并不是说我们总是应该把程序写得尽可能抽象——经验丰富的程序员知道如何为当前任务选择合适的抽象层次。但能够用这些抽象来思考非常重要，这样我们就能随时把它们应用到新的情境中。高阶函数的意义就在于，它让我们能够将这些抽象显式地表示为编程语言中的元素，像对待其他计算元素一样去处理它们。
 
-In general, programming languages impose restrictions on the ways in which computational elements can be manipulated. Elements with the fewest restrictions are said to have first-class status. Some of the “rights and privileges” of first-class elements are:
+一般来说，编程语言会对计算元素的操作方式施加各种限制。受限制最少的元素被称为拥有**一等**（first-class）地位。一等元素通常享有以下几项「权利与特权」：
 
-1. They may be bound to names.
-2. They may be passed as arguments to functions.
-3. They may be returned as the results of functions.
-4. They may be included in data structures.
+1. 可以绑定到名称。
+2. 可以作为参数传递给函数。
+3. 可以作为函数的结果返回。
+4. 可以放入数据结构中。
 
-Python awards functions full first-class status, and the resulting gain in expressive power is enormous.
+Python 赋予了函数完整的一等地位，由此带来的表达能力提升是巨大的。
 
-## Function Decorators
+## 函数装饰器
 
-> Video: [Decorators](https://www.youtube.com/watch?v=th_SlHfhlBo)
+> 视频：[Decorators](https://www.youtube.com/watch?v=th_SlHfhlBo)
 
-Python provides special syntax to apply higher-order functions as part of executing a `def` statement, called a decorator. Perhaps the most common example is a trace.
+Python 提供了一种特殊语法，可以在执行 `def` 语句的同时顺带应用高阶函数，这种机制称为**装饰器**（decorator）。最常见的例子大概要数跟踪（trace）函数了。
 
 ```python
 >>> def trace(fn):
@@ -660,7 +660,7 @@ Python provides special syntax to apply higher-order functions as part of execut
 36
 ```
 
-In this example, a higher-order function `trace` is defined, which returns a function that precedes a call to its argument with a `print` statement that outputs the argument. The `def` statement for `triple` has an annotation, `@trace`, which affects the execution rule for `def`. As usual, the function `triple` is created. However, the name `triple` is not bound to this function. Instead, the name `triple` is bound to the returned function value of calling `trace` on the newly defined `triple` function. In code, this decorator is equivalent to:
+这个例子定义了一个高阶函数 `trace`，它返回的新函数会在调用参数函数之前先用 `print` 打印出函数和参数。`triple` 的 `def` 语句上方带有一个标注 `@trace`，它会改变 `def` 语句的执行规则。像往常一样，函数 `triple` 仍会被创建出来；不过，名称 `triple` 并不会绑定到这个函数上，而是会绑定到「以新定义的 `triple` 函数为参数调用 `trace`」所返回的函数值上。用代码表示，这个装饰器等价于：
 
 ```python
 >>> def triple(x):
@@ -669,6 +669,6 @@ In this example, a higher-order function `trace` is defined, which returns a fun
 >>> triple = trace(triple)
 ```
 
-In the projects associated with this text, decorators are used for tracing, as well as selecting which functions to call when a program is run from the command line.
+在配合本书的项目中，装饰器既用来做调用跟踪，也用来指定从命令行运行程序时应当调用哪些函数。
 
-**Extra for experts.** The decorator symbol `@` may also be followed by a call expression. The expression following `@` is evaluated first (just as the name `trace` was evaluated above), the `def` statement second, and finally the result of evaluating the decorator expression is applied to the newly defined function, and the result is bound to the name in the `def` statement.
+**进阶知识**。装饰器符号 `@` 后面也可以跟一个调用表达式。求值时，会先对 `@` 后面的表达式求值（就像上面对名称 `trace` 求值一样），然后执行 `def` 语句，最后把装饰器表达式的求值结果施加于新定义的函数，并将结果绑定到 `def` 语句中的名称上。

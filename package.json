@@ -9,6 +9,7 @@
     "lint:fix": "oxlint --fix .",
     "typecheck": "vue-tsc --noEmit",
     "test": "bun test ./.vitepress/",
+    "check:translation": "python3 scripts/check-translation.py",
     "pytutor:gen": "python3 scripts/generate-pytutor-traces.py"
   },
   "devDependencies": {

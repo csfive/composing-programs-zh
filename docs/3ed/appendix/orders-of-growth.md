@@ -3,13 +3,13 @@ source: https://composingprograms.com/3ed/orders-of-growth
 sourceTitle: 'Appendix: Orders of Growth'
 ---
 
-# Appendix: Orders of Growth
+# 附录：增长阶
 
-[Section 2.9](/3ed/efficiency#comparing-efficiency) compared the efficiency of functions by measuring how long they took for many different inputs and graphing the results. The resulting graphs had a few characteristic shapes: a straight line for `exp`, a curve that flattens out for `exp_fast`, and a curve that bends upward for `overlap`. This appendix introduces the terminology that computer scientists use to describe these shapes precisely using upper and lower bounds.
+[第 2.9 节](/3ed/efficiency#比较效率)通过测量函数在多种不同输入上的耗时并绘制结果曲线，比较了不同函数的效率。得到的曲线有几种典型形状：`exp` 是一条直线，`exp_fast` 是一条逐渐趋于平缓的曲线，`overlap` 是一条向上弯曲的曲线。本附录介绍计算机科学家用来通过上界和下界精确描述这些形状的术语。
 
-Exactly determining just how much space or time will be used when calling a function is a very difficult task that depends upon many factors. A useful way to analyze a process is to categorize it along with a group of processes that all have similar requirements. A useful categorization is the _order of growth_ of a process, which expresses in simple terms how the resource requirements of a process grow as a function of the input.
+要准确确定调用某个函数究竟会占用多少空间或时间，是一件非常困难的事，取决于许多因素。分析一个过程的有效方法，是把它归入一群资源需求相似的过程之中。一种实用的分类方式是过程的**增长阶**（order of growth），它用简洁的方式表达了过程的资源需求如何随输入的变化而增长。
 
-As an introduction to orders of growth, we will analyze the function `count_factors` below, which counts the number of positive integers that evenly divide an input `n`. The function attempts to divide `n` by every integer less than or equal to its square root. The implementation takes advantage of the fact that if $k$ divides $n$ and $k < \sqrt{n}$, then there is another factor $j = n / k$ such that $j > \sqrt{n}$.
+作为增长阶的入门示例，我们来分析下面的 `count_factors` 函数，它用来统计能整除输入 `n` 的正整数个数。这个函数会尝试用所有小于或等于 `n` 的平方根的正整数去整除 `n`。它的实现利用了这样一个事实：如果 $k$ 整除 $n$ 且 $k < \sqrt{n}$，那么必然存在另一个因子 $j = n / k$ 满足 $j > \sqrt{n}$。
 
 ```py tutor
 from math import sqrt
@@ -27,36 +27,36 @@ def count_factors(n):
 result = count_factors(576)
 ```
 
-How much time is required to evaluate `count_factors`? The exact answer will vary on different machines, but we can make some useful general observations about the amount of computation involved. The total number of times this process executes the body of the `while` statement is the greatest integer less than $\sqrt{n}$. The statements before and after this `while` statement are executed exactly once. So, the total number of statements executed is $w \times \sqrt{n} + v$, where $w$ is the number of statements in the `while` body and $v$ is the number of statements outside of the `while` statement. Although it isn’t exact, this formula generally characterizes how much time will be required to evaluate `count_factors` as a function of the input `n`.
+对 `count_factors` 求值需要多少时间？准确答案会因机器而异，但我们可以对所涉及的计算量做出一些有用的总体观察。这个过程执行 `while` 语句体的总次数，是小于 $\sqrt{n}$ 的最大整数。`while` 语句之前和之后的语句各执行恰好一次。因此，执行的语句总数是 $w \times \sqrt{n} + v$，其中 $w$ 是 `while` 语句体内的语句数量，$v$ 是 `while` 语句外的语句数量。虽然这个公式并不精确，但它大致刻画了对 `count_factors` 求值所需的时间如何随输入 `n` 变化。
 
-A more exact description is difficult to obtain. The constants $w$ and $v$ are not constant at all, because the assignment statements to `factors` are sometimes executed but sometimes not. An order of growth analysis allows us to gloss over such details and instead focus on the general shape of growth. In particular, the order of growth for `count_factors` expresses in precise terms that the amount of time required to compute `count_factors(n)` scales at the rate $\sqrt{n}$, within a margin of some constant factors.
+要得到更精确的描述并不容易。常数 $w$ 和 $v$ 实际上根本不是常数，因为给 `factors` 赋值的语句有时会执行，有时不会执行。增长阶分析可以让我们略过这类细节，转而关注增长的总体形状。具体来说，`count_factors` 的增长阶精确地表达了这样一个事实：计算 `count_factors(n)` 所需的时间以 $\sqrt{n}$ 的速率增长，只相差若干常数因子。
 
-**Theta Notation.** Let $n$ be a parameter that measures the size of the input to some process, and let $R(n)$ be the amount of some resource that the process requires for an input of size $n$. In our previous examples we took $n$ to be the number for which a given function is to be computed, but there are other possibilities. For instance, if our goal is to compute an approximation to the square root of a number, we might take $n$ to be the number of digits of accuracy required.
+**Θ 记号**（theta notation）。设 $n$ 是衡量某个过程输入规模的参数，$R(n)$ 是该过程在输入规模为 $n$ 时所需的某种资源量。在前面的例子中，我们把 $n$ 取为待计算函数的输入数值，但也可以有其他取法。例如，如果目标是计算某个数的平方根的近似值，我们可能会把 $n$ 取为所需的精度位数。
 
-$R(n)$ might measure the amount of memory used, the number of elementary machine steps performed, and so on. In computers that do only a fixed number of steps at a time, the time required to evaluate an expression will be proportional to the number of elementary steps performed in the process of evaluation.
+$R(n)$ 可以用来衡量占用的内存量、执行的基本机器步骤数等。在一次只能执行固定数量步骤的计算机上，对表达式求值所需的时间与求值过程中执行的基本步骤数成正比。
 
-We say that $R(n)$ has order of growth $\Theta(f(n))$, written $R(n) = \Theta(f(n))$ (pronounced “theta of $f(n)$”), if there are positive constants $k_1$ and $k_2$ independent of $n$ such that
+如果存在与 $n$ 无关的正常数 $k_1$ 和 $k_2$，使得对于所有大于某个最小值 $m$ 的 $n$，都有
 
 $$
 k_1 \times f(n) \leq R(n) \leq k_2 \times f(n)
 $$
 
-for any value of $n$ larger than some minimum $m$. In other words, for large $n$, the value $R(n)$ is always sandwiched between two values that both scale with $f(n)$:
+我们就说 $R(n)$ 具有增长阶 $\Theta(f(n))$，记作 $R(n) = \Theta(f(n))$（读作「$f(n)$ 的 theta」）。换句话说，对于足够大的 $n$，$R(n)$ 的值总是被夹在两个都随 $f(n)$ 缩放的值之间：
 
-- A lower bound $k_1 \times f(n)$ and
-- An upper bound $k_2 \times f(n)$
+- 一个下界（lower bound）$k_1 \times f(n)$，以及
+- 一个上界（upper bound）$k_2 \times f(n)$
 
-We can apply this definition to show that the number of steps required to evaluate `count_factors(n)` grows as $\Theta(\sqrt{n})$ by inspecting the function body.
+通过检查函数体，我们可以应用这一定义来证明对 `count_factors(n)` 求值所需的步骤数按 $\Theta(\sqrt{n})$ 增长。
 
-First, we choose $k_1=1$ and $m=0$, so that the lower bound states that `count_factors(n)` requires at least $1 \times \sqrt{n}$ steps for any $n>0$. There are at least 4 lines executed outside of the `while` statement, each of which takes at least 1 step to execute. There are at least two lines executed within the `while` body, along with the while header itself. All of these require at least one step. The `while` body is evaluated at least $\sqrt{n}-1$ times. Composing these lower bounds, we see that the process requires at least $4 + 3 \times (\sqrt{n}-1)$ steps, which is always larger than $k_1 \times \sqrt{n}$.
+首先，我们选择 $k_1=1$ 和 $m=0$，于是下界说明对于任意 $n>0$，`count_factors(n)` 至少需要 $1 \times \sqrt{n}$ 步。`while` 语句之外至少会执行 4 行代码，每行至少需要 1 步。`while` 语句体内部至少会执行两行代码，再加上 `while` 头部本身，所有这些都至少需要 1 步。`while` 循环体至少会被求值 $\sqrt{n}-1$ 次。把这些下界组合起来，可以看到整个过程至少需要 $4 + 3 \times (\sqrt{n}-1)$ 步，这个值总是大于 $k_1 \times \sqrt{n}$。
 
-Second, we can verify the upper bound. We assume that any single line in the body of `count_factors` requires at most $p$ steps. This assumption isn’t true for every line of Python, but does hold in this case. Then, evaluating `count_factors(n)` can require at most $p \times (6 + 4 \times \sqrt{n})$ steps, because there are 5 lines outside of the `while` statement and 4 within (including the header), and the header is evaluated one more time than the body. This upper bound holds even if every `if` header evaluates to true. Finally, if we choose $k_2=10 \times p$, then the steps required are always smaller than $k_2 \times \sqrt{n}$ for any $n \geq 1$.
+其次，我们可以验证上界。假设 `count_factors` 函数体中的任意一行最多需要 $p$ 步。这个假设并不适用于 Python 的每一行代码，但在这里是成立的。那么，对 `count_factors(n)` 求值最多需要 $p \times (6 + 4 \times \sqrt{n})$ 步，因为 `while` 语句外有 5 行代码，内部有 4 行（包括头部），而且头部的求值次数比循环体多一次。即使每个 `if` 头部都求值为真，这个上界依然成立。最后，如果我们选择 $k_2=10 \times p$，那么对于任意 $n \geq 1$，所需的步骤数总是小于 $k_2 \times \sqrt{n}$。
 
-Therefore, the number of steps is always bounded below by $1 \times \sqrt{n}$ and above by $10 \times p \times \sqrt{n}$, and so the number of steps of `count_factors(n)` grows as $\Theta(\sqrt{n})$.
+因此，步骤数总是大于等于 $1 \times \sqrt{n}$ 且小于等于 $10 \times p \times \sqrt{n}$，所以 `count_factors(n)` 的步骤数按 $\Theta(\sqrt{n})$ 增长。
 
-## Example: Exponentiation
+## 示例：幂运算
 
-[Section 2.9](/3ed/efficiency#comparing-efficiency) introduced two functions for computing $b^n$. The first, `exp`, follows the recursive definition $b^n = b \times b^{n-1}$ with $b^0 = 1$.
+[第 2.9 节](/3ed/efficiency#比较效率)介绍了两个计算 $b^n$ 的函数。第一个是 `exp`，它遵循递归定义 $b^n = b \times b^{n-1}$，且 $b^0 = 1$。
 
 ```python
 >>> def exp(b, n):
@@ -66,7 +66,7 @@ Therefore, the number of steps is always bounded below by $1 \times \sqrt{n}$ an
             return b * exp(b, n-1)
 ```
 
-This is a linear recursive process that requires $\Theta(n)$ steps and $\Theta(n)$ space. Just as with factorial, we can readily formulate an equivalent linear iteration that requires a similar number of steps but constant space.
+这是一个线性递归过程（linear recursive process），需要 $\Theta(n)$ 步和 $\Theta(n)$ 空间。正如阶乘那样，我们可以很容易地写出一个等价的线性迭代（linear iteration），它需要相近的步骤数，但只占常数空间（constant space）。
 
 ```python
 >>> def exp_iter(b, n):
@@ -76,7 +76,7 @@ This is a linear recursive process that requires $\Theta(n)$ steps and $\Theta(n
         return result
 ```
 
-The second, `exp_fast`, uses successive squaring: $b^n = (b^{\frac{1}{2} n})^2$ when $n$ is even.
+第二个函数 `exp_fast` 使用连续平方（successive squaring）：当 $n$ 为偶数时，$b^n = (b^{\frac{1}{2} n})^2$。
 
 ```python
 >>> def square(x):
@@ -94,19 +94,19 @@ The second, `exp_fast`, uses successive squaring: $b^n = (b^{\frac{1}{2} n})^2$ 
 1267650600228229401496703205376
 ```
 
-The process evolved by `exp_fast` grows logarithmically with `n` in both space and number of steps. Computing $b^{2n}$ using `exp_fast` requires only one more multiplication than computing $b^n$, so the number of multiplications required for an exponent of `n` grows about as fast as the logarithm of `n` base 2. The process has $\Theta(\log n)$ growth. The difference between $\Theta(\log n)$ growth and $\Theta(n)$ growth becomes striking as $n$ becomes large. For example, `exp_fast` for `n` of 1000 requires only 15 multiplications instead of 1000.
+`exp_fast` 演进出的过程在空间和步骤数上都随 `n` 按对数增长。用 `exp_fast` 计算 $b^{2n}$ 只比计算 $b^n$ 多一次乘法，因此指数为 `n` 时所需的乘法次数，增长速度大约与以 2 为底 `n` 的对数相当。这个过程具有 $\Theta(\log n)$ 的增长阶。当 $n$ 变大时，$\Theta(\log n)$ 与 $\Theta(n)$ 之间的差异会变得非常惊人。例如，当 `n` 为 1000 时，`exp_fast` 只需要 15 次乘法，而不是 1000 次。
 
-## Growth Categories
+## 增长类别
 
-Orders of growth are designed to simplify the analysis and comparison of computational processes. Many different processes can all have equivalent orders of growth, which indicates that they scale in similar ways. It is an essential skill of a computer scientist to know and recognize common orders of growth and identify processes of the same order.
+增长阶的设计目的，是简化计算过程的分析与比较。许多不同的过程可能具有等价的增长阶，这表明它们的规模扩展方式相似。认识并识别常见的增长阶、判断哪些过程属于同一增长阶，是计算机科学家的一项基本技能。
 
-**Constants.** Constant terms do not affect the order of growth of a process. So, for instance, $\Theta(n)$ and $\Theta(500 \times n)$ are the same order of growth. This property follows from the definition of theta notation, which allows us to choose arbitrary constants $k_1$ and $k_2$ (such as $\frac{1}{500}$) for the upper and lower bounds. For simplicity, constants are always omitted from orders of growth.
+**常数**。常数项不会影响过程的增长阶。例如，$\Theta(n)$ 和 $\Theta(500 \times n)$ 是相同的增长阶。这一性质直接来自 Θ 记号的定义，因为我们可以为上界和下界任意选择合适的常数 $k_1$ 和 $k_2$（比如 $\frac{1}{500}$）。为简便起见，增长阶中总是省略常数因子。
 
-**Logarithms.** The base of a logarithm does not affect the order of growth of a process. For instance, $\log_2 n$ and $\log_{10} n$ are the same order of growth. Changing the base of a logarithm is equivalent to multiplying by a constant factor.
+**对数**。对数的底数不会影响过程的增长阶。例如，$\log_2 n$ 和 $\log_{10} n$ 是相同的增长阶。更换对数的底数，等价于乘以一个常数因子。
 
-**Nesting.** When an inner computational process is repeated for each step in an outer process, then the order of growth of the entire process is a product of the number of steps in the outer and inner processes.
+**嵌套**。如果一个内层计算过程在外层过程的每一步都要重复执行，那么整个过程的增长阶就是外层过程和内层过程步骤数的乘积。
 
-For example, this version of the `overlap` function from [Section 2.9](/3ed/efficiency#comparing-efficiency) uses the `in` operator to compute the number of items in list `a` that also appear in list `b`.
+例如，下面这个来自[第 2.9 节](/3ed/efficiency#比较效率)的 `overlap` 函数版本，使用 `in` 运算符来计算列表 `a` 中同时出现在列表 `b` 里的元素个数。
 
 ```python
 >>> def overlap(a, b):
@@ -120,11 +120,11 @@ For example, this version of the `overlap` function from [Section 2.9](/3ed/effi
 3
 ```
 
-The `in` operator for lists requires $\Theta(n)$ time in the worst case, where $n$ is the length of the list `b`. It is applied $\Theta(m)$ times, where $m$ is the length of the list `a`. The `item in b` expression is the inner process, and the `for item in a` loop is the outer process. The total order of growth for this function is therefore $\Theta(m \times n)$ in the worst case.
+列表的 `in` 运算符在最坏情况下需要 $\Theta(n)$ 时间，其中 $n$ 是列表 `b` 的长度。它会被应用 $\Theta(m)$ 次，其中 $m$ 是列表 `a` 的长度。表达式 `item in b` 是内层过程，`for item in a` 循环是外层过程。因此，这个函数在最坏情况下的总增长阶为 $\Theta(m \times n)$。
 
-**Lower-order terms.** As the input to a process grows, the fastest growing part of a computation dominates the total resources used. Theta notation captures this intuition. In a sum, all but the fastest growing term can be dropped without changing the order of growth.
+**低阶项**。随着过程输入的增大，计算中增长最快的那一部分会主导总资源的消耗。Θ 记号正好捕捉了这一直觉。在一个求和式中，除了增长最快的那一项之外，其余所有项都可以舍去，而不会改变增长阶。
 
-For instance, consider the `one_more` function that returns how many items of a list `a` are one more than some other item of `a`. That is, in the list `[3, 14, 15, 9]`, the item 15 is one more than 14, so `one_more` will return 1.
+例如，考虑 `one_more` 函数，它返回列表 `a` 中有多少个元素比 `a` 中的某个其他元素大 1。也就是说，在列表 `[3, 14, 15, 9]` 中，元素 15 比 14 大 1，所以 `one_more` 会返回 1。
 
 ```python
 >>> def one_more(a):
@@ -134,32 +134,32 @@ For instance, consider the `one_more` function that returns how many items of a 
 1
 ```
 
-There are two parts to this computation: the list comprehension and the call to `overlap`. For a list `a` of length $n$, the list comprehension requires $\Theta(n)$ steps, while the call to `overlap` requires $\Theta(n^2)$ steps. The sum of steps is $\Theta(n + n^2)$, but this is not the simplest way of expressing the order of growth.
+这个计算分为两部分：列表推导式和对 `overlap` 的调用。对于长度为 $n$ 的列表 `a`，列表推导式需要 $\Theta(n)$ 步，而调用 `overlap` 需要 $\Theta(n^2)$ 步。步骤数之和为 $\Theta(n + n^2)$，但这不是表达该增长阶的最简方式。
 
-$\Theta(n^2 + k \times n)$ and $\Theta(n^2)$ are equivalent for any constant $k$ because the $n^2$ term will eventually dominate the total for any $k$. The fact that bounds must hold only for $n$ greater than some minimum $m$ establishes this equivalence. For simplicity, lower-order terms are always omitted from orders of growth, and so we will never see a sum within a theta expression.
+对于任意常数 $k$，$\Theta(n^2 + k \times n)$ 和 $\Theta(n^2)$ 是等价的，因为不管 $k$ 取何值，$n^2$ 项最终都会主导总量。上下界只需在 $n$ 大于某个最小值 $m$ 时成立，这一要求确立了上述等价关系。为简便起见，增长阶中总是省略低阶项，因此我们永远不会在 Θ 表达式内部看到求和式。
 
-**Common categories.** Given these equivalence properties, a small set of common categories emerges to describe most computational processes. The most common are listed below from slowest to fastest growth, along with descriptions of the growth as the input increases.
+**常见类别**。利用这些等价性质，我们可以用一小套常见类别来描述绝大多数计算过程。下表按增长从慢到快的顺序列出了最常见的几类，并描述了输入增大时的增长情况。
 
-| **Category** | **Theta Notation** | **Growth Description**                  | **Example** |
-| ------------ | ------------------ | --------------------------------------- | ----------- |
-| Constant     | $\Theta(1)$        | Growth is independent of the input      | `abs`       |
-| Logarithmic  | $\Theta(\log{n})$  | Multiplying input increments resources  | `exp_fast`  |
-| Linear       | $\Theta(n)$        | Incrementing input increments resources | `exp`       |
-| Quadratic    | $\Theta(n^2)$      | Incrementing input adds n resources     | `one_more`  |
-| Exponential  | $\Theta(b^n)$      | Incrementing input multiplies resources | `fib`       |
+| **类别** | **Θ 记号**        | **增长描述**             | **示例**   |
+| -------- | ----------------- | ------------------------ | ---------- |
+| 常数     | $\Theta(1)$       | 增长与输入无关           | `abs`      |
+| 对数     | $\Theta(\log{n})$ | 输入倍增时，资源递增     | `exp_fast` |
+| 线性     | $\Theta(n)$       | 输入递增时，资源递增     | `exp`      |
+| 平方     | $\Theta(n^2)$     | 输入递增时，资源增加 $n$ | `one_more` |
+| 指数     | $\Theta(b^n)$     | 输入递增时，资源成倍增长 | `fib`      |
 
-Other categories exist, such as the $\Theta(\sqrt{n})$ growth of `count_factors`. However, these categories are particularly common.
+当然还存在其他类别，例如 `count_factors` 的 $\Theta(\sqrt{n})$ 增长。不过上面这些类别尤为常见。
 
-Exponential growth describes many different orders of growth, because changing the base $b$ does affect the order of growth. For instance, the number of steps in our tree-recursive Fibonacci computation `fib` grows exponentially in its input $n$. In particular, one can show that the nth Fibonacci number is the closest integer to
+指数增长涵盖了很多不同的增长阶，因为底数 $b$ 的改变确实会影响增长阶。例如，树形递归斐波那契计算 `fib` 的步骤数随输入 $n$ 按指数增长。具体来说，可以证明第 $n$ 个斐波那契数是最接近
 
 $$
 \frac{\phi^{n}}{\sqrt{5}}
 $$
 
-where $\phi$ is the golden ratio:
+的整数，其中 $\phi$ 是黄金分割比（golden ratio）：
 
 $$
 \phi = \frac{1 + \sqrt{5}}{2} \approx 1.6180
 $$
 
-It turns out that the number of calls made by `fib(n)` is $2 \times \text{fib}(n+1)-1$, and so the tree-recursive process requires $\Theta(\phi^n)$ steps, a function that grows exponentially with $n$.
+实际上，`fib(n)` 产生的调用次数是 $2 \times \text{fib}(n+1)-1$，因此这个树形递归过程需要 $\Theta(\phi^n)$ 步，这是一个随 $n$ 按指数增长的函数。

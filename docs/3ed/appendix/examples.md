@@ -3,27 +3,21 @@ source: https://composingprograms.com/3ed/examples
 sourceTitle: 'Appendix: Examples'
 ---
 
-# Appendix: Examples
+# 附录：示例
 
-Companion code for the text. Each Python file can be downloaded and run on its
-own; its docstrings include doctests (`python3 -m doctest -v link.py`).
+以下是本书的配套代码。每个 Python 文件都可以单独下载并运行；它们的 docstring 中包含文档测试（例如 `python3 -m doctest -v link.py`）。
 
 ## Hog Two Ways
 
-[Hog Two Ways](https://composingprograms.com/3ed/dice-example) is a Gleam project that replaces the mutable
-dice functions of a Python Hog game with explicit state handling and with
-state passing. Download the whole project as [dice.zip](https://composingprograms.com/3ed/examples/dice/dice.zip).
+[Hog Two Ways](https://composingprograms.com/3ed/dice-example) 是一个 Gleam 项目，它用显式状态处理和状态传递两种方式，替换了 Python 版 Hog 游戏中的可变骰子函数。你可以将整个项目打包下载为 [dice.zip](https://composingprograms.com/3ed/examples/dice/dice.zip)。
 
 ## link.py
 
-The `Link` data class for linked lists from
-[Section 2.3](/3ed/compound-data#linked-lists), with a `__str__` method that
-formats a linked list as its items within parentheses.
+来自[第 2.3 节](/3ed/compound-data#链表)的链表数据类 `Link`，包含一个 `__str__` 方法，用于把链表格式化为圆括号内的元素序列。
 
-Source: [link.py](https://composingprograms.com/3ed/examples/link.py)
+源码：[link.py](https://composingprograms.com/3ed/examples/link.py)
 
-To see a linked list as a box-and-pointer diagram, paste its repr or str into
-the [drawing tool](https://composingprograms.com/3ed/draw).
+如果要将链表显示为箱子指针图，可以把它的 repr 或 str 输出粘贴到[绘图工具](https://composingprograms.com/3ed/draw)中。
 
 ```python
 from __future__ import annotations
@@ -33,9 +27,9 @@ type LinkedList[T] = Link[T] | tuple[()]
 
 @dataclass
 class Link[T]:
-    """A Link has a first value of type T and the rest of the linked list.
+    """Link 包含一个类型为 T 的 first 值和链表的其余部分 rest。
 
-    The rest is either another Link or the empty tuple.
+    rest 要么是另一个 Link，要么是空元组。
 
     >>> s = Link(3, Link(4, Link(5)))
     >>> s.first
@@ -54,13 +48,13 @@ class Link[T]:
     (3 4 5)
     """
     first: T
-    rest: LinkedList[T] = ()  # rest defaults to an empty linked list
+    rest: LinkedList[T] = ()  # rest 默认为空链表
 
     def __str__(self):
         return format_link(self)
 
 def format_link(s: Link):
-    """Return a Link s formatted as items within parentheses."""
+    """返回把 Link s 格式化为圆括号内元素序列后的字符串。"""
     string = '(' + str(s.first)
     remaining = s.rest
     while isinstance(remaining, Link):
@@ -73,12 +67,11 @@ def format_link(s: Link):
 
 ## tree.py
 
-The `Tree` data class from [Section 2.3](/3ed/compound-data#trees), with a
-`__str__` method that prints each branch indented below its label.
+来自[第 2.3 节](/3ed/compound-data#树)的 `Tree` 数据类，包含一个 `__str__` 方法，用于把每条分支缩进打印在其标签下方。
 
-Source: [tree.py](https://composingprograms.com/3ed/examples/tree.py)
+源码：[tree.py](https://composingprograms.com/3ed/examples/tree.py)
 
-The [drawing tool](https://composingprograms.com/3ed/draw) draws a tree from its repr or str.
+[绘图工具](https://composingprograms.com/3ed/draw)可以根据树的 repr 或 str 输出画出对应的树图。
 
 ```python
 from __future__ import annotations
@@ -86,7 +79,7 @@ from dataclasses import dataclass, field
 
 @dataclass
 class Tree[T]:
-    """A Tree has a label (of type T) and a list of branches, which are trees.
+    """Tree 包含一个标签（类型为 T）和由若干子树组成的 branches 列表。
 
     >>> t = Tree(3, [Tree(1, []), Tree(2, [Tree(1, []), Tree(1, [])])])
     >>> t.branches[0]
@@ -108,13 +101,13 @@ class Tree[T]:
       4
     """
     label: T
-    branches: list[Tree[T]] = field(default_factory=list)  # branches defaults to []
+    branches: list[Tree[T]] = field(default_factory=list)  # branches 默认为 []
 
     def __str__(self):
         return format_tree(self)
 
 def format_tree(t: Tree, indent='') -> str:
-    "Format a tree with each branch indented below its label."
+    "将树格式化为每条分支缩进显示在其标签下方的形式。"
     assert isinstance(t, Tree), f'{t!r} is not a Tree'
     assert isinstance(t.branches, list), f'branches of {t!r} is not a list'
     string = indent + str(t.label)
@@ -123,6 +116,6 @@ def format_tree(t: Tree, indent='') -> str:
     return string
 
 def is_leaf(t: Tree) -> bool:
-    "Return whether a Tree t is a leaf with no branches."
+    "返回 Tree t 是否为没有分支的叶节点。"
     return not t.branches
 ```

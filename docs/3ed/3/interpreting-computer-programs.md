@@ -3,24 +3,26 @@ source: https://composingprograms.com/3ed/interpreting-computer-programs
 sourceTitle: 3.1 Introduction
 ---
 
-# 3.1 Introduction
+# 3.1 引言
 
-Chapters 1 and 2 describe the close connection between two fundamental elements of programming: functions to express behavior and data to express information. We saw how functions can be manipulated as data using higher-order functions. We also saw how data can be endowed with behavior using an object system. We have also studied techniques for organizing large programs, such as functional abstraction, data abstraction, and classes. These core concepts constitute a strong foundation upon which to build modular, maintainable, and extensible programs.
+第 1 章和第 2 章阐述了编程中两个基本要素之间的紧密联系：用函数表达行为，用数据表达信息。我们看到了如何借助高阶函数像操作数据一样操作函数，也看到了如何借助对象系统赋予数据行为。我们还学习了组织大型程序的多种技术，例如函数抽象、数据抽象和类。这些核心概念构成了坚实的基础，使我们能够构建模块化、可维护且可扩展的程序。
 
-This chapter focuses on the third fundamental element of programming: programs themselves. A Python program is just a collection of text. Only through the process of interpretation do we perform any meaningful computation based on that text. A programming language like Python is useful because we can define an _interpreter_, a program that carries out Python’s evaluation and execution procedures. It is no exaggeration to regard this as the most fundamental idea in programming, that an interpreter, which determines the meaning of expressions in a programming language, is just another program.
+本章聚焦于编程的第三个基本要素：程序本身。一个 Python 程序不过是一组文本；只有通过解释过程，我们才能依据这段文本执行有意义的计算。Python 这样的编程语言之所以有用，正是因为我们可以定义一个**解释器**（interpreter）——一个负责执行 Python 求值与执行流程的程序。毫不夸张地说，这是编程中最根本的思想：决定编程语言中表达式含义的解释器，本身也不过是另一个程序。
 
-## Programming Languages
+## 编程语言
 
-Programming languages vary widely in their syntactic structures, features, and domain of application. Among general purpose programming languages, functions are pervasive. On the other hand, powerful languages exist that do not include an object system, mutation, or even control constructs such as `while` and `for` statements. As an example of a powerful language with any of these features, we will introduce the [Gleam](<https://en.wikipedia.org/wiki/Gleam_(programming_language)>) language.
+不同编程语言在语法结构、特性以及应用领域上差异很大。在通用编程语言中，函数无处不在；但另一方面，也存在许多功能强大的语言，它们没有对象系统、不支持可变操作，甚至不包含 `while` 和 `for` 语句这样的控制结构。作为一门不包含这些特性却依然强大的语言示例[^without-typo]，我们将引入 [Gleam](<https://en.wikipedia.org/wiki/Gleam_(programming_language)>) 语言。
 
-Learning a new language provides an opportunity to see how much of what you have learned about programming in Python applies more generally. Many concepts are shared by Python and Gleam (and many other languages), such as how names are looked up in environments (called static scoping) and what happens when functions are called.
+学习一门新语言，能让我们看清此前用 Python 学到的编程知识有多少具有普遍适用性。许多概念在 Python 和 Gleam（以及其他许多语言）中都是相通的，例如如何在环境中查找名称（即静态作用域（static scoping）），以及调用函数时究竟会发生什么。
 
-Learning a new language can also introduce you to new concepts. Gleam is an excellent language for learning about pattern matching and algebraic data types (as in Rust, TypeScript, Swift, and others), value-based error handling (as in Rust, Go, Elm, and others), and working with immutable data (as in Rust, Erlang, Scala, OCaml, Haskell, and others). For readers interested in learning Rust, which has emerged as an immensely popular language for developing performant and reliable applications, first learning Gleam is a natural path.
+学习新语言还能让你接触到新概念。Gleam 非常适合用来学习模式匹配（pattern matching）和代数数据类型（algebraic data type，如 Rust、TypeScript、Swift 等语言中的特性）、基于值的错误处理（如 Rust、Go、Elm 等语言），以及如何使用不可变数据（如 Rust、Erlang、Scala、OCaml、Haskell 等语言）。对于希望学习 Rust 这门在构建高性能、高可靠性应用方面极为流行的语言的读者来说，先学 Gleam 是一条自然的路径。
 
-## Interpreters
+## 解释器
 
-This chapter also discusses the design of interpreters and the computational processes that they create when executing programs. The prospect of designing an interpreter for a general programming language may seem daunting. After all, interpreters are programs that can carry out any possible computation, depending on their input. However, many interpreters have an elegant common structure: two mutually recursive functions. The first evaluates expressions in environments; the second applies functions to arguments.
+本章还将讨论解释器的设计，以及它们在执行程序时所产生的计算过程。为通用编程语言设计解释器听起来可能令人生畏——毕竟，解释器是能够依据输入执行任意可能计算的程序。然而，许多解释器都共享一个优雅的结构：两个相互递归的函数。第一个函数在环境中对表达式求值；第二个函数将函数施加于参数。
 
-These functions are recursive in that they are defined in terms of each other: applying a function requires evaluating the expressions in its body, while evaluating an expression may involve applying one or more functions.
+这两个函数之所以是相互递归的，是因为它们彼此依赖对方来定义：施加函数需要对函数体中的表达式求值，而对表达式求值则可能涉及施加一个或多个函数。
 
-Gleam was chosen in part because its approach to types and pattern matching is well suited to implementing an interpreter.
+我们选择 Gleam，部分原因也在于它的类型系统与模式匹配方式非常适合用来实现解释器。
+
+[^without-typo]: 英文原文此处写作 “a powerful language with any of these features”，结合前一句语境应为笔误（原意为 `without` any of these features）。

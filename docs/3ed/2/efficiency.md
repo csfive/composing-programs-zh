@@ -3,15 +3,15 @@ source: https://composingprograms.com/3ed/efficiency
 sourceTitle: 2.9 Efficiency
 ---
 
-# 2.9 Efficiency
+# 2.9 效率
 
-Decisions of how to represent and process data are often influenced by the efficiency of alternatives. Efficiency refers to the computational resources used by a representation or process, such as how much time and memory are required to compute the result of a function or represent an object. These amounts can vary widely depending on the details of an implementation.
+在决定如何表示和处理数据时，不同方案之间的效率往往是重要考量。效率（efficiency）指的是某种表示或计算过程所消耗的计算资源，例如计算一个函数的结果或表示一个对象需要多少时间和内存。具体消耗多少资源，会随实现细节的不同而有很大差异。
 
-## Measuring Efficiency
+## 衡量效率
 
-Measuring exactly how long a program requires to run or how much memory it consumes is challenging, because the results depend upon many details of how a computer is configured. A more reliable way to characterize the efficiency of a program is to measure how many times some event occurs, such as a function call.
+精确测量一个程序需要运行多久、消耗多少内存并不容易，因为结果取决于计算机配置等诸多细节。更可靠地刻画程序效率的方式，是统计某个事件发生了多少次，例如函数调用的次数。
 
-Let’s return to our first tree-recursive function, the `fib` function for computing numbers in the Fibonacci sequence.
+让我们回到第一个树递归函数——用来计算斐波那契数列的 `fib` 函数。
 
 ```python
 >>> def fib(n):
@@ -25,13 +25,13 @@ Let’s return to our first tree-recursive function, the `fib` function for comp
 5
 ```
 
-Consider the pattern of computation that results from evaluating `fib(5)`, depicted below. To compute `fib(5)`, we compute `fib(3)` and `fib(4)`. To compute `fib(3)`, we compute `fib(1)` and `fib(2)`. In general, the evolved process looks like a tree. Each blue dot indicates a completed computation of a Fibonacci number in the traversal of this tree.
+观察下面这张图所描绘的求值 `fib(5)` 时的计算模式。为了计算 `fib(5)`，我们需要计算 `fib(3)` 和 `fib(4)`；为了计算 `fib(3)`，又需要计算 `fib(1)` 和 `fib(2)`。整体上看，展开出来的过程就像一棵树。遍历这棵树时，每个蓝点表示完成了一次斐波那契数的计算。
 
-![](/3ed/img/fib-184e7c507147bf3c7ab7a7c40d284e11.png)
+![fib(5) 的递归调用树](/3ed/img/fib-184e7c507147bf3c7ab7a7c40d284e11.png)
 
-This function is instructive as a prototypical tree recursion, but it is a terribly inefficient way to compute Fibonacci numbers because it does so much redundant computation. The entire computation of `fib(3)` is duplicated, and `fib(2)` is computed three separate times.
+作为典型的树递归示例，这个函数很有教学意义；但它计算斐波那契数的效率低得可怕，因为它做了大量重复计算：`fib(3)` 的整个计算过程被重复了一遍，而 `fib(2)` 则被分别计算了三次。
 
-We can measure this inefficiency. The higher-order `count` function returns an equivalent function to its argument that also maintains a `call_count` attribute. In this way, we can inspect just how many times `fib` is called.
+我们可以量化这种低效。下面的高阶函数 `count` 会返回一个与其参数等价的函数，同时维护一个 `call_count` 属性，这样我们就能查看 `fib` 到底被调用了多少次。
 
 ```python
 >>> def count(f):
@@ -42,7 +42,7 @@ We can measure this inefficiency. The higher-order `count` function returns an e
         return counted
 ```
 
-By counting the number of calls to `fib`, we see that the number of calls required grows faster than the Fibonacci numbers themselves. This rapid expansion of calls is characteristic of tree-recursive functions.
+统计 `fib` 的调用次数后可以看到，所需的调用次数增长得比斐波那契数本身还快。调用次数如此急剧地膨胀，正是树递归函数的典型特征。
 
 ```python
 >>> fib = count(fib)
@@ -52,11 +52,11 @@ By counting the number of calls to `fib`, we see that the number of calls requir
 13529
 ```
 
-**Space.** To understand the space requirements of a function, we must specify generally how memory is used, preserved, and reclaimed in our environment model of computation. In evaluating an expression, the interpreter preserves all _active_ environments and all values and frames referenced by those environments. An environment is active if it provides the evaluation context for some expression being evaluated. An environment becomes inactive whenever the function call for which its first frame was created finally returns.
+**空间**。要理解一个函数的空间需求，我们需要一般性地说明在计算的环境模型中，内存是如何被使用、保留和回收的。对表达式求值时，解释器会保留所有**活跃**（active）环境，以及这些环境所引用的全部值和帧。如果某个环境正在为某个求值中的表达式提供求值上下文，它就是活跃的；而每当某个环境的第一个帧所对应的那次函数调用最终返回时，该环境就不再活跃。
 
-For example, when evaluating `fib`, the interpreter proceeds to compute each value in the order shown previously, traversing the structure of the tree. To do so, it only needs to keep track of those nodes that are above the current node in the tree at any point in the computation. The memory used to evaluate the rest of the branches can be reclaimed because it cannot affect future computation. In general, the space required for tree-recursive functions will be proportional to the maximum depth of the tree.
+例如，在对 `fib` 求值时，解释器会按前面展示的顺序依次计算各个值，逐步遍历整棵树。为此，它在计算的任何时刻都只需要跟踪树中位于当前节点上方的那些节点；其余分支在求值时所占用的内存都可以回收，因为它们不会影响后续计算。一般而言，树递归函数所需的空间与树的最大深度成正比。
 
-The diagram below depicts the environment created by evaluating `fib(2)`. In the process of evaluating the return expression for the initial application of `fib`, the expression `fib(n-2)` is evaluated, yielding a value of 0. Once this value is computed, the corresponding environment frame (grayed out) is no longer needed: it is not part of an active environment. Thus, a well-designed interpreter can reclaim the memory that was used to store this frame. On the other hand, if the interpreter is currently evaluating `fib(n-1)`, then the environment created by this application of `fib` (in which `n` is 1) is active. In turn, the environment originally created to apply `fib` to 2 is active because its return value has not yet been computed.
+下图展示了求值 `fib(2)` 时创建的环境。在求值初始那次 `fib` 调用的返回表达式时，表达式 `fib(n-2)` 先被求值，得到 0。一旦算完这个值，对应的环境帧（图中灰显）就不再需要了：它已经不再是任何活跃环境的一部分。因此，设计良好的解释器可以回收存储该帧所用的内存。另一方面，如果解释器当前正在求值 `fib(n-1)`，那么这一次调用（其中 `n` 为 1）所创建的环境是活跃的；反过来，最初将 `fib` 施加于 2 时所创建的环境也依然活跃，因为它的返回值尚未算完。
 
 ```py tutor step=8
 def fib(n):
@@ -69,7 +69,7 @@ def fib(n):
 result = fib(2)
 ```
 
-The higher-order `count_frames` function tracks `open_count`, the number of calls to the function `f` that have not yet returned. The `max_count` attribute is the maximum value ever attained by `open_count`, and it corresponds to the maximum number of frames that are ever simultaneously active during the course of computation.
+高阶函数 `count_frames` 负责跟踪 `open_count`，也就是对函数 `f` 的调用中尚未返回的次数。`max_count` 属性记录 `open_count` 曾经达到过的最大值，它对应的就是计算过程中同时处于活跃状态的帧的最大数量。
 
 ```python
 >>> def count_frames(f):
@@ -96,13 +96,13 @@ The higher-order `count_frames` function tracks `open_count`, the number of call
 24
 ```
 
-To summarize, the space requirement of the `fib` function, measured in active frames, is equal to the input, which tends to be small. The time requirement measured in total recursive calls is larger than the output, which is huge even for small inputs.
+总结来说，用活跃帧来衡量，`fib` 函数的空间需求等于输入大小，往往很小；而用总递归调用次数来衡量，它的时间需求比输出值还要大，即便输入不大也会变得极其庞大。
 
-## Memoization
+## 记忆化
 
-Tree-recursive computational processes can often be made more efficient through _memoization_, a powerful technique for increasing the efficiency of recursive functions that repeat computation. A memoized function will store the return value for any arguments it has previously received. A second call to `fib(25)` would not re-compute the return value recursively, but instead return the existing one that has already been constructed.
+树递归计算过程往往可以借助**记忆化**（memoization）变得高效得多。这是一种专门用于提升存在重复计算的递归函数效率的强大技术。经过记忆化的函数会保存先前接收过的任意参数对应的返回值：第二次调用 `fib(25)` 时，它不会再递归地重新计算返回值，而是直接返回先前已经构建好的结果。
 
-Memoization can be expressed naturally as a higher-order function, which can also be used as a decorator. The definition below creates a _cache_ of previously computed results, indexed by the arguments from which they were computed. The use of a dictionary requires that the argument to the memoized function be immutable.
+记忆化可以自然地表达成一个高阶函数，而且也可以用作装饰器。下面的定义会创建一个**缓存**（cache）来保存先前算出的结果，并以对应的参数作为键来索引。由于这里使用了字典，被记忆化函数的参数必须是不可变的。
 
 ```python
 >>> def memo(f):
@@ -114,13 +114,13 @@ Memoization can be expressed naturally as a higher-order function, which can als
         return memoized
 ```
 
-If we apply `memo` to the recursive computation of Fibonacci numbers, a new pattern of computation evolves, depicted below.
+如果我们把 `memo` 施加到斐波那契数的递归计算上，就会产生下面所示的新计算模式。
 
-![](/3ed/img/fib_memo-44c19b46b2615d87758595e370d517d0.png)
+![使用记忆化后的 fib(5) 计算图](/3ed/img/fib_memo-44c19b46b2615d87758595e370d517d0.png)
 
-In this computation of `fib(5)`, the results for `fib(2)` and `fib(3)` are reused when computing `fib(4)` on the right branch of the tree. As a result, much of the tree-recursive computation is not required at all.
+在这一次 `fib(5)` 的计算中，计算右分支上的 `fib(4)` 时直接复用了 `fib(2)` 和 `fib(3)` 的结果。这样一来，原本的树递归计算中有很大一部分都根本不必再做。
 
-Using `count`, we can see that the `fib` function is actually only called once for each unique input to `fib`.
+借助 `count` 可以看到，对于每个不同的输入，`fib` 实际上只被调用了一次。
 
 ```python
 >>> counted_fib = count(fib)
@@ -135,13 +135,13 @@ Using `count`, we can see that the `fib` function is actually only called once f
 35
 ```
 
-The standard library’s `functools.cache(None)` decorator behaves in the same way as `memo`.
+标准库中的 `functools.cache(None)` 装饰器的行为与 `memo` 相同[^cache-note]。
 
-## Comparing Efficiency
+## 比较效率
 
-Processes can differ massively in the rates at which they consume the computational resources of space and time, as the previous examples illustrate. However, exactly determining just how much space or time will be used when calling a function is a very difficult task that depends upon many factors. A useful way to analyze a process is to measure its resource consumption for many different input sizes and graph the result.
+正如前面的例子所示，不同计算过程消耗时间和空间这两种计算资源的速率可能相差悬殊。然而，精确确定调用某个函数究竟会消耗多少时间或空间非常困难，因为这取决于许多因素。分析一个计算过程的实用方法，是针对许多不同的输入规模测量其资源消耗，然后把结果绘制成曲线图。
 
-**Recursive exponentiation.** Let’s look at two ways of raising a number `b` to the power of a non-negative integer `n`. Of course, we could call the built-in `pow` function or the `**` operator, but this example is instructive for comparing the efficiency of different implementations. One implementation uses this recursive mathematical definition:
+**递归幂运算**。让我们来看看计算一个数 `b` 的非负整数 `n` 次幂的两种方式。当然，我们完全可以直接调用内置函数 `pow` 或使用 `**` 运算符，但这个例子非常适合用来比较不同实现的效率。第一种实现采用如下递归数学定义：
 
 $$
 \begin{aligned}
@@ -150,7 +150,7 @@ b^0 &= 1
 \end{aligned}
 $$
 
-which translates readily into the recursive function:
+它可以直接翻译成如下递归函数：
 
 ```python
 def exp(b, n):
@@ -166,7 +166,7 @@ exp(2, 10)
 1024
 ```
 
-The standard library’s `timeit` function calls a function with no arguments `number` times and returns the total number of seconds those calls took.
+标准库中的 `timeit` 函数会将一个无参函数调用 `number` 次，并返回这些调用总共耗费的秒数。
 
 ```python
 from timeit import timeit
@@ -178,20 +178,20 @@ timeit(lambda: exp(2, 400), number=1)
 3.587501123547554e-05
 ```
 
-A single measurement like this one is not very informative. Its value depends on the speed of the computer that ran it and on what else that computer was doing at the time, and running it repeatedly will produce different times. Most importantly, it says nothing about how the time changes as `n` changes.
+像这样的单次测量并不能提供太多信息。它的数值取决于运行它的计算机有多快，以及当时计算机还在做些什么，重复运行也会得到不同的时间。更重要的是，它完全没有告诉我们运行时间会如何随 `n` 的变化而变化。
 
-A more informative experiment measures the time for many different values of `n` and graphs the result. The `plot_times` function below does so using `repeat`, a variant of `timeit` that returns a list of separate measurements, each the total time of `number` calls. The smallest of these measurements is the one least affected by whatever else the computer was doing at the time, and dividing it by `number` gives the time of a single call. The graph is drawn by `matplotlib`, a Python data visualization module. [^matplotlib]
+更有信息量的实验，是对许多不同的 `n` 测量时间并把结果画成图。下面的 `plot_times` 函数使用 `repeat` 来完成这件事——`repeat` 是 `timeit` 的一个变体，它会返回一个由多次独立测量组成的列表，每次测量都是调用 `number` 次的总时间。其中最小的那个测量值受当时计算机其他任务干扰最少，将它除以 `number` 就能得到单次调用的时间。图表使用 Python 数据可视化模块 `matplotlib` 绘制[^matplotlib]。
 
 ```python
 import matplotlib.pyplot as plt
 from timeit import repeat
 
 def plot_times(f, xs):
-    """Graph the time in microseconds to compute f(x) for each x in xs."""
+    """为 xs 中的每个 x 绘制计算 f(x) 的耗时（微秒）。"""
     ys = []
     for x in xs:
         seconds = repeat(lambda: f(x), number=100, repeat=15)
-        ys.append(min(seconds) / 100 * 1e6)  # convert to microseconds
+        ys.append(min(seconds) / 100 * 1e6)  # 转换为微秒
     plt.figure(figsize=(6, 4))
     plt.plot(xs, ys)
     plt.xlabel('n')
@@ -200,23 +200,23 @@ def plot_times(f, xs):
     plt.show()
 ```
 
-Graphing the time to compute `exp(2, n)` for values of `n` from 10 to 900 shows that the time grows in proportion to `n`: the points lie close to a straight line through the origin, so doubling `n` roughly doubles the time.
+把 `n` 从 10 到 900 时计算 `exp(2, n)` 的耗时画出来，可以看到时间与 `n` 成正比增长：这些点紧密贴合在一条过原点的直线附近，因此把 `n` 翻倍，耗时也大约翻倍。
 
 ```python
 plot_times(lambda n: exp(2, n), range(10, 901, 10))
 ```
 
-![](/3ed/img/exp_time-7e64282a59e2616ac1b5324f53a2ba1b.png)
+![exp(2, n) 耗时随 n 变化的折线图](/3ed/img/exp_time-7e64282a59e2616ac1b5324f53a2ba1b.png)
 
-This shape is no surprise. Computing `exp(b, n)` calls `exp` a total of `n+1` times, and each call performs a roughly fixed amount of work: a comparison, a subtraction, and a multiplication. (Multiplying very large integers does take more work than small ones, but we’ll ignore this difference for now.) The numbers on the vertical axis would differ on another computer, but the shape of the graph would be the same.
+出现这种形状并不意外。计算 `exp(b, n)` 总共要调用 `n+1` 次 `exp`，而每次调用完成的工作量大致固定：一次比较、一次减法和一次乘法。（非常大的整数相乘确实比小整数更费工夫，但这里先忽略这一差异。）换一台计算机运行，纵轴上的具体数字会有所不同，但曲线的形状依然相同。
 
-The same linear shape emerges if we measure call counts rather than time. Applying the `count` function from earlier in this section to `exp` makes every call to `exp`, including each recursive call, increase `exp.call_count`. Resetting `call_count` to 0 before each computation gives the number of calls made to compute `exp(2, n)` alone.
+如果改为测量调用次数而不是时间，也会得到同样的线性形状。把本节前面的 `count` 函数施加到 `exp` 上，可以让每次调用 `exp`（包括每一次递归调用）都使 `exp.call_count` 加 1。在每次计算前把 `call_count` 重置为 0，就能得到计算 `exp(2, n)` 本身的调用次数。
 
 ```python
 exp = count(exp)
 
 def calls(n):
-    """The number of calls to exp made in computing exp(2, n)."""
+    """计算 exp(2, n) 过程中调用 exp 的次数。"""
     exp.call_count = 0
     exp(2, n)
     return exp.call_count
@@ -230,17 +230,17 @@ plt.ylim(bottom=0)
 plt.show()
 ```
 
-![](/3ed/img/exp_calls-fd8e9d1b822e9e9c5af79689225dfcae.png)
+![exp(2, n) 调用次数随 n 变化的直线图](/3ed/img/exp_calls-fd8e9d1b822e9e9c5af79689225dfcae.png)
 
-Unlike the timing graph, this graph is a perfectly straight line, and it would be exactly the same on any computer.
+与耗时曲线不同，这张图是一条笔直的线，而且在任何计算机上都完全相同。
 
-**Fast Exponentiation.** We can compute exponentials in fewer steps by using successive squaring. For instance, rather than computing $b^8$ as
+**快速幂运算**。借助连续平方，我们可以用更少的步骤完成幂运算。例如，与其把 $b^8$ 算作
 
 $$
 b \cdot (b \cdot (b \cdot (b \cdot (b \cdot (b \cdot (b \cdot b))))))
 $$
 
-we can compute it using three multiplications:
+不如只做三次乘法：
 
 $$
 \begin{aligned}
@@ -250,17 +250,17 @@ b^8 &= b^4 \cdot b^4
 \end{aligned}
 $$
 
-This method works fine for exponents that are powers of 2. We can also take advantage of successive squaring in computing exponentials in general if we use this recursive rule:
+这种方法对于指数是 2 的幂的情况非常好用。而如果改用下面这条递归规则，我们在计算一般的幂运算时同样能利用连续平方：
 
 $$
 \begin{aligned}
-b^n = \begin{cases} (b^{\frac{1}{2} n})^2 & \text{if $n$ is even} \\
-b \cdot b^{n-1}     & \text{if $n$ is odd}
+b^n = \begin{cases} (b^{\frac{1}{2} n})^2 & \text{如果 $n$ 是偶数} \\
+b \cdot b^{n-1}     & \text{如果 $n$ 是奇数}
 \end{cases}
 \end{aligned}
 $$
 
-We can express this method as a recursive function as well:
+我们也可以把这种方法写成递归函数：
 
 ```python
 def square(x):
@@ -281,23 +281,23 @@ exp_fast(2, 100)
 1267650600228229401496703205376
 ```
 
-The graph of the time to compute `exp_fast(2, n)` has a very different shape. It rises quickly for small values of `n` and then flattens out. The scale of the vertical axis is different as well: for `n` of 900, `exp_fast` is many times faster than `exp`.
+计算 `exp_fast(2, n)` 的耗时曲线形状截然不同：它在 `n` 较小时上升很快，随后迅速趋于平缓。纵轴的量级也完全不一样——当 `n` 为 900 时，`exp_fast` 比 `exp` 快了许多倍。
 
 ```python
 plot_times(lambda n: exp_fast(2, n), range(10, 901, 10))
 ```
 
-![](/3ed/img/exp_fast_time-f36bf10bb576985464bfecd7fcc3d1f7.png)
+![exp_fast(2, n) 耗时随 n 变化的折线图](/3ed/img/exp_fast_time-f36bf10bb576985464bfecd7fcc3d1f7.png)
 
-The process evolved by `exp_fast` grows much more slowly than `n` because the recursive call often reduces the problem size by half, rather than by 1. The graph is jagged because the number of multiplications depends on more than just the size of `n`. Each odd exponent along the way involves an extra multiplication, so computing `exp_fast(b, 512)` requires 10 multiplications, while `exp_fast(b, 511)` requires 17. But the jaggedness isn’t the important feature. The general shape is important: it shows that very large inputs require only a modest amount of time. This implementation is much more efficient than the previous one.
+`exp_fast` 展开的过程比 `n` 增长得慢得多，因为递归调用常常是把问题规模减半，而不是减 1。曲线之所以呈锯齿状，是因为乘法次数不仅取决于 `n` 的大小：途中每遇到一个奇数指数就会多做一次乘法，因此计算 `exp_fast(b, 512)` 只需 10 次乘法，而计算 `exp_fast(b, 511)` 则需要 17 次。不过锯齿并不是重点，整体形状才重要：它说明非常大的输入也只需要很少的时间。这个实现比前一个高效得多。
 
-Measuring call counts rather than time shows a similar shape.
+改为测量调用次数而非时间，也能看到类似的形状。
 
 ```python
 exp_fast = count(exp_fast)
 
 def fast_calls(n):
-    """The number of calls to exp_fast made in computing exp_fast(2, n)."""
+    """计算 exp_fast(2, n) 过程中调用 exp_fast 的次数。"""
     exp_fast.call_count = 0
     exp_fast(2, n)
     return exp_fast.call_count
@@ -311,11 +311,11 @@ plt.ylim(bottom=0)
 plt.show()
 ```
 
-![](/3ed/img/exp_fast_calls-1d6e76143b1f4505fd2bbacef9c6cf96.png)
+![exp_fast(2, n) 调用次数随 n 变化的折线图](/3ed/img/exp_fast_calls-1d6e76143b1f4505fd2bbacef9c6cf96.png)
 
-Each call to `exp_fast` performs at most one multiplication, so this graph also counts multiplications (plus one for the final call with `n` of 0). It is jagged for the same reason as the timing graph and would be exactly the same on any computer.
+`exp_fast` 的每次调用最多执行一次乘法，因此这张图统计的也是乘法次数（再加上最后一次 `n` 为 0 的调用）。它呈锯齿状的原因与耗时曲线相同，而且在任何计算机上都完全一致。
 
-**Nested processes.** When an inner computational process is repeated for each step of an outer process, the time required by the entire process is proportional to the product of the number of steps in the outer and inner processes. For example, the function `overlap` below counts the pairs of an item in list `a` and an item in list `b` that are equal.
+**嵌套过程**。当外层过程的每一步都要重复执行一个内层计算过程时，整个过程所需的时间与外层和内层步骤数的乘积成正比。例如，下面的函数 `overlap` 用于统计列表 `a` 中的元素与列表 `b` 中的元素相等的配对数量。
 
 ```python
 def overlap(a, b):
@@ -333,14 +333,16 @@ overlap([3, 5, 7, 6], [4, 5, 6, 5])
 3
 ```
 
-If `a` and `b` both have length `n`, then the inner `for` statement is executed `n` times, once for each item in `a`, and each time it compares `n` pairs of items. So, the expression `item == other` is evaluated $n \cdot n = n^2$ times. Graphing the time to call `overlap` on two lists of length `n` shows that the time grows faster than `n`: the curve bends upward.
+如果 `a` 和 `b` 的长度都是 `n`，那么内层 `for` 语句会针对 `a` 中的每个元素执行一次，总共执行 `n` 次；每次执行又会比较 `n` 对元素。因此表达式 `item == other` 总共会被求值 $n \cdot n = n^2$ 次。把在两个长度为 `n` 的列表上调用 `overlap` 的耗时画成图，可以看到耗时增长得比 `n` 更快：曲线向上弯曲。
 
 ```python
 plot_times(lambda n: overlap(list(range(n)), list(range(n))), range(10, 201, 10))
 ```
 
-![](/3ed/img/overlap_time-a6907a36d85c099822cd1d49d30d0cf8.png)
+![overlap 耗时随列表长度 n 变化的曲线图](/3ed/img/overlap_time-a6907a36d85c099822cd1d49d30d0cf8.png)
 
-The shape of the curve drawn by graphing a function of the input size for some measurement, such as the running time or number of recursive calls, is the most common way that computer scientists describe the efficiency of a function’s implementation. Specific terminology involving upper and lower bounds is described in [Appendix: Orders of Growth](/3ed/orders-of-growth) for readers who are interested.
+将耗时或递归调用次数等衡量指标作为输入规模的函数画出来，观察所得曲线的形状，是计算机科学家描述函数实现效率最常见的方式。如果读者对涉及上界与下界的具体术语感兴趣，请参阅[附录：增长阶](/3ed/orders-of-growth)。
 
-[^matplotlib]: Unlike `timeit`, `matplotlib` is not part of the Python standard library, so it must be installed before it can be imported. To install it, type `py -m pip install matplotlib` (Windows) or `python3 -m pip install matplotlib` (Mac/Linux) into a terminal, such as the one you open in VS Code to start an interactive session ([Section 1.1](/3ed/getting-started)).
+[^cache-note]: 英文原文此处写作 `functools.cache(None)`；在 Python 标准库中，无上限缓存装饰器的实际写法为 `functools.cache`（不带参数）或 `functools.lru_cache(None)`。
+
+[^matplotlib]: 与 `timeit` 不同，`matplotlib` 不是 Python 标准库的一部分，因此必须先安装才能导入。要安装它，请在终端——例如你在 VS Code 中用来启动交互会话的终端（见[第 1.1 节](/3ed/getting-started)）——中输入 `py -m pip install matplotlib`（Windows）或 `python3 -m pip install matplotlib`（Mac/Linux）。

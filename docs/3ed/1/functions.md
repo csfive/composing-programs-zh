@@ -3,31 +3,31 @@ source: https://composingprograms.com/3ed/functions
 sourceTitle: Functions Reference
 ---
 
-# Functions Reference
+# 函数参考
 
-The first chapter discusses expressions, names, assignment, control, and functions. This reference section contains the chapter’s most important definitions, along with a list of built-in functions and some mathematical background material that appears in examples.
+第一章讨论了表达式、名称、赋值、控制和函数。本参考节汇总了本章最重要的定义、常用内置函数列表，以及示例中涉及的一些数学背景知识。
 
-## Expressions
+## 表达式
 
-An _expression_ is code that can be _evaluated_ and therefore has a _value_.
+**表达式**（expression）是可以被**求值**（evaluate）的代码，因此它具有一个**值**（value）。
 
-Learning Python involves learning its different forms of expressions and how they are evaluated. Important kinds of expressions include:
+学习 Python 意味着学习它的各种表达式形式以及它们的求值方式。重要的表达式种类包括：
 
-- Numbers, which evaluate to themselves: `3.14` evaluates to the number `3.14`
-- Names, which evaluate to their values in the current environment
-- Call expressions, which call a function on some arguments
+- 数值，它们会求值为自身：`3.14` 求值为数值 `3.14`
+- 名称（name），它们会求值为自己在当前环境中的值
+- 调用表达式（call expression），它们会在若干参数上调用一个函数
 
-### Names
+### 名称
 
-Programs can have different behavior (such as displaying messages, sending email, etc.), but mostly exist to manipulate values. A _value_ is a general term for some piece of data, which could be a single number or a whole document. This course starts by focusing on only a few types of values: numbers, boolean values (`True` and `False`), the `None` value, strings, and functions.
+程序可以有不同的行为（例如显示消息、发送邮件等），但绝大多数时候它们是为了操作值。**值**是对某一段数据的统称，它可以是一个单独的数值，也可以是整份文档。本课程一开始只关注少数几种类型的值：数值、布尔值（`True` 和 `False`）、`None` 值、字符串和函数。
 
-Code includes names, which refer to values. All expressions are evaluated in some _environment_, which is the part of the Python interpreter that tracks which names refer to which values. When a name and value are _bound_ together in the environment, the name will evaluate to the value in that environment.
+代码中包含用于指代值的名称。所有表达式都在某个**环境**（environment）中求值，环境是 Python 解释器中负责记录哪些名称指向哪些值的部分。当一个名称和一个值在环境中**绑定**（bind）在一起时，该名称在该环境中就会求值为这个值。
 
-It means the same thing to say that a name is _bound_ to a value or to say that a value is _assigned_ to a name.
+说「某个名称绑定到一个值」与说「某个值赋给一个名称」，表达的是同一个意思。
 
-### Call Expressions
+### 调用表达式
 
-Here are two example call expressions and their values:
+下面是两个调用表达式示例及其值：
 
 ```python
 pow(2, 10)
@@ -45,68 +45,70 @@ pow(1 + 1, min(3, abs(-4)))
 8
 ```
 
-A call expression has an expression before its parentheses, which in this course we call the _operator_ expression [^operator]. The operator is almost always a name, and it evaluates to the function being called.
+调用表达式的圆括号前面有一个表达式，在本课程中我们称之为**运算符**（operator）表达式[^operator]。运算符几乎总是一个名称，它会求值为将被调用的函数。
 
-A call expression also has expressions within its parentheses separated by commas, which in this course we call _operand_ expressions. These evaluate to the arguments of the function.
+调用表达式的圆括号内还有以逗号分隔的表达式，在本课程中我们称之为**操作数**（operand）表达式。它们会求值为函数的参数（argument）。
 
-Python evaluates a call expression by evaluating the operator, then evaluating the operands, then calling the function (the value of the operator) on its arguments (the values of the operands). Calling a function on some arguments returns a value, and the value of the call expression is the value returned by the function called.
+Python 对调用表达式的求值过程是：先对运算符求值，再对各操作数求值，最后将函数（运算符的值）施加于其参数（各操作数的值）。用参数调用函数会返回一个值，而该调用表达式的值就是被调用函数所返回的值。
 
-For example, in `pow(1 + 1, min(3, abs(-4)))`:
+例如，在 `pow(1 + 1, min(3, abs(-4)))` 中：
 
-- the operator is the name `pow`, and its value is the built-in `pow` function.
-- the operands are `1 + 1` and `min(3, abs(-4))`, and their values are 2 and 3.
-- calling the `pow` function on 2 and 3 returns 8, which is the value of the whole expression.
+- 运算符是名称 `pow`，它的值是内置的 `pow` 函数。
+- 操作数是 `1 + 1` 和 `min(3, abs(-4))`，它们的值分别是 2 和 3。
+- 用 2 和 3 调用 `pow` 函数会返回 8，这就是整个表达式的值。
 
-### Built-in Functions
+### 内置函数
 
-Python starts running all programs in the global environment. Initially, a lot of names are bound to built-in functions. For example, the name `max` is initially bound to the built-in max function. The built-in functions used in the first unit of the course are:
+Python 启动所有程序时都处于全局环境中。最初，许多名称已经绑定到内置函数上。例如，名称 `max` 最初绑定到内置的 `max` 函数。本课程第一单元用到的内置函数有：
 
-- `pow` always takes two numbers. `pow(x, y)` returns `x` raised to the power of `y`. `pow(2, 3)` returns 8.
-- `abs` takes a single number and returns its absolute value. `abs(-5)` returns 5.
-- `bool` takes a single argument and returns `True` if the argument is a true value (sometimes called a _truthy_ value), otherwise it returns `False`. Some false values: `0`, `False`, `''`, `None`. All other numbers and strings are true values, as are all functions.
-- `str` returns a string for any value. `str(123)` returns `'123'`.
-- `round` takes a number and optionally the number of decimal places to round to, and returns the rounded number. `round(3.14159, 2)` returns 3.14, `round(3.5)` returns 4.
-- `max` takes two or more arguments and returns the largest one. `max(1, 5, 3)` returns 5.
-- `min` takes two or more arguments and returns the smallest one. `min(1, 5, 3)` returns 1.
-- `len` takes one argument that has a length, such as a string. It returns the length of the string. It cannot be called on a number.
+- `pow` 始终接收两个数值。`pow(x, y)` 返回 `x` 的 `y` 次方。`pow(2, 3)` 返回 8。
+- `abs` 接收单个数值并返回其绝对值。`abs(-5)` 返回 5。
+- `bool` 接收单个参数，如果该参数是真值（有时称为真值性（truthy）值）则返回 `True`，否则返回 `False`。一些假值包括：`0`、`False`、`''`、`None`。所有其他数值和字符串都是真值，所有函数也都是真值。
+- `str` 为任意值返回对应的字符串。`str(123)` 返回 `'123'`。
+- `round` 接收一个数值以及可选的小数位数，返回四舍五入后的数值。`round(3.14159, 2)` 返回 3.14，`round(3.5)` 返回 4。
+- `max` 接收两个或更多参数，返回其中最大的一个。`max(1, 5, 3)` 返回 5。
+- `min` 接收两个或更多参数，返回其中最小的一个。`min(1, 5, 3)` 返回 1。
+- `len` 接收一个具有长度的参数（例如字符串），返回它的长度。它不能用于数值。
 
-In Chapter 2 we’ll learn about other ways to call `max` and `min`. We’ll also learn about many other built-in functions, such as `sum`. A common pitfall: in Python, `sum(2, 3)` does not return 5. Use `add(2, 3)` or `2 + 3`.
+在第 2 章中，我们将学习调用 `max` 和 `min` 的其他方式，也会学习更多内置函数，比如 `sum`。一个常见误区是：在 Python 中，`sum(2, 3)` 并不会返回 5。应当使用 `add(2, 3)` 或 `2 + 3`。
 
-Some functions need to be imported. The ones used in the first unit include:
+还有一些函数需要先导入再使用。第一单元用到的包括：
 
-- `add` always takes two arguments, which could both be numbers or both be strings. `add(2, 3)` returns 5 and `add('two', 'three')` returns `twothree`. For any two expressions `x` and `y`, `add(x, y)` has the same value and behavior as `x + y`
-- `sub(x, y)` is the same as `x - y`
-- `mul(x, y)` is the same as `x * y`
-- `floordiv(x, y)` is the same as `x // y`
-- `truediv(x, y)` is the same as `x / y`
+- `add` 始终接收两个参数，它们可以都是数值，也可以都是字符串。`add(2, 3)` 返回 5，`add('two', 'three')` 返回 `twothree`。对于任意两个表达式 `x` 和 `y`，`add(x, y)` 的值和行为都与 `x + y` 相同
+- `sub(x, y)` 与 `x - y` 相同
+- `mul(x, y)` 与 `x * y` 相同
+- `floordiv(x, y)` 与 `x // y` 相同
+- `truediv(x, y)` 与 `x / y` 相同
 
-## Numbers
+## 数
 
-Many examples in this course involve concepts related to numbers, such as multiples and factors.
+本课程中的许多示例都涉及与数相关的概念，例如倍数和因数。
 
-The definitions that appear on assignments and exams aim to be short, general, and precise rather than intuitive and conversational. For example, when defining the term _multiple_, you won’t see: “The multiples of 10 are 20, 30, 40, 50, and so on. They are what you get by repeatedly adding the same number.” That definition is problematic because “and so on” isn’t precise, and it leaves open a lot of questions, such as whether 0, 10, or -20 are multiples of 10. Instead, you’ll see: “`n` is a multiple of integer `m` if `n` equals `m * b` for some integer `b`.” This definition is shorter and clarifies that 0, 10, and -20 are all multiples of 10, just like 20, 30, 40, and 50.
+作业和考试中出现的定义通常力求简短、通用且精确，而不是直觉化、口语化的描述。例如，在定义**倍数**（multiple）时，你不会看到：「10 的倍数是 20、30、40、50，依此类推。它们就是不断加同一个数得到的结果。」这种定义是有问题的，因为「依此类推」并不精确，会留下很多疑问，比如 0、10 或 -20 到底算不算 10 的倍数。相反，你会看到：「如果存在某个整数 `b` 使得 `n` 等于 `m * b`，那么 `n` 就是整数 `m` 的倍数。」这个定义更简短，而且清楚表明 0、10 和 -20 与 20、30、40、50 一样，都是 10 的倍数。
 
-Here are some useful concepts related to numbers:
+以下是一些与数有关的实用概念：
 
-A function `f` is _increasing_ if `f(y) > f(x)` whenever `y > x`. Some properties of an increasing function `f` include:
+对于函数 `f`，如果每当 `y > x` 时都有 `f(y) > f(x)`，则称 `f` 是**递增**（increasing）函数。递增函数 `f` 的一些性质包括：
 
-- For any `x` and any positive `a`, `f(x + a) > f(x)`.
+- 对于任意 `x` 和任意正数 `a`，都有 `f(x + a) > f(x)`。
 - `f(max(x, y)) = max(f(x), f(y))`
 
-A closely related concept is _non-decreasing_: A function `f` is _non-decreasing_ if `f(y) >= f(x)` whenever `y > x`. The properties are similar for a non-decreasing function `f`:
+一个密切相关的概念是**非递减**（non-decreasing）：如果每当 `y > x` 时都有 `f(y) >= f(x)`，则称 `f` 是非递减函数。非递减函数 `f` 的性质与此类似：
 
-- For any `x` and any positive `a`, `f(x + a) >= f(x)`.
+- 对于任意 `x` 和任意正数 `a`，都有 `f(x + a) >= f(x)`。
 - `f(max(x, y)) = max(f(x), f(y))`
 
-A positive integer `k` is a _factor_ of a positive integer `n` if `n/k` is an integer. When `n/k` is an integer, we say that `k` _evenly divides_ `n`. Some properties:
+对于正整数 `k` 和正整数 `n`，如果 `n/k` 是整数，则称 `k` 是 `n` 的**因数**（factor）。当 `n/k` 是整数时，我们称 `k` **整除**（evenly divide）`n`。一些性质：
 
-- `k` is a factor of `n` if `n` is a multiple of `k`.
-- For any `n`, there are at least two factors: 1 and `n`. If these are the only two factors, then `n` is prime.
+- 如果 `n` 是 `k` 的倍数，那么 `k` 是 `n` 的因数。
+- 对于任意 `n`，它至少有两个因数：1 和 `n`。如果只有这两个因数，那么 `n` 是质数。
 
-The remainder when dividing integer `n` by integer `k` is the smallest `r` such that `k*d + r` equals `n` for some integer `d`. The remainder when dividing `n`...
+整数 `n` 除以整数 `k` 的余数是满足存在整数 `d` 使 `k*d + r` 等于 `n` 的最小非负整数 `r`[^rem-note]。`n` 除以不同数值的余数分别是：
 
-- by 10 is the last digit of `n`
-- by 100 is the last two digits of `n`
-- by `pow(10, p)` is the last `p` digits of `n` for positive integer `p`.
+- 除以 10，是 `n` 的最后一位数字
+- 除以 100，是 `n` 的最后两位数字
+- 对于正整数 `p`，除以 `pow(10, p)`，是 `n` 的最后 `p` 位数字。
 
-[^operator]: The operator expression has different names in different documentation. For example, in the [Python Docs](https://docs.python.org/3/reference/expressions.html#calls) it is called the _primary_.
+[^operator]: 运算符表达式在不同的文档中有不同的叫法。例如，在 [Python 官方文档](https://docs.python.org/3/reference/expressions.html#calls)中，它被称为 primary（主表达式）。
+
+[^rem-note]: 英文原文写作 “the smallest `r`”，按数论常规与示例语义指最小非负余数（当 `r >= 0` 时）。

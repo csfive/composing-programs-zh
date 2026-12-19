@@ -3,13 +3,11 @@ source: https://composingprograms.com/3ed/gleam-functions-and-control
 sourceTitle: 'Appendix: Gleam Functions and Control'
 ---
 
-# Appendix: Gleam Functions and Control
+# 附录：Gleam 函数与控制
 
-A great way to learn Gleam is by reading the whole
-[Gleam language tour](https://tour.gleam.run/).
-Only a subset of the tour is needed for Composing Programs:
+学习 Gleam 的一个好方法是通读完整的 [Gleam 语言导览](https://tour.gleam.run/)。学习《Composing Programs》只需要掌握其中的一部分内容：
 
-1. Functions and Control (this page)
-2. [Data Types](/3ed/gleam-lists-and-data)
+1. 函数与控制（本页）
+2. [数据类型](/3ed/gleam-lists-and-data)
 
-> Interactive Gleam Tour: [https://tour.gleam.run/](https://tour.gleam.run/)
+> 交互式 Gleam 导览：[https://tour.gleam.run/](https://tour.gleam.run/)

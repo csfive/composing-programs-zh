@@ -3,34 +3,34 @@ source: https://composingprograms.com/3ed/data
 sourceTitle: 2.1 Introduction
 ---
 
-# 2.1 Introduction
+# 2.1 引言
 
-We concentrated in Chapter 1 on computational processes and on the role of functions in program design. We saw how to use primitive data (numbers) and primitive operations (arithmetic), how to form compound functions through composition and control, and how to create functional abstractions by giving names to processes. We also saw that higher-order functions enhance the expressiveness of a language by enabling us to manipulate, and thereby to reason, in terms of general methods of computation. This is much of the essence of programming.
+在第 1 章中，我们专注于计算过程以及函数在程序设计中的作用。我们学习了如何使用基本数据（数字）和基本运算（算术），如何通过复合和控制构造复合函数，以及如何通过为过程命名来创建函数抽象。我们还看到，高阶函数使我们能够操作通用的计算方法，并据此进行推理，从而增强了语言的表达能力。这正是编程很大一部分的精髓所在。
 
-This chapter focuses on data. The techniques we investigate here will allow us to represent and manipulate information about many different domains. Due to the explosive growth of the Internet, a vast amount of structured information is freely available to all of us online, and computation can be applied to a vast range of different problems. Effective use of built-in and user-defined data types is fundamental to data processing applications.
+本章将聚焦于数据。我们在这里探讨的技术，使我们能够表示和处理来自许多不同领域的信息。随着互联网的爆发式增长，大量结构化信息在网上免费向我们所有人开放，计算也可以应用于极为广泛的问题。高效地使用内置数据类型和用户定义的数据类型，是数据处理应用程序的基础。
 
-## Native Data Types
+## 原生数据类型
 
-Every value in Python has a _class_ that determines what type of value it is. Values that share a class also share behavior. For example, the integers `1` and `2` are both instances of the `int` class. These two values can be treated similarly. For example, they can both be negated or added to another integer. The built-in `type` function allows us to inspect the class of any value.
+Python 中的每个值都有一个**类**（class），决定了它属于哪种类型的值。共享同一个类的值也共享行为。例如，整数 `1` 和 `2` 都是 `int` 类的实例。这两个值可以采用类似的方式处理，例如它们都可以取负，或者与另一个整数相加。内置函数 `type` 可以让我们查看任意值的类。
 
 ```python
 >>> type(2)
 <class 'int'>
 ```
 
-The values we have used so far are instances of a small number of _native_ data types that are built into the Python language. Native data types have the following properties:
+到目前为止，我们用过的值都是少数几种内置于 Python 语言的**原生**（native）数据类型的实例。原生数据类型具有以下性质：
 
-1. There are expressions that evaluate to values of native types, called _literals_.
-2. There are built-in functions and operators to manipulate values of native types.
+1. 存在求值为原生类型值的表达式，称为**字面值**（literal）。
+2. 存在用于操作原生类型值的内置函数和运算符。
 
-The `int` class is the native data type used to represent integers. Integer literals (sequences of adjacent numerals) evaluate to `int` values, and mathematical operators manipulate these values.
+`int` 类是用于表示整数的原生数据类型。整数字面值（相邻数字字符组成的序列）求值为 `int` 值，数学运算符用来操作这些值。
 
 ```python
 >>> 12 + 3000000000000000000000000
 3000000000000000000000012
 ```
 
-Python includes three native numeric types: integers (`int`), real numbers (`float`), and complex numbers (`complex`).
+Python 包含三种原生的数值类型：整数（`int`）、实数（`float`）和复数（`complex`）。
 
 ```python
 >>> type(1.5)
@@ -39,9 +39,9 @@ Python includes three native numeric types: integers (`int`), real numbers (`flo
 <class 'complex'>
 ```
 
-### Floats
+### 浮点数
 
-The name `float` comes from the way in which real numbers are represented in Python and many other programming languages: a “floating point” representation. While the details of how numbers are represented are not a topic for this text, some high-level differences between `int` and `float` objects are important to know. In particular, `int` objects represent integers exactly, without any approximation or limits on their size. On the other hand, `float` objects can represent a wide range of fractional numbers, but not all numbers can be represented exactly, and there are minimum and maximum values. Therefore, `float` values should be treated as approximations to real values. These approximations have only a finite amount of precision. Combining `float` values can lead to approximation errors; both of the following expressions would evaluate to `7` if not for approximation.
+`float` 这个名称来源于 Python 以及许多其他编程语言表示实数的方式：「浮点」（floating point）表示法。数字在底层的具体表示细节不是本书的重点，但了解 `int` 对象和 `float` 对象之间的一些高层差异非常重要。特别是，`int` 对象精确地表示整数，没有任何近似，也没有大小限制。另一方面，`float` 对象可以表示范围很广的小数，但并非所有数都能精确表示，而且存在最小值和最大值。因此，应当把 `float` 值视为实数值的近似值。这些近似值只有有限的精度。把 `float` 值组合在一起计算可能会产生近似误差；如果没有近似误差，下面两个表达式本都会求值为 `7`。
 
 ```python
 >>> 7 / 3 * 3
@@ -51,7 +51,7 @@ The name `float` comes from the way in which real numbers are represented in Pyt
 6.999999999999999
 ```
 
-Although `int` values are combined above, dividing one `int` by another yields a `float` value: a truncated finite approximation to the actual ratio of the two integers divided.
+尽管上面参与运算的是 `int` 值，但将一个 `int` 除以另一个 `int` 会得到一个 `float` 值：两个整数实际比值的截断有限近似。
 
 ```python
 >>> type(1/3)
@@ -60,28 +60,28 @@ Although `int` values are combined above, dividing one `int` by another yields a
 0.3333333333333333
 ```
 
-Problems with this approximation appear when we conduct equality tests.
+当我们进行相等性测试时，这种近似带来的问题就会显现出来。
 
 ```python
->>> 1/3 == 0.333333333333333312345  # Beware of float approximation
+>>> 1/3 == 0.333333333333333312345  # 注意浮点数的近似误差
 True
 ```
 
-These subtle differences between the `int` and `float` class have wide-ranging consequences for writing programs, and so they are details that must be memorized by programmers. Fortunately, there are only a handful of native data types, limiting the amount of memorization required to become proficient in a programming language. Moreover, these same details are consistent across many programming languages, enforced by community guidelines such as the [IEEE 754 floating point standard](https://en.wikipedia.org/wiki/IEEE_floating_point).
+`int` 类和 `float` 类之间的这些细微差异，对编写程序有着广泛影响，因此程序员必须熟记这些细节。幸运的是，原生数据类型只有寥寥几种，掌握一门编程语言需要记住的这类细节并不多。此外，在 [IEEE 754 浮点数标准](https://en.wikipedia.org/wiki/IEEE_floating_point)等社区规范的约束下，这些细节在许多编程语言中都是一致的。
 
-### Non-Numeric Types
+### 非数值类型
 
-Values can represent many other types of data, such as sounds, images, locations, web addresses, network connections, and more. Some are represented by native data types, such as the `bool` class for values `True` and `False` and the `str` class for text values such as `'Hello, World!'`. The type for many other values must be defined by programmers using the means of combination and abstraction that we will develop in this chapter.
+值还可以表示许多其他类型的数据，例如声音、图像、位置、网址、网络连接等。其中一部分由原生数据类型表示，例如表示 `True` 和 `False` 的 `bool` 类，以及表示 `'Hello, World!'` 这类文本值的 `str` 类。而许多其他值的类型，则需要程序员使用我们将在本章开发的组合和抽象手段来定义。
 
-This chapter introduces many of Python’s native data types, as well as new ones we will create. For those interested in further details, a chapter on [native data types](https://diveintopython3.net/native-datatypes.html) in the online book Dive Into Python 3 gives a pragmatic overview of all Python’s native data types and how to manipulate them, including numerous usage examples and practical tips.
+本章将介绍 Python 的许多原生数据类型，以及我们将要创建的新类型。如果你对更多细节感兴趣，在线书籍《Dive Into Python 3》中关于[原生数据类型](https://diveintopython3.net/native-datatypes.html)的那一章，非常务实地概述了 Python 的所有原生数据类型及其操作方法，其中包含了大量使用示例和实用技巧。
 
-## Working with Types
+## 处理类型
 
-Programming languages vary in their treatment of data types. Python is organized around types, but does not require that those types be written down explicitly in the code. Values of similar types can in many cases be used interchangeably by the same functions (such as `int` and `float` values). However, there are cases when examining, annotating, or conditioning on the type of a value is useful.
+不同编程语言对待数据类型的方式各不相同。Python 是围绕类型组织的，但不要求在代码中显式写出这些类型。在很多情况下，类型相近的值（例如 `int` 值和 `float` 值）可以被同一个函数互换使用。不过，在某些时候，检查值的类型、标注类型，或者根据类型执行不同分支，还是很有用的。
 
-### Type Inspection
+### 类型检查
 
-The built-in function `isinstance` takes a value and a class. It returns true if the value is an instance of the class. For example, `show` rounds `float` values before printing them, but prints all other values as they are.
+内置函数 `isinstance` 接收一个值和一个类。如果该值是这个类的实例，它就返回真。例如，`show` 函数会在打印 `float` 值之前对其进行四舍五入，但打印其他所有值时则保持原样。
 
 ```python
 >>> def show(n):
@@ -95,13 +95,9 @@ The built-in function `isinstance` takes a value and a class. It returns true if
 True
 ```
 
-### Type Coercion
+### 类型转换
 
-The process of converting a value of one type to an equivalent value of another
-type is called _type coercion_. A value of one native type can in some
-circumstances be converted to another. All values can be converted to a `str`. A
-string containing only a number can be converted to an `int` (if there is no
-decimal component) or `float`. Call a type on a value to perform the conversion.
+将一种类型的值转换为另一种类型的等价值的过程，称为**类型转换**（type coercion）。在某些情况下，一种原生类型的值可以转换为另一种原生类型。所有值都可以转换为 `str`。只包含数字的字符串可以转换为 `int`（如果不含小数部分）或 `float`。像调用函数一样在值上调用目标类型，即可执行转换。
 
 ```python
 >>> str(12)
@@ -114,9 +110,9 @@ decimal component) or `float`. Call a type on a value to perform the conversion.
 9
 ```
 
-### Type Hints
+### 类型提示
 
-Most functions are designed to be called on values of a particular type. A function can be annotated with the intended types of its formal parameters (the names of its arguments), as well as its return value following a `->` symbol. These annotations are called _type hints_ in Python. In the example below, the formal parameter `x` and the return value are annotated as `int` values.
+大多数函数都是针对特定类型的值设计的。我们可以为函数标注形式参数（即参数的名称）的预期类型，也可以在 `->` 符号后标注返回值的预期类型。在 Python 中，这些标注称为**类型提示**（type hint）。在下面的例子中，形式参数 `x` 和返回值都被标注为 `int` 值。
 
 ```python
 >>> def square(x: int) -> int:
@@ -125,16 +121,16 @@ Most functions are designed to be called on values of a particular type. A funct
 25
 ```
 
-Type hints are not restrictions on what the function can take and return, but instead documentation of the function’s intended use. This `square` function could take and return `float` values, despite the type hints, and it would return successfully.
+类型提示并不是对函数所能接收和返回的值的限制，而是说明函数预期用途的文档。尽管有类型提示，这个 `square` 函数依然可以接收并返回 `float` 值，而且会成功返回。
 
 ```python
 >>> square(1.4142)
 1.9999616399999998
 ```
 
-The `square` function could also be called on `str` arguments, such as `square('three')`, which would cause a `TypeError`, but not because of the type hints. Instead, the call to `square` would be allowed, then an error would occur when the Python interpreter attempted to evaluate `x * x` with `x` bound to a `str` value.
+`square` 函数也可以用 `str` 参数来调用，比如 `square('three')`，这会引发 `TypeError`，但原因并不是类型提示。相反，调用 `square` 是被允许的；真正的错误发生在 Python 解释器尝试在 `x` 绑定到 `str` 值的情况下对 `x * x` 求值时。
 
-**Union types.** A function that can take either a `str` or a `float` can be annotated with the union type `str | float`. This `double` function doubles a number, converting a `str` argument to a `float` and back.
+**联合类型**（union type）。一个既可以接收 `str` 又可以接收 `float` 的函数，可以用联合类型 `str | float` 来标注。下面这个 `double` 函数将一个数加倍，如果传入的是 `str` 参数，就先转成 `float` 计算后再转回字符串。
 
 ```python
 >>> def double(x: str | float) -> str | float:
@@ -148,7 +144,7 @@ The `square` function could also be called on `str` arguments, such as `square('
 7.0
 ```
 
-**Type aliases.** One way to give a type a name is to use a `type` statement. User-defined types are conventionally capitalized. Once a new type name is introduced, it can be used in type hints.
+**类型别名**（type alias）。给类型命名的一种方法是使用 `type` 语句。用户定义的类型按照惯例首字母大写。引入新的类型名称后，就可以在类型提示中使用它。
 
 ```python
 type Quantity = str | float
@@ -160,22 +156,22 @@ def double(x: Quantity) -> Quantity:
         return 2 * x
 ```
 
-**Type variables.** A type variable is used to describe a function that takes and returns related types. A name, usually `T`, is used to indicate that the same type is involved in two or more formal parameters or return values. For example, the `identity` function takes an argument of any type and returns it.
+**类型变量**（type variable）。类型变量用来描述接收和返回相关类型的函数。通常使用 `T` 作为名称，表示两个或多个形式参数或返回值涉及的是同一个类型。例如，`identity` 函数接收任意类型的参数并原样返回它。
 
 ```python
 def identity[T](x: T) -> T:
     return x
 ```
 
-Furthermore, a type variable can be constrained to be among a collection of other types. This hint for the `square` function indicates that it can take either an `int` or `float` value, and that its return value is the same type as its argument.
+此外，类型变量还可以被约束为某一组类型中的一种。下面为 `square` 添加的提示表明，它既可以接收 `int` 值也可以接收 `float` 值，并且返回值的类型与参数的类型相同。
 
 ```python
 def square[T: (int, float)](x: T) -> T:
     return x * x
 ```
 
-This syntax for type variables and type aliases was only introduced recently, in Python 3.12 released in 2023. If you try these examples and see a `SyntaxError`, upgrade to a more recent version of Python.
+这种类型变量和类型别名的语法是直到 2023 年发布的 Python 3.12 才引入的。如果你尝试这些示例时遇到 `SyntaxError`，请升级到更新版本的 Python。
 
-**Type checkers.** Type hints can be _type checked_, which is a process that inspects the code in a Python file without executing it to determine whether names annotated with a type will be bound to compatible values. Likewise, it checks whether all return values of a function will be compatible with the annotated return type of that function. The Visual Studio Code editor with the Microsoft Python extension installed can detect type incompatibilities as you edit a Python source file, but this type checking is turned off by default. To turn it on, select _Settings_ from the _Code_ menu (Mac) or _Preferences_ from the _File_ menu (Windows), then change the setting called _Python › Analysis: Type Checking Mode_ from `off` to `standard`. Search for “type checking mode” to find the setting. Then, type incompatibilities will be underlined as errors. Type checking for Python is not limited to VS Code and can be configured for many editors.
+**类型检查器**（type checker）。可以对类型提示进行**类型检查**（type check），也就是在不执行 Python 文件的前提下检查其中的代码，以判断标注了类型的名称是否会被绑定到兼容的值。同样，它也会检查函数的所有返回值是否与该函数标注的返回类型兼容。安装了 Microsoft Python 扩展的 Visual Studio Code 编辑器可以在你编辑 Python 源文件时检测类型不兼容问题，但这一功能默认是关闭的。要开启它，请在 Mac 上从「Code」菜单中选择「Settings」，或在 Windows 上从「File」菜单中选择「Preferences」，然后将名为「Python › Analysis: Type Checking Mode」的设置从 `off` 改为 `standard`。搜索「type checking mode」就能找到该设置。开启后，类型不兼容的地方会被画上错误下划线。Python 的类型检查不仅限于 VS Code，在许多编辑器中都可以配置。
 
-Type hints are optional and can in some cases make programs more difficult to read. Type checkers can often infer the types of formal parameters and return values even without adding type hints. Type hints are becoming more and more common in large Python programs, but remember that annotating a function with types does not change its behavior.
+类型提示是可选的，在某些情况下反而可能让程序更难读。即使不添加类型提示，类型检查器也常常能够推断出形式参数和返回值的类型。在大型 Python 程序中，类型提示正变得越来越常见，但请记住，为函数标注类型并不会改变它的行为。

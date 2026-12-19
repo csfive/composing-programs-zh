@@ -3,39 +3,39 @@ source: https://composingprograms.com/3ed/functional-programming
 sourceTitle: 3.2 Functional Programming
 ---
 
-# 3.2 Functional Programming
+# 3.2 函数式编程
 
-The software running on any modern computer is written in a variety of programming languages. There are machine languages that are executed directly by the hardware of a particular computer. These languages are concerned with the representation of data and control in terms of individual bits of storage and primitive machine instructions. High-level languages, which must be translated to or executed by machine languages, hide concerns about the representation of data as collections of bits and the representation of programs as sequences of primitive instructions. These languages have means of combination and abstraction, such as function definition, that are appropriate to the task of developing complex software.
+任何现代计算机上运行的软件，都是用各种编程语言编写的。有些是机器语言，由特定计算机的硬件直接执行，它们关心的是如何用单个存储位和基本的机器指令来表示数据与控制流。高级语言则必须被翻译成机器语言或由机器语言执行，从而隐藏起「把数据表示成比特集合」和「把程序表示成基本指令序列」的细节。这类语言提供了诸如函数定义之类的组合与抽象手段，更适合用来开发复杂的软件。
 
-In this section, we introduce a high-level _functional_ programming language called [Gleam](https://gleam.run). It employs a very similar model of computation to Python’s in terms of functions, names, and environments, but uses only a small set of language features.
+本节我们将介绍一门高级的**函数式**编程语言，叫做 [Gleam](https://gleam.run)。就函数、名称和环境而言，它采用的计算模型与 Python 非常相似，但只使用了一组很小的语言特性。
 
-Gleam is a relatively new language, reaching v1.0.0 in 2024, that combines characteristics of more established languages, particularly the type inference system of [ML](<https://en.wikipedia.org/wiki/ML_(programming_language)>) (Meta Language) and many of the syntactic conventions of [C](<https://en.wikipedia.org/wiki/C_(programming_language)>). Perhaps its most important characteristic for the purposes of this text is its simplicity. The language broadly consists of function definitions, data definitions, conditional expressions, and little else. Therefore, it is a language that can be learned quickly.
+Gleam 是一门相对年轻的语言，于 2024 年发布 v1.0.0。它融合了多门成熟语言的特点，尤其是 [ML](<https://en.wikipedia.org/wiki/ML_(programming_language)>)（Meta Language）的类型推断（type inference）系统，以及 [C](<https://en.wikipedia.org/wiki/C_(programming_language)>) 语言的许多语法惯例。就本书而言，它最重要的特点或许在于简洁：这门语言大体上只由函数定义、数据定义、条件表达式和寥寥数项其他特性组成，因此学起来非常快。
 
-To try out examples as you read more, use the [Gleam Playground](https://playground.gleam.run/).
+阅读时如果想亲手试试书中的示例，可以使用 [Gleam Playground](https://playground.gleam.run/)。
 
-## Functions
+## 函数
 
-This section gives an overview of Gleam functions. For a more comprehensive description of Gleam functions, read each section of this appendix on [Gleam functions and control](/3ed/gleam-functions-and-control). This appendix is a subset of the full [Gleam language tour](https://tour.gleam.run), which also covers features of the language that do not appear in this text.
+本节先对 Gleam 的函数作一概览。如果想更全面地了解 Gleam 函数，可以阅读附录中的 [Gleam 函数与控制](/3ed/gleam-functions-and-control)。该附录节选并整理自完整的 [Gleam 语言导览](https://tour.gleam.run)，省略了本书未涉及的部分特性。
 
-Each Gleam function definition appears in a `.gleam` [module](/3ed/gleam-functions-and-control#modules) file such as this [`examples.gleam`](https://composingprograms.com/3ed/examples/functional-programming/examples.gleam) which contains all of the examples from this section. [Functions](/3ed/gleam-functions-and-control#functions) are introduced using `fn` and can be marked `pub` to indicate that they are _public_, which means that they can be imported by other modules. Comments in Gleam begin with `//` and docstrings for functions begin with `///`.
+每个 Gleam 函数定义都位于一个 `.gleam` [模块](/3ed/gleam-functions-and-control#modules)文件中，例如这份 [`examples.gleam`](https://composingprograms.com/3ed/examples/functional-programming/examples.gleam)，它包含了本节的所有示例。[函数](/3ed/gleam-functions-and-control#functions)用 `fn` 关键字引入，并可以标记为 `pub`，表示它是**公开的**（public），也就是可以被其他模块导入。Gleam 中的注释以 `//` 开头，函数的文档字符串（docstring）则以 `///` 开头。
 
 ```gleam
-/// Triple an integer
+/// 将一个整数乘以 3
 pub fn triple(x: Int) -> Int {
   3 * x
 }
 ```
 
-As with Python type hints, each formal parameter and the return value can be [annotated with a type](/3ed/gleam-functions-and-control#type-annotations). Specific types are always capitalized, and `Int` is Gleam’s built-in [integer type](/3ed/gleam-functions-and-control#ints).
+与 Python 的类型提示类似，每个形式参数和返回值都可以[标注类型](/3ed/gleam-functions-and-control#type-annotations)。具体类型名始终首字母大写，`Int` 是 Gleam 内置的[整数类型](/3ed/gleam-functions-and-control#ints)。
 
-Unlike Python, there is no `return` keyword or equivalent statement. Instead, function bodies end with an expression that determines the return value.
+与 Python 不同，Gleam 没有 `return` 关键字或等价语句；函数体以一个表达式结尾，这个表达式的值就是函数的返回值。
 
-Also unlike Python, this `triple` function can only be called on an `Int` value and must return an `Int`. A Gleam program cannot run without first confirming that all implicit and explicit [type annotations are respected](/3ed/gleam-functions-and-control#type-checking).
+同样不同于 Python，这个 `triple` 函数只能用 `Int` 值调用，并且必须返回一个 `Int`。Gleam 程序在运行前，必须先通过类型检查，确认所有隐式和显式的[类型注解都得到了遵守](/3ed/gleam-functions-and-control#type-checking)，否则无法运行。
 
-**Let.** A [`let`](/3ed/gleam-functions-and-control#assignments) binds a name to the value of an expression, much like Python’s assignment statement.
+**Let**。[`let`](/3ed/gleam-functions-and-control#assignments) 将一个名称绑定到表达式的值，作用与 Python 的赋值语句非常相似。
 
 ```gleam
-/// Sum the squares of x and y.
+/// 计算 x 和 y 的平方和。
 pub fn sum_squares(x: Int, y: Int) -> Int {
   let x2 = x * x
   let y2 = y * y
@@ -43,35 +43,35 @@ pub fn sum_squares(x: Int, y: Int) -> Int {
 }
 ```
 
-**Blocks.** Gleam uses braces to create [_blocks_](/3ed/gleam-functions-and-control#blocks) of code, which end in an expression that provides the value of the block.
+**代码块**。Gleam 使用花括号来创建[代码块](/3ed/gleam-functions-and-control#blocks)（block），代码块以一个表达式结尾，该表达式的值就是整个代码块的值。
 
 ```gleam
-/// Compute a*x*x + b*x + c
+/// 计算 a*x*x + b*x + c
 pub fn quadratic(x: Int, a: Int, b: Int, c: Int) -> Int {
   let ax2 = {
     let x2 = x * x
     a * x2
   }
 
-  // ax2 is in scope here, but x2 is not
+  // ax2 在此处的作用域内，但 x2 不在
   ax2 + b * x + c
 }
 ```
 
-Blocks are used instead of parentheses to express the order of operations in a complex arithmetic expression. Therefore, parentheses can be reserved for other purposes such as defining and calling functions.
+在复杂的算术表达式中，Gleam 使用花括号代码块而不是圆括号来表示运算顺序。这样一来，圆括号就可以留给定义和调用函数等其他用途。
 
 ```gleam
-/// x + 1, doubled
+/// 计算 x + 1 的两倍
 pub fn add_one_and_double(x: Int) -> Int {
   { x + 1 } * 2
 }
 ```
 
-A name assigned within a block using `let` cannot be accessed outside of that block.
+在代码块内通过 `let` 绑定的名称，无法在该代码块外部访问。
 
-### Strings and Output
+### 字符串与输出
 
-Gleam [string](/3ed/sequences#strings) literals are text within double quotes. Two strings can be concatenated with the `<>` operator, and the [`gleam/string`](https://hexdocs.pm/gleam_stdlib/gleam/string.html) module provides a variety of string manipulation functions. Printing strings involves importing the [`gleam/io`](https://hexdocs.pm/gleam_stdlib/gleam/io.html) module, then calling [`io.println`](https://hexdocs.pm/gleam_stdlib/gleam/io.html#println), which displays a string on its own line.
+Gleam 的[字符串](/3ed/sequences#字符串)字面值是用双引号括起来的文本。两个字符串可以用 `<>` 运算符拼接，[`gleam/string`](https://hexdocs.pm/gleam_stdlib/gleam/string.html) 模块则提供了丰富的字符串操作函数。要打印字符串，需要先导入 [`gleam/io`](https://hexdocs.pm/gleam_stdlib/gleam/io.html) 模块，再调用 [`io.println`](https://hexdocs.pm/gleam_stdlib/gleam/io.html#println)，它会在单独的一行中输出字符串。
 
 ```gleam
 import gleam/io
@@ -83,7 +83,7 @@ pub fn print_thrice(s: String) {
   io.println(s)
 }
 
-/// cheer("bears") prints
+/// cheer("bears") 会打印：
 /// Go BEARS!
 /// Go BEARS!
 /// Go BEARS!
@@ -92,22 +92,22 @@ pub fn cheer(mascot: String) {
 }
 ```
 
-To print a value that is not a string, convert it to a string. For example, after `import gleam/int`, the expression `io.println(int.to_string(12))` prints 12 using [`int.to_string`](https://hexdocs.pm/gleam_stdlib/gleam/int.html#to_string). These modules are all part of Gleam’s [standard library](https://hexdocs.pm/gleam_stdlib/).
+如果想打印非字符串值，需要先将其转换为字符串。例如，执行 `import gleam/int` 之后，表达式 `io.println(int.to_string(12))` 会使用 [`int.to_string`](https://hexdocs.pm/gleam_stdlib/gleam/int.html#to_string) 打印 `12`。这些模块都属于 Gleam 的[标准库](https://hexdocs.pm/gleam_stdlib/)。
 
-Alternatively, an `echo` expression displays any value along with the line number in the program, and evaluates to the value that was displayed. The intended use of `echo` is to display intermediate values while debugging.
+此外，`echo` 表达式可以连同所在行号一起显示任意值，并求值为所显示的那个值。`echo` 的设计用途是在调试时查看中间值。
 
-### Higher-Order Functions
+### 高阶函数
 
-Functions are values and therefore have types. The type of a function in Gleam specifies how many arguments it takes, their types, and the type of value it returns. In order to describe the type of a function that is either passed into or returned from another function, we can write a [function type](/3ed/sequences#higher-order-functions), which also starts with `fn` but does not have a name. For example, `fn(Int, Int) -> Int` is a type of function that takes two integers and returns one.
+函数也是值，因此也有类型。Gleam 中函数的类型规定了它接收多少个参数、各参数的类型，以及返回值的类型。为了描述作为参数传入或从另一个函数返回的函数类型，我们可以写出[函数类型](/3ed/sequences#高阶函数)，它同样以 `fn` 开头，只是没有名称。例如，`fn(Int, Int) -> Int` 表示接收两个整数并返回一个整数的函数类型。
 
 ```gleam
-/// Combine x, y, and z by calling f on x and y, then z.
+/// 先对 x 和 y 调用 f，再将结果与 z 一起传给 f。
 pub fn combine(x: Int, y: Int, z: Int, f: fn(Int, Int) -> Int) -> Int {
   f(f(x, y), z)
 }
 ```
 
-[Anonymous functions](/3ed/gleam-functions-and-control#anonymous-functions) also use the `fn` keyword and behave similarly to Python’s `lambda` expressions. For example, `fn(x, y) { x + y }` defines a function that adds two integers. The `twelve` function uses `combine` to add 3, 4, and 5.
+[匿名函数](/3ed/gleam-functions-and-control#anonymous-functions)（anonymous function）同样使用 `fn` 关键字，行为类似于 Python 的 `lambda` 表达式。例如，`fn(x, y) { x + y }` 定义了一个把两个整数相加的函数。下面的 `twelve` 函数调用 `combine` 计算 3、4、5 之和。
 
 ```gleam
 /// 3 + 4 + 5
@@ -116,10 +116,10 @@ pub fn twelve() -> Int {
 }
 ```
 
-The body of an anonymous function can refer to names in its enclosing scope. However, unlike Python, binding the same name again with `let` after a function has been created does not affect that function.
+匿名函数的函数体可以引用其外围作用域（scope）中的名称。不过与 Python 不同，在函数创建之后再用 `let` 重新绑定同一个名称，并不会影响已经创建的那个函数。
 
 ```gleam
-/// Calling three() returns 3, not 4.
+/// 调用 three() 返回 3，而不是 4。
 pub fn three() -> Int {
   let x = 3
   let f = fn() { x }
@@ -128,15 +128,15 @@ pub fn three() -> Int {
 }
 ```
 
-**Generic functions.** A lowercase type name is used to express that the same type appears multiple times in a function’s signature but can be any type, which makes the function [generic](/3ed/gleam-functions-and-control#generic-functions). For example, this `twice` function can take any function that takes and returns the same type. The name `t` refers to that type each time it appears. It returns a value of that same type. It can be used on functions that take and return integers or strings.
+**泛型函数**。小写类型名用来表示同一个类型在函数签名中多次出现，但可以是任意类型，从而使函数成为[泛型](/3ed/gleam-functions-and-control#generic-functions)（generic）函数。例如，下面的 `twice` 函数可以接收任意输入与返回类型相同的函数，并返回同一类型的值；函数签名中的小写类型名 `t`（即类型变量）每次出现时都指代同一个类型。无论传入操作整数的函数，还是操作字符串的函数，都可以复用它。
 
 ```gleam
-/// Call a function f twice on x.
+/// 对 x 连续调用两次函数 f。
 fn twice(f: fn(t) -> t, x: t) -> t {
   f(f(x))
 }
 
-/// Echoes 12 and then "Hello!!", each after its line number.
+/// 先后输出 12 和 "Hello!!"，每个值前都会附上所在行号。
 pub fn test_twice() {
   let add_one = fn(x) { x + 1 }
   let exclaim = fn(x) { x <> "!" }
@@ -146,14 +146,14 @@ pub fn test_twice() {
 }
 ```
 
-### Control
+### 控制
 
-A means of control in a programming language determines what expressions are evaluated and when. Defining and calling functions is the most common way to control the flow of execution of a program, and some sort of `if` statement or expression, called a _conditional_, is the second most common means of control. Gleam has the [`case` expression](/3ed/gleam-functions-and-control#case-expressions), which matches the value of a header expression against patterns and evaluates to the value of one of several alternatives: the one for the first pattern that matches the value of the header expression.
+编程语言中的控制手段决定了哪些表达式会被求值、以及在何时求值。定义和调用函数是控制程序执行流最常见的方式，而某种形式的 `if` 语句或表达式（称为**条件结构**，conditional）则是第二种最常见的控制手段。Gleam 提供的是 [`case` 表达式](/3ed/gleam-functions-and-control#case-expressions)：它把头部表达式的值与一系列模式（pattern）匹配，并求值为第一个匹配成功的模式所对应的结果。
 
-The simplest `case` has a header that evaluates to [`True` or `False`](/3ed/gleam-functions-and-control#bools).
+最简单的 `case` 表达式，其头部求值结果为 [`True` 或 `False`](/3ed/gleam-functions-and-control#bools)。
 
 ```gleam
-/// Divide n by d if d evenly divides n, and otherwise return n.
+/// 如果 d 能整除 n，则返回 n / d；否则返回 n。
 pub fn attempt_to_divide(n: Int, d: Int) -> Int {
   case n % d == 0 {
     True -> n / d
@@ -162,7 +162,7 @@ pub fn attempt_to_divide(n: Int, d: Int) -> Int {
 }
 ```
 
-The header can evaluate to any type of value, and the patterns can match specific values or [alternatives](/3ed/gleam-functions-and-control#alternative-patterns). The `_` [discard pattern](/3ed/gleam-functions-and-control#discard-patterns) matches any value. In this example, `"Few"` is returned for inputs 2, 3, and 4.
+头部表达式可以求值为任意类型的值，模式则可以匹配具体的值，或使用[备选模式](/3ed/gleam-functions-and-control#alternative-patterns)。`_` [丢弃模式](/3ed/gleam-functions-and-control#discard-patterns)（discard pattern）能够匹配任意值。在这个例子中，输入 2、3、4 时都会返回 `"Few"`。
 
 ```gleam
 pub fn describe_positive(n: Int) -> String {
@@ -174,7 +174,7 @@ pub fn describe_positive(n: Int) -> String {
 }
 ```
 
-A [guard](/3ed/gleam-lists-and-data#guards) is an `if` following a pattern that specifies a condition under which the pattern is matched. If a guard condition is not met, then evaluation continues to the next pattern in search of a match. For example, `"Negative"` is returned only for negative inputs even though the pattern `_` matches any number.
+[守卫](/3ed/gleam-lists-and-data#guards)（guard）是跟在模式后面的 `if` 子句，用来指明匹配该模式还需满足的条件。如果守卫条件不成立，求值过程就会继续尝试下一个模式以寻找匹配。例如，尽管模式 `_` 能匹配任何数，但只有在输入为负数时才会返回 `"Negative"`。
 
 ```gleam
 pub fn describe(n: Int) -> String {
@@ -188,10 +188,10 @@ pub fn describe(n: Int) -> String {
 }
 ```
 
-Two or more expressions, separated by commas, can appear in the header of a `case` expression. These are called [multiple subjects](/3ed/gleam-functions-and-control#multiple-subjects). Each pattern then has one comma-separated part for each subject, and each part is matched against the value of the corresponding subject.
+`case` 表达式的头部可以放置两个或更多用逗号分隔的表达式，称为[多待匹配项](/3ed/gleam-functions-and-control#multiple-subjects)（multiple subjects）。此时每个模式也由逗号分隔出对应数量的组成部分，每一部分各自与相应待匹配项的值进行匹配。
 
 ```gleam
-/// Return True if either a or b is True but not both, and False otherwise.
+/// 当 a 和 b 中恰好有一个为 True 时返回 True，否则返回 False。
 pub fn exclusive_or(a: Bool, b: Bool) -> Bool {
   case a, b {
     True, False -> True
@@ -201,12 +201,11 @@ pub fn exclusive_or(a: Bool, b: Bool) -> Bool {
 }
 ```
 
-Boolean values `a` and `b` can be combined using `a && b`, which is `True` if both are `True`, or `a || b`, which is `True` if either is `True`. If `a` is `True`, then `!a` is `False`, and vice versa. The [`gleam/bool`](https://hexdocs.pm/gleam_stdlib/gleam/bool.html) module provides other functions on booleans.
+布尔值 `a` 和 `b` 可以用 `a && b`（两者都为 `True` 时结果为 `True`）或 `a || b`（任一为 `True` 时结果为 `True`）组合。如果 `a` 为 `True`，则 `!a` 为 `False`，反之亦然。[`gleam/bool`](https://hexdocs.pm/gleam_stdlib/gleam/bool.html) 模块还提供了其他操作布尔值的函数。
 
-### Iteration
+### 迭代
 
-Gleam has no `for` or `while`, and so iteration must be expressed using [recursion](/3ed/gleam-functions-and-control#recursion).
-For example, here’s a function that computes `n` factorial for nonnegative `n`.
+Gleam 没有 `for` 或 `while`，因此迭代必须通过[递归](/3ed/gleam-functions-and-control#recursion)来表达。例如，下面这个函数用于计算非负整数 `n` 的阶乘。
 
 ```gleam
 /// n * (n-1) * (n-2) * ... * 1
@@ -218,16 +217,16 @@ pub fn factorial(n: Int) -> Int {
 }
 ```
 
-When a function is implemented using a recursive helper function, the helper is defined as a top-level function rather than within the body of another function. If a helper function is primarily intended to serve as part of the implementation of another function, rather than for general purposes, it is not marked `pub`.
+使用递归辅助函数来实现某个函数时，辅助函数会定义为顶层函数，而不是嵌套在另一个函数的函数体内。如果一个辅助函数主要是作为另一个函数的实现细节、而非供外部通用调用，就不要给它加上 `pub`。
 
 ```gleam
-/// Return the number of ways that a non-decreasing sequence of positive integers can sum to n.
-/// E.g., count_all_partitions(5) counts 5, 1+4, 2+3, 1+1+3, 1+2+2, 1+1+1+2, and 1+1+1+1+1.
+/// 返回将 n 拆分为非递减正整数序列的方案数。
+/// 例如，count_all_partitions(5) 统计的是 5、1+4、2+3、1+1+3、1+2+2、1+1+1+2 和 1+1+1+1+1。
 pub fn count_all_partitions(n: Int) -> Int {
   count_partitions(n, n)
 }
 
-/// Count the ways of summing to n using parts up to m to implement count_all_partitions.
+/// 统计使用不超过 m 的部分凑出 n 的方案数，用于实现 count_all_partitions。
 fn count_partitions(n: Int, m: Int) -> Int {
   case n {
     0 -> 1
@@ -237,20 +236,20 @@ fn count_partitions(n: Int, m: Int) -> Int {
 }
 ```
 
-## Data
+## 数据
 
-Like Python, Gleam has container types for sequences and dictionaries and also allows for [user-defined types](/3ed/gleam-lists-and-data#custom-types). Unlike Python, Gleam does not include any value mutation operations for any of its types, and user-defined types are also immutable.
+和 Python 一样，Gleam 也有用于序列和字典的容器类型，同时支持[用户定义类型](/3ed/gleam-lists-and-data#custom-types)。但与 Python 不同的是，Gleam 对任何类型都没有提供值修改（mutation）操作，用户定义类型同样是不可变的（immutable）。
 
-### Lists
+### 列表
 
-The built-in [`List` type](/3ed/sequences#lists) in Gleam is a linked list of items that all have the same type. A list can be created using a list literal: an expression starting and ending with brackets that contains expressions. Two lists are equal if they have the same length and all corresponding elements are equal.
+Gleam 内置的 [`List` 类型](/3ed/sequences#列表)是由相同类型元素组成的链表（linked list）。列表可以用列表字面值（list literal）创建，即用方括号包裹一组表达式。如果两个列表长度相同且所有对应元素都相等，这两个列表就相等。
 
 ```gleam
 let s = [1, 2, 2 + 1]
 assert s == [1, 2, 3]
 ```
 
-A list literal can contain one expression for the rest of the list, following `..` and just before the closing bracket. There can only be one `..` in a list literal, but the expression after `..` can be another list literal or any other expression that evaluates to a list.
+在列表字面值的右方括号前，可以写上 `..` 并跟一个表示列表其余部分的表达式。一个列表字面值中最多只能有一个 `..`，但跟在 `..` 后面的表达式可以是另一个列表字面值，或者任何求值结果为列表的表达式。
 
 ```gleam
 let t = [4, 5, ..s]
@@ -258,13 +257,13 @@ let u = [3 + 3, ..[7, ..t]]
 assert u == [6, 7, 4, 5, 1, 2, 3]
 ```
 
-The items of a list cannot be accessed without first checking that they exist, typically using a `case` expression. The patterns of the `case` expression must together describe all possible lists. As a result, any program that attempts to access an item at a particular index must also describe what to do in the event that the list does not contain enough elements to have an item at that index.
+访问列表中的元素之前，必须先确认这些元素确实存在，这通常借助 `case` 表达式完成。`case` 表达式的所有模式合起来必须覆盖所有可能的列表形态。因此，任何试图访问特定索引处元素的程序，都必须同时交代列表元素不足时的处理方式。
 
-[List patterns](/3ed/gleam-lists-and-data#list-patterns) use the same syntax as list literals. However, they have an opposite purpose: a list literal creates a list out of items and (optionally) the rest of the list, while a list pattern gives names to the items and (optionally) the rest of existing lists. In the `last_two` example below, `[a, b]` matches any list with exactly two items and gives the name `a` to the first item and `b` to the second. The pattern `[a]` matches lists with exactly one item and gives the name `a` to the first (and only) item. The pattern `[_, ..rest]` gives the name `rest` to the rest of the list following the first item, which is not named.
+[列表模式](/3ed/gleam-lists-and-data#list-patterns)（list pattern）与列表字面值语法相同，但目的恰恰相反：列表字面值用若干元素和（可选的）其余列表构造出新列表，而列表模式则为现有列表中的元素和（可选的）其余部分赋予名称。在下面的 `last_two` 示例中，`[a, b]` 匹配恰好包含两个元素的列表，并将 `a` 绑定到第一个元素、`b` 绑定到第二个元素；`[a]` 匹配恰好只有一个元素的列表，并将 `a` 绑定到那个唯一的元素；`[_, ..rest]` 则将 `rest` 绑定到首个元素之后剩余的列表，而首个元素本身不赋予名称。
 
 ```gleam
-/// Return the sum of the last two items of a list of integers.
-/// If either of those items doesn't exist, use default in their place.
+/// 返回整数列表最后两个元素之和。
+/// 如果其中某个元素不存在，就用 default 替代。
 fn last_two(s: List(Int), default: Int) -> Int {
   case s {
     [a, b] -> a + b
@@ -275,11 +274,11 @@ fn last_two(s: List(Int), default: Int) -> Int {
 }
 ```
 
-The name of the rest of the list after `..` can be omitted. The pattern `[a, b, ..]` in the `first_two` function below matches any list with at least two items.
+跟在 `..` 后面的剩余列表名称也可以省略。下面 `first_two` 函数中的模式 `[a, b, ..]` 会匹配任何至少包含两个元素的列表。
 
 ```gleam
-/// Return the sum of the first two items of a list of integers.
-/// If either of those items doesn't exist, use default in their place.
+/// 返回整数列表前两个元素之和。
+/// 如果其中某个元素不存在，就用 default 替代。
 fn first_two(s: List(Int), default: Int) -> Int {
   case s {
     [a, b, ..] -> a + b
@@ -289,25 +288,23 @@ fn first_two(s: List(Int), default: Int) -> Int {
 }
 ```
 
-The Gleam standard library contains [many list functions](https://hexdocs.pm/gleam_stdlib/gleam/list.html), including ones that correspond to Python built-in functions: [`map`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#map), [`filter`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#filter), [`all`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#all), [`any`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#any), and [`length`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#length). The Gleam `map` and `filter` functions take a list as the first argument and a function as the second.
+Gleam 标准库提供了[许多列表函数](https://hexdocs.pm/gleam_stdlib/gleam/list.html)，其中也包括与 Python 内置函数相对应的 [`map`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#map)、[`filter`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#filter)、[`all`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#all)、[`any`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#any) 和 [`length`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#length)。Gleam 的 `map` 和 `filter` 都是将列表作为第一个参数、函数作为第二个参数。
 
 ```gleam
 import gleam/list
 
-/// Return a list of all the odd items in s doubled.
+/// 返回 s 中所有奇数元素翻倍后的列表。
 fn double_each_odd(s: List(Int)) -> List(Int) {
   list.map(list.filter(s, fn(n) { n % 2 != 0 }), fn(n) { 2 * n })
 }
 ```
 
-**Pipe operator.** Functions in the Gleam standard library typically take as their first argument the kind of data with which they are associated, so list functions take a list first.
-The [pipe operator](/3ed/gleam-lists-and-data#pipelines) `|>` is designed to allow a sequence of such operations to be written in the order that they are applied.
-A pipe expression evaluates the expression to the right of the pipe after inserting the expression to the left of the pipe as the first operand.[^pipe] The [`drop`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#drop) function returns a list that is the given list with up to the given number of elements removed from the front of the list.
+**管道运算符**。Gleam 标准库中的函数通常把自己所操作的那类数据放在第一个参数的位置，因此列表函数的第一个参数都是列表。[管道运算符](/3ed/gleam-lists-and-data#pipelines)（pipe operator）`|>` 就是为了让一连串此类操作能够按照实际施加的顺序书写。管道表达式会把管道左侧的表达式作为第一个参数插入右侧表达式中，再对右侧表达式求值。[^pipe] 下例中的 [`drop`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#drop) 函数会移除给定列表开头至多指定数量的元素，并返回剩余的列表。
 
 ```gleam
 import gleam/list
 
-/// Return a list of the even items in s after the first k, tripled.
+/// 返回 s 中前 k 个元素之后所有偶数元素乘以 3 的列表。
 fn triple_each_even_after(s: List(Int), k: Int) -> List(Int) {
   s
   |> list.drop(k)
@@ -316,7 +313,7 @@ fn triple_each_even_after(s: List(Int), k: Int) -> List(Int) {
 }
 ```
 
-**Generic lists.** Using a lowercase [type variable](/3ed/gleam-functions-and-control#generic-functions) for the item type of a list allows for functions that can operate on any type of list. For example, the `alternating` function below returns whether a list contains just two values alternating: `[x, y, x, y, x, y, x, ...]` for some values `x` and `y`.
+**泛型列表**。用小写的[类型变量](/3ed/gleam-functions-and-control#generic-functions)（type variable）来表示列表元素的类型，就能写出适用于任意类型列表的函数。例如，下面的 `alternating` 函数用来判断一个列表是否只由两个值交替组成：对某些值 `x` 和 `y`，形如 `[x, y, x, y, x, y, x, ...]`。
 
 ```gleam
 fn alternating(s: List(a)) -> Bool {
@@ -328,9 +325,9 @@ fn alternating(s: List(a)) -> Bool {
 }
 ```
 
-### Tuples
+### 元组
 
-A [tuple](/3ed/sequences#tuples) combines a fixed number of items, which can have different types. A tuple literal is an expression starting with `#(` and ending with `)` that contains comma-separated expressions. The items of a tuple can be accessed by position: `.0` for the first item, `.1` for the second, and so on.
+[元组](/3ed/sequences#元组)将固定数量的元素组合在一起，这些元素可以有不同的类型。元组字面值是以 `#(` 开头、以 `)` 结尾、内部用逗号分隔各个表达式的表达式。元组中的元素可以按位置访问：`.0` 表示第一个元素，`.1` 表示第二个元素，依此类推。
 
 ```gleam
 fn sum_squares(x: Int, y: Int) -> Int {
@@ -339,7 +336,7 @@ fn sum_squares(x: Int, y: Int) -> Int {
 }
 ```
 
-A `let` statement can give new names to the items of a tuple using a tuple pattern, which has the same syntax as a tuple literal.
+`let` 语句可以用元组模式（其语法与元组字面值相同）为元组中的元素赋予新名称。
 
 ```gleam
 fn sum_squares(x: Int, y: Int) -> Int {
@@ -349,12 +346,12 @@ fn sum_squares(x: Int, y: Int) -> Int {
 }
 ```
 
-A case pattern can also give a name to values within a tuple. The type of a tuple lists the types of its items, so `#(Int, Int)` is the type of a tuple containing two integers. In the `show_fraction` example below, a fraction is represented as a tuple containing a numerator and a denominator.
+`case` 模式同样可以给元组里的值命名。元组的类型会逐一列出其元素的类型，因此 `#(Int, Int)` 表示包含两个整数的元组类型。在下面的 `show_fraction` 示例中，分数用一个包含分子和分母的元组来表示。
 
 ```gleam
 import gleam/int
 
-/// Convert a fraction (numerator, denominator) to a string.
+/// 将分数 (分子, 分母) 转换为字符串。
 fn show_fraction(f: #(Int, Int)) -> String {
   case f {
     #(_, 0) -> "undefined"
@@ -370,20 +367,20 @@ pub fn show_example() {
 }
 ```
 
-### Results
+### Result
 
-The built-in [`Result` type](/3ed/gleam-lists-and-data#results) has two variants: `Ok` and `Error`. It is used to represent the result of a process that might produce a value (the `Ok` variant) or might fail to produce a value (the `Error` variant). The `Ok` and `Error` variants each have a field: the value that resulted, or a value representing the error that occurred. If there is no data associated with the error, then its field has type [`Nil`](/3ed/gleam-lists-and-data#nil).
+内置的 [`Result` 类型](/3ed/gleam-lists-and-data#results)有两个变体（variant）：`Ok` 和 `Error`。它用来表示某个过程的结果——该过程可能成功产生一个值（`Ok` 变体），也可能未能产生值（`Error` 变体）。`Ok` 和 `Error` 各自包含一个字段（field）：前者是产出的值，后者是代表所发生错误的值。如果错误本身不携带额外数据，它的字段类型就是 [`Nil`](/3ed/gleam-lists-and-data#nil)。
 
-Many standard library functions return a result. For example, the [`list.first`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#first) function returns the first item in a list, but since the list may be empty, it returns a `Result`.
+许多标准库函数都返回 `Result`。例如，[`list.first`](https://hexdocs.pm/gleam_stdlib/gleam/list.html#first) 函数返回列表的第一个元素，但由于列表可能是空的，它返回的是一个 `Result`。
 
 ```gleam
 pub fn first(list: List(a)) -> Result(a, Nil)
 ```
 
-A case expression can pattern match the two variants of this `Result`, determining what to do if there is a first element and if there is not.
+`case` 表达式可以对 `Result` 的两个变体进行模式匹配（pattern matching），从而分别决定存在首个元素和不存在首个元素时该如何处理。
 
 ```gleam
-/// Return the value in result if there is one, or else default.
+/// 如果 result 中包含值，则返回该值；否则返回 default。
 fn value_or(result: Result(Int, Nil), default: Int) -> Int {
   case result {
     Ok(value) -> value
@@ -392,7 +389,7 @@ fn value_or(result: Result(Int, Nil), default: Int) -> Int {
 }
 ```
 
-The `first_two` function from above can be written using `value_or` to supply the default for each of the first two items, which are the first item of `s` and the first item after dropping one item from `s`.
+前面的 `first_two` 函数也可以借助 `value_or` 重写，为前两个元素——即 `s` 的第一个元素，以及丢弃 `s` 的首个元素后的第一个元素——提供默认值。
 
 ```gleam
 fn first_two(s: List(Int), default: Int) -> Int {
@@ -402,15 +399,15 @@ fn first_two(s: List(Int), default: Int) -> Int {
 }
 ```
 
-The standard library function [`result.unwrap`](https://hexdocs.pm/gleam_stdlib/gleam/result.html#unwrap) behaves just like `value_or`, but it works for any `Result`.
+标准库函数 [`result.unwrap`](https://hexdocs.pm/gleam_stdlib/gleam/result.html#unwrap) 的行为与 `value_or` 相同，但它适用于任意类型的 `Result`。
 
-Returning `Result` values for every function that may not succeed is how Gleam implements a general programming approach called value-based error handling, which is also standard practice in Go, Rust, and many other languages. It contrasts with exception-based error handling in Python, which allows operations that may fail, such as `s[0]` (since `s` could be empty), and does not require error handling.
+让每一个可能失败的函数都返回 `Result` 值，正是 Gleam 实现**基于值的错误处理**（value-based error handling）的方式；这也是 Go、Rust 等许多语言的通行做法。与之相对的是 Python 的**基于异常的错误处理**（exception-based error handling）：它允许编写 `s[0]` 这样可能失败的操作（因为 `s` 可能为空），而且不强制要求显式处理错误。
 
-### Dicts
+### 字典
 
-A dictionary holds key-value pairs. The Gleam [`Dict` type](https://hexdocs.pm/gleam_stdlib/gleam/dict.html) holds them in an unpredictable order, but provides efficient retrieval of a value for its key.
+字典用于存放键值对。Gleam 的 [`Dict` 类型](https://hexdocs.pm/gleam_stdlib/gleam/dict.html)不保证键值对的存储顺序，但支持根据键高效地查找对应的值。
 
-An empty dictionary is created by [`dict.new`](https://hexdocs.pm/gleam_stdlib/gleam/dict.html#new) and can be extended using [`dict.insert`](https://hexdocs.pm/gleam_stdlib/gleam/dict.html#insert). A non-empty dictionary is created from a list of key-value tuples using [`dict.from_list`](https://hexdocs.pm/gleam_stdlib/gleam/dict.html#from_list). The value for a key is retrieved using [`dict.get`](https://hexdocs.pm/gleam_stdlib/gleam/dict.html#get), which returns a `Result`.
+空字典由 [`dict.new`](https://hexdocs.pm/gleam_stdlib/gleam/dict.html#new) 创建，并可以用 [`dict.insert`](https://hexdocs.pm/gleam_stdlib/gleam/dict.html#insert) 添加条目。非空字典可以由 [`dict.from_list`](https://hexdocs.pm/gleam_stdlib/gleam/dict.html#from_list) 从键值对元组列表创建。根据键获取值的函数是 [`dict.get`](https://hexdocs.pm/gleam_stdlib/gleam/dict.html#get)，它返回一个 `Result`。
 
 ```gleam
 pub fn from_list(list: List(#(k, v))) -> Dict(k, v)
@@ -418,14 +415,14 @@ pub fn from_list(list: List(#(k, v))) -> Dict(k, v)
 pub fn get(from: Dict(k, v), get: k) -> Result(v, Nil)
 ```
 
-The `invert` function below builds a dictionary from each output of `f` to its input, then returns a function that looks up the input for an output. Its result is an `Error` for an output that `f` never produced from `inputs`.
+下面的 `invert` 函数会建立一个从 `f` 的每个输出映射回其输入的字典，然后返回一个函数，用于根据输出反查输入。如果传入的是 `f` 在 `inputs` 上从未产生过的输出，结果就是 `Error`。
 
 ```gleam
 import gleam/dict
 import gleam/list
 
-/// Return the inverse of f for the outputs of f on inputs:
-/// invert(f, inputs)(f(x)) == Ok(x) for each x in inputs.
+/// 返回 f 在 inputs 对应输出上的反函数：
+/// 对 inputs 中的每个 x，都有 invert(f, inputs)(f(x)) == Ok(x)。
 pub fn invert(f: fn(a) -> b, inputs: List(a)) -> fn(b) -> Result(a, Nil) {
   let inverse = dict.from_list(list.map(inputs, fn(x) { #(f(x), x) }))
   fn(y) { dict.get(inverse, y) }
@@ -438,13 +435,13 @@ pub fn invert_example() {
 }
 ```
 
-### Algebraic Data Types
+### 代数数据类型
 
-A _product type_ builds a new type by combining values of other types. A tuple type such as `#(Int, Int)` is a product type: each of its values contains an integer and another integer. A _sum type_ builds a new type by choosing among alternatives. `Result` is a sum type: each of its values is either an `Ok` or an `Error`. An _algebraic data type_ is a type formed using these two methods.
+**积类型**（product type）通过组合其他类型的值来构建新类型。像 `#(Int, Int)` 这样的元组类型就是积类型：它的每个值都同时包含一个整数和另一个整数。**和类型**（sum type）则通过在若干备选项中择一来构建新类型。`Result` 就是和类型：它的每个值要么是 `Ok`，要么是 `Error`。由这两种方式构造出来的类型称为**代数数据类型**（algebraic data type）。
 
-A [user-defined type](/3ed/gleam-lists-and-data#custom-types) is created by a `type` statement that lists one or more variants. Each variant has a capitalized name and (optionally) fields, each with a type and optionally a name. A _field_ in Gleam is similar to an _instance attribute_ in Python. The name of a variant is also a constructor: a function that takes the fields as arguments and returns a value of the type. Each value of a user-defined type is called a [record](/3ed/gleam-lists-and-data#records).
+[用户定义类型](/3ed/gleam-lists-and-data#custom-types)通过 `type` 语句创建，其中列出一个或多个变体。每个变体都有一个首字母大写的名称，以及（可选的）若干字段；每个字段都有类型，还可以带一个可选的名称。Gleam 中的**字段**与 Python 中的**实例属性**很相似。变体的名称同时也是它的构造函数：一个接收各字段作为参数并返回该类型值的函数。用户定义类型的每个值都称为一条[记录](/3ed/gleam-lists-and-data#records)（record）。
 
-For example, let’s say a user of a system needs either an email address or a phone number (or both). The `User` type below describes a user with a name, an email address, and a phone number. The [`Option` type](https://hexdocs.pm/gleam_stdlib/gleam/option.html) from the standard library is a sum type with two variants: `Some(value)` when there is a value and `None` when there is not.
+举个例子，假设系统的用户需要提供邮箱地址或电话号码（或者两者都提供）。下面的 `User` 类型描述了一个包含姓名、邮箱地址和电话号码的用户。标准库中的 [`Option` 类型](https://hexdocs.pm/gleam_stdlib/gleam/option.html)是一个有两个变体的和类型：有值时为 `Some(value)`，无值时为 `None`。
 
 ```gleam
 import gleam/option.{type Option}
@@ -454,9 +451,9 @@ pub type User {
 }
 ```
 
-However, this type doesn’t enforce the constraint that a user should have either an email address or phone number (or both). The expression `User("Oski", None, None)` creates a user with neither.
+不过，这个类型并没有强制执行「用户必须有邮箱或电话（或两者都有）」这一约束。表达式 `User("Oski", None, None)` 仍然可以创建一个两者皆无的用户。
 
-Using both product and sum types together makes a user with no email or phone a type checking violation: an error that is caught before the program runs. Below, `Contact` is a sum type with three variants, and each variant is a product of its fields. A `User` combines a name and a `Contact`, and every `Contact` includes an email address, a phone number, or both.
+将积类型与和类型结合起来使用，就能把「既无邮箱又无电话的用户」变成一类类型检查错误（type checking violation）——也就是在程序运行前就会被捕获的错误。下面，`Contact` 是一个包含三个变体的和类型，每个变体本身则是其字段的积；`User` 组合了姓名与 `Contact`，而每个 `Contact` 必定包含邮箱地址、电话号码，或两者兼具。
 
 ```gleam
 pub type Contact {
@@ -470,12 +467,12 @@ pub type User {
 }
 ```
 
-The fields of a type with only one variant can be accessed using [dot expressions](/3ed/gleam-lists-and-data#record-accessors). For example, `user.contact` is the `Contact` of a `User` named `user`. A case pattern [gives local names](/3ed/gleam-lists-and-data#record-pattern-matching) to the fields (similar to Python _attributes_) of each variant. In the `contact` function below, the [alternative pattern](/3ed/gleam-functions-and-control#alternative-patterns) `EmailOnly(e) | Both(e, _)` gives the name `e` to the email address of either an `EmailOnly` or a `Both` contact.
+只有一个变体的类型，其字段可以通过[点表达式](/3ed/gleam-lists-and-data#record-accessors)直接访问。例如，对名为 `user` 的 `User` 记录，`user.contact` 就是它的 `Contact` 字段。`case` 模式则会为每个变体的字段（类似于 Python 的属性）[赋予局部名称](/3ed/gleam-lists-and-data#record-pattern-matching)。在下面的 `contact` 函数中，[备选模式](/3ed/gleam-functions-and-control#alternative-patterns) `EmailOnly(e) | Both(e, _)` 会把 `EmailOnly` 或 `Both` 中的邮箱地址命名为 `e`。
 
 ```gleam
 import gleam/int
 
-/// Return a link that can be used to contact a user.
+/// 返回可用于联系用户的链接。
 pub fn contact(user: User) -> String {
   case user.contact {
     EmailOnly(e) | Both(e, _) -> "mailto:" <> e
@@ -489,7 +486,7 @@ pub fn contact_example() {
 }
 ```
 
-Fields can also be accessed through dot expressions. If the field exists for all variants, it can be accessed on any record of that type. However, if a field only exists for some variants (such as `email: String` in this example), the dot expression must be within a `case` that matches the variant that has that field. The pattern `EmailOnly(..)` matches any `EmailOnly` value without naming its fields, and [`as c`](/3ed/gleam-lists-and-data#pattern-aliases) gives the name `c` to the whole value that was matched. Within the `EmailOnly` and `Both` branches, `c.email` is an email address. Within the `PhoneOnly` branch, `c.phone` is a phone number, but `c.email` would be a type checking violation.
+多变体类型的字段同样可以通过点表达式访问。如果某个字段存在于所有变体中，就可以在该类型的任意记录上直接访问它；但如果某个字段只存在于部分变体中（例如本例中的 `email: String`），那么点表达式必须位于已经匹配到对应变体的 `case` 分支内。模式 `EmailOnly(..)` 无需给字段命名就能匹配任意 `EmailOnly` 值，而 [`as c`](/3ed/gleam-lists-and-data#pattern-aliases) 则会把匹配到的整个值命名为 `c`。在 `EmailOnly` 和 `Both` 分支内，`c.email` 是邮箱地址；在 `PhoneOnly` 分支内，`c.phone` 是电话号码，但访问 `c.email` 会触发类型检查错误。
 
 ```gleam
 pub fn contact(user: User) -> String {
@@ -501,7 +498,7 @@ pub fn contact(user: User) -> String {
 }
 ```
 
-**Type variables**. A `type` can use a lowercase word (typically just a letter) as a type variable, which stands for any type and is used to indicate that the same type appears in multiple places. For example, a tree is a label and a list of branches, and a leaf is a tree with an empty list of branches. The labels must all be the same type, but they can be any type. This definition is expressed by this `Tree` type:
+**类型变量**。`type` 定义中可以使用小写单词（通常只是一个字母）作为类型变量，它代表任意类型，用来表明同一个类型会出现在多个位置。例如，一棵树由一个标签和一个分支列表组成，而叶节点就是分支列表为空的树；所有标签的类型必须一致，但可以是任意类型。这一定义可以通过如下的 `Tree` 类型表达：
 
 ```gleam
 pub type Tree(a) {
@@ -509,7 +506,7 @@ pub type Tree(a) {
 }
 ```
 
-For convenience, we can introduce a `leaf` function that returns a `Tree` with no branches. Again, we use a type variable to indicate that the type of the input label determines the type of the resulting tree’s label.
+为了方便起见，我们可以引入一个 `leaf` 函数来返回没有分支的 `Tree`。这里同样使用类型变量，以表明输入标签的类型决定了所得树标签的类型。
 
 ```gleam
 pub fn leaf(label: a) -> Tree(a) {
@@ -517,26 +514,26 @@ pub fn leaf(label: a) -> Tree(a) {
 }
 ```
 
-Then a `Tree` with the structure below can be constructed as `Tree(1, [Tree(2, [leaf(3), leaf(4)]), Tree(5, [leaf(6)])])`.
+于是，下图所示结构的 `Tree` 可以构造为 `Tree(1, [Tree(2, [leaf(3), leaf(4)]), Tree(5, [leaf(6)])])`。
 
-![Diagram of the tree Tree(1, [Tree(2, [Tree(3, []), Tree(4, [])]), Tree(5, [Tree(6, [])])])](/3ed/img/ca7bc152fc7c9276bdfd987bc75dda86.svg)
+![树 Tree(1, [Tree(2, [Tree(3, []), Tree(4, [])]), Tree(5, [Tree(6, [])])]) 的结构图](/3ed/img/ca7bc152fc7c9276bdfd987bc75dda86.svg)
 
-The `sum_labels` function returns the sum of the labels in a `Tree` of integers.
+`sum_labels` 函数返回一棵整数树中所有标签之和。
 
 ```gleam
 import gleam/int
 import gleam/list
 
-/// Return the sum of the labels in a tree of integers.
+/// 返回整数树中所有标签之和。
 pub fn sum_labels(t: Tree(Int)) -> Int {
   t.label + int.sum(list.map(t.branches, sum_labels))
 }
 ```
 
-The `remove_leaf` function returns a `Tree` without its leftmost leaf if it has more than one node.
+如果树有多个节点，`remove_leaf` 函数会返回移除最左侧叶节点后的 `Tree`。
 
 ```gleam
-/// A new tree without its leftmost leaf; a tree that is a leaf is unchanged.
+/// 返回移除最左侧叶节点后的新树；如果本身就是叶节点，则保持不变。
 pub fn remove_leaf(tree: Tree(a)) -> Tree(a) {
   case tree {
     Tree(label, [Tree(_, []), ..rest]) -> Tree(label, rest)
@@ -546,10 +543,10 @@ pub fn remove_leaf(tree: Tree(a)) -> Tree(a) {
 }
 ```
 
-The pattern `[Tree(_, []), ..rest]` nests a record pattern inside a list pattern: it matches a list whose first item is a leaf, and gives the name `rest` to the branches after it. Arms of a `case` are tried in order, so the second arm is reached only when the first branch is not a leaf, and `remove_leaf` then removes the leftmost leaf of that first branch instead. A tree with no branches matches neither of the first two arms and is returned unchanged.
+模式 `[Tree(_, []), ..rest]` 在列表模式里嵌套了一个记录模式：它匹配首个元素为叶节点的分支列表，并将之后的分支命名为 `rest`。`case` 的各个匹配项会按顺序尝试匹配，因此只有当树的第一条分支不是叶节点时，才会进入第二个匹配项，此时 `remove_leaf` 会转而移除第一条分支的最左侧叶节点。没有分支的树不会匹配前两个匹配项，因此会原样返回。
 
-Applying `remove_leaf` to the tree above removes the leaf labeled 3, giving `Tree(1, [Tree(2, [leaf(4)]), Tree(5, [leaf(6)])])`.
+对上面那棵树应用 `remove_leaf` 会移除标签为 3 的叶节点，得到 `Tree(1, [Tree(2, [leaf(4)]), Tree(5, [leaf(6)])])`。
 
-![Diagram of the tree Tree(1, [Tree(2, [Tree(4, [])]), Tree(5, [Tree(6, [])])])](/3ed/img/20a6f14f7c8b7cf6fd99eb4efbaf98d5.svg)
+![树 Tree(1, [Tree(2, [Tree(4, [])]), Tree(5, [Tree(6, [])])]) 的结构图](/3ed/img/20a6f14f7c8b7cf6fd99eb4efbaf98d5.svg)
 
-[^pipe]: To insert the left side somewhere other than the first operand, use an underscore as a [placeholder](https://tour.gleam.run/functions/function-captures/) for it on the right side. For example, `2 |> int.subtract(10, _)` evaluates to `int.subtract(10, 2)`, which is 8, while `2 |> int.subtract(10)` evaluates to `int.subtract(2, 10)`, which is -8.
+[^pipe]: 如果想把左侧的值插入到第一个参数以外的位置，可以在右侧使用下划线作为[占位符](https://tour.gleam.run/functions/function-captures/)。例如，`2 |> int.subtract(10, _)` 会求值为 `int.subtract(10, 2)`，结果是 8；而 `2 |> int.subtract(10)` 会求值为 `int.subtract(2, 10)`，结果是 -8。

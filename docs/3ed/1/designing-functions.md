@@ -3,65 +3,65 @@ source: https://composingprograms.com/3ed/designing-functions
 sourceTitle: 1.4 Designing Functions
 ---
 
-# 1.4 Designing Functions
+# 1.4 设计函数
 
-> Video: [Designing Functions](https://www.youtube.com/watch?v=FzbVzGnVBB4)
+> 视频：[设计函数](https://www.youtube.com/watch?v=FzbVzGnVBB4)
 
-Functions are an essential ingredient of all programs, large and small, and serve as our primary medium to express computational processes in a programming language. So far, we have discussed the formal properties of functions and how they are applied. We now turn to the topic of what makes a good function. Fundamentally, the qualities of good functions all reinforce the idea that functions are abstractions.
+无论大小，函数都是所有程序中不可或缺的组成部分，也是我们在编程语言中表达计算过程的主要媒介。到目前为止，我们已经讨论了函数的形式属性以及它们如何被施加。现在我们转向另一个主题：什么样的函数才是好函数。从根本上说，好函数具备的种种特质都在强化同一个理念——函数是抽象。
 
-- Each function should have exactly one job. That job should be identifiable with a short name and characterizable in a single line of text. Functions that perform multiple jobs in sequence should be divided into multiple functions.
-- _Don’t repeat yourself_ is a central tenet of software engineering. The so-called DRY principle states that multiple fragments of code should not describe redundant logic. Instead, that logic should be implemented once, given a name, and applied multiple times. If you find yourself copying and pasting a block of code, you have probably found an opportunity for functional abstraction.
-- Functions should be defined generally. Squaring is not in the Python Library precisely because it is a special case of the `pow` function, which raises numbers to arbitrary powers.
+- 每个函数都应该只做一件事。这件事应当可以用一个简短的名称来标识，并且能用一句话概括清楚。按顺序执行多项任务的函数，应该拆分为多个函数。
+- **不要重复自己**（Don’t repeat yourself，简称 DRY）是软件工程的核心信条之一。所谓的 DRY 原则，是指不要在多处代码片段里写出冗余的逻辑。相反，应当只实现一次该逻辑，为它赋予一个名称，然后多次施加它。如果你发现自己在复制粘贴一整块代码，那你多半已经找到了一个进行函数抽象的好机会。
+- 函数的定义应该尽量通用。Python 标准库里没有专门的平方函数，正是因为平方只是 `pow` 函数的一个特例——`pow` 可以计算一个数的任意次幂。
 
-These guidelines improve the readability of code, reduce the number of errors, and often minimize the total amount of code written. Decomposing a complex task into concise functions is a skill that takes experience to master. Fortunately, Python provides several features to support your efforts.
+这些准则能提高代码的可读性、减少错误，往往还能降低需要编写的代码总量。把复杂的任务拆解为简洁的函数，是一项需要通过实践来掌握的技能。幸运的是，Python 提供了多项特性来支持这方面的努力。
 
-## Documentation
+## 文档
 
-A function definition will often include documentation describing the function, called a _docstring_, which must be indented along with the function body. Docstrings are conventionally triple quoted. The first line describes the job of the function in one line. The following lines can describe arguments and clarify the behavior of the function:
+函数定义通常会包含一段描述该函数的说明文字，叫做**文档字符串**（docstring），它必须与函数体保持相同的缩进。按照惯例，文档字符串使用三重引号包裹。第一行用一句话描述函数的职责，后面的行可以说明参数含义并进一步阐明函数的行为：
 
 ```python
 >>> def pressure(v, t, n):
-        """Compute the pressure in pascals of an ideal gas.
+        """计算理想气体的压强（单位：帕斯卡）。
 
-        Applies the ideal gas law: https://en.wikipedia.org/wiki/Ideal_gas_law
+        应用理想气体定律：https://en.wikipedia.org/wiki/Ideal_gas_law
 
-        v -- volume of gas, in cubic meters
-        t -- absolute temperature in degrees kelvin
-        n -- particles of gas
+        v -- 气体体积，单位为立方米
+        t -- 绝对温度，单位为开尔文
+        n -- 气体粒子数
         """
-        k = 1.38e-23  # Boltzmann's constant
+        k = 1.38e-23  # 玻尔兹曼常数
         return n * k * t / v
 ```
 
-When you call `help` with the name of a function as an argument, you see its docstring (type `q` to quit Python help).
+以函数名为参数调用 `help` 时，就可以看到它的文档字符串（输入 `q` 退出 Python 帮助界面）。
 
 ```python
 >>> help(pressure)
 ```
 
-When writing Python programs, include docstrings for all but the simplest functions. Remember, code is written only once, but often read many times. The Python docs include [docstring guidelines](https://www.python.org/dev/peps/pep-0257/) that maintain consistency across different Python projects.
+编写 Python 程序时，除了最简单的函数之外，都应该为函数编写文档字符串。请记住，代码只写一次，却往往会被阅读很多次。Python 官方文档中包含了[文档字符串编写规范](https://www.python.org/dev/peps/pep-0257/)，有助于在不同的 Python 项目之间保持风格一致。
 
-**Comments.** Comments in Python can be attached to the end of a line following the `#` symbol. For example, the comment `Boltzmann's constant` above describes `k`. These comments don’t ever appear in Python’s `help`, and they are ignored by the interpreter. They exist for humans alone.
+**注释**。在 Python 中，可以在行末 `#` 符号后附上注释。例如，上面的注释 `玻尔兹曼常数` 解释了 `k` 的含义。这类注释不会出现在 Python 的 `help` 中，解释器也会忽略它们。它们完全是写给人看的。
 
-## Default Argument Values
+## 默认参数值
 
-A consequence of defining general functions is the introduction of additional arguments. Functions with many arguments can be awkward to call and difficult to read.
+把函数定义得更通用，往往会带来额外的参数。参数过多的函数，调用起来可能比较笨拙，读起来也不够清晰。
 
-In Python, we can provide default values for the arguments of a function. When calling that function, arguments with default values are optional. If they are not provided, then the default value is bound to the formal parameter name instead. For instance, if an application commonly computes pressure for one mole of particles, this value can be provided as a default:
+在 Python 中，我们可以为函数的参数提供默认值。调用该函数时，带有默认值的参数是可选的。如果调用时没有传入，那么形式参数的名称就会绑定到这个默认值上。例如，如果某个应用经常计算 1 摩尔粒子的压强，就可以把这个值设为默认值：
 
 ```python
 >>> def pressure(v, t, n=6.022e23):
-        """Compute the pressure in pascals of an ideal gas.
+        """计算理想气体的压强（单位：帕斯卡）。
 
-        v -- volume of gas, in cubic meters
-        t -- absolute temperature in degrees kelvin
-        n -- particles of gas (default: one mole)
+        v -- 气体体积，单位为立方米
+        t -- 绝对温度，单位为开尔文
+        n -- 气体粒子数（默认：1 摩尔）
         """
-        k = 1.38e-23  # Boltzmann's constant
+        k = 1.38e-23  # 玻尔兹曼常数
         return n * k * t / v
 ```
 
-The `=` symbol means two different things in this example, depending on the context in which it is used. In the `def` statement header, `=` does not perform assignment, but instead indicates a default value to use when the `pressure` function is called. By contrast, the assignment statement to `k` in the body of the function binds the name `k` to an approximation of Boltzmann’s constant.
+在这个例子中，`=` 符号根据使用上下文的不同，表示两种不同的含义。在 `def` 语句的头部，`=` 并不执行赋值，而是指明调用 `pressure` 函数时使用的默认值。相比之下，函数体中对 `k` 的赋值语句则是将名称 `k` 绑定到玻尔兹曼常数的近似值上。
 
 ```python
 >>> pressure(1, 273.15)
@@ -70,6 +70,6 @@ The `=` symbol means two different things in this example, depending on the cont
 6809.924502
 ```
 
-The `pressure` function is defined to take three arguments, but only two are provided in the first call expression above. In this case, the value for `n` is taken from the `def` statement default. If a third argument is provided, the default is ignored.
+`pressure` 函数定义时接受三个参数，但上面第一个调用表达式只传入了两个。在这种情况下，`n` 的值取自 `def` 语句中的默认值。如果传入了第三个参数，默认值就会被忽略。
 
-As a guideline, most data values used in a function’s body should be expressed as default values to named arguments, so that they are easy to inspect and can be changed by the function caller. Some values that never change, such as the fundamental constant `k`, can be bound in the function body or in the global frame.
+作为一条经验准则，函数体中使用的大多数数据值，都应该表示为具名参数的默认值，这样既方便查看，也方便调用方按需修改。至于某些永远不会改变的值，例如基本物理常数 `k`，则可以绑定在函数体内或全局帧中。

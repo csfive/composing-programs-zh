@@ -42,7 +42,15 @@
 | syntax                | 语法               | 通   |                                                           |
 | semantics             | 语义               | 通   |                                                           |
 | comment               | 注释               | 通   |                                                           |
+| docstring             | 文档字符串         | Py   |                                                           |
 | return                | 返回               | 通   |                                                           |
+| suite                 | 语句块             | 通   | 复合语句头部后的缩进主体；不译作「语句组」                |
+| header                | 头部               | 通   | 复合语句以冒号结尾的首行                                  |
+| dot expression        | 点表达式           | 通   |                                                           |
+| dot notation          | 点记法             | 通   | 不混用「点号记法」「点号表示法」「点表示法」「点语法」    |
+| truth value           | 真值               | Py   | 与「真值/假值」同句易歧义时可用「真假值」                 |
+| short-circuiting      | 短路 / 短路求值    | Py   | 逻辑运算符 `and` / `or` 的求值特性                        |
+| side effect           | 副作用             | 通   |                                                           |
 | scope                 | 作用域             | Py   | 与「环境」区分                                            |
 | namespace             | 命名空间           | Py   |                                                           |
 | environment           | 环境               | SICP | 求值模型中的 environment                                  |
@@ -57,61 +65,68 @@
 
 ## 2. 函数与抽象
 
-| English               | 中文          | 来源 | 说明                                                             |
-| --------------------- | ------------- | ---- | ---------------------------------------------------------------- |
-| function              | 函数          | Py   |                                                                  |
-| procedure             | 过程          | SICP | 强调「可被施加的过程」时用「过程」                               |
-| parameter             | 形参          | Py   | 函数定义中的命名实体；本书原文 formal parameter 译作「形式参数」 |
-| argument              | 参数          | Py   | 调用时传入的值；注意与形参区分                                   |
-| call                  | 调用          | 通   |                                                                  |
-| apply                 | 施加 / 应用   | SICP | 将过程施加于参数                                                 |
-| return value          | 返回值        | 通   |                                                                  |
-| pure function         | 纯函数        | SICP |                                                                  |
-| higher-order function | 高阶函数      | SICP |                                                                  |
-| composition           | 复合          | SICP | 复合函数、复合数据                                               |
-| currying              | 柯里化        | 通   |                                                                  |
-| decorator             | 装饰器        | Py   |                                                                  |
-| closure               | 闭包          | 通   |                                                                  |
-| predicate             | 谓词          | 通   |                                                                  |
-| recursion / recursive | 递归 / 递归的 | 通   |                                                                  |
-| iteration / iterative | 迭代 / 迭代的 | 通   |                                                                  |
-| memoization           | 记忆化        | 通   |                                                                  |
-| abstraction           | 抽象          | 通   |                                                                  |
-| primitive             | 基本的        | 通   | 基本表达式、基本函数                                             |
-| compound              | 复合的        | 通   |                                                                  |
-| default argument      | 默认参数      | Py   |                                                                  |
+| English                | 中文          | 来源 | 说明                                                             |
+| ---------------------- | ------------- | ---- | ---------------------------------------------------------------- |
+| function               | 函数          | Py   |                                                                  |
+| procedure              | 过程          | SICP | 强调「可被施加的过程」时用「过程」                               |
+| parameter              | 形参          | Py   | 函数定义中的命名实体；本书原文 formal parameter 译作「形式参数」 |
+| argument               | 参数          | Py   | 调用时传入的值；注意与形参区分                                   |
+| call                   | 调用          | 通   |                                                                  |
+| apply                  | 施加 / 应用   | SICP | 将过程施加于参数                                                 |
+| return value           | 返回值        | 通   |                                                                  |
+| pure function          | 纯函数        | SICP |                                                                  |
+| higher-order function  | 高阶函数      | SICP |                                                                  |
+| composition            | 复合          | SICP | 复合函数、复合数据                                               |
+| currying               | 柯里化        | 通   |                                                                  |
+| decorator              | 装饰器        | Py   |                                                                  |
+| closure                | 闭包          | 通   |                                                                  |
+| predicate              | 谓词          | 通   |                                                                  |
+| recursion / recursive  | 递归 / 递归的 | 通   |                                                                  |
+| base case              | 基本情况      | 通   | 递归终止条件；不混用「基线条件」                                 |
+| anonymous function     | 匿名函数      | Py   |                                                                  |
+| functional abstraction | 函数抽象      | 通   |                                                                  |
+| iteration / iterative  | 迭代 / 迭代的 | 通   |                                                                  |
+| memoization            | 记忆化        | 通   |                                                                  |
+| abstraction            | 抽象          | 通   |                                                                  |
+| primitive              | 基本的        | 通   | 基本表达式、基本函数                                             |
+| compound               | 复合的        | 通   |                                                                  |
+| default argument       | 默认参数      | Py   |                                                                  |
 
 ## 3. 数据与序列
 
-| English            | 中文          | 来源 | 说明                   |
-| ------------------ | ------------- | ---- | ---------------------- |
-| data abstraction   | 数据抽象      | SICP |                        |
-| constructor        | 构造函数      | 通   |                        |
-| selector           | 选择函数      | 通   |                        |
-| mutator            | 修改函数      | 通   |                        |
-| sequence           | 序列          | Py   |                        |
-| list               | 列表          | Py   |                        |
-| tuple              | 元组          | Py   | 具名元组 named tuple   |
-| dictionary         | 字典          | Py   |                        |
-| mapping            | 映射          | Py   |                        |
-| set                | 集合          | Py   |                        |
-| string             | 字符串        | Py   |                        |
-| index              | 索引          | Py   | 从 0 开始              |
-| slice              | 切片          | Py   |                        |
-| subscript          | 下标          | Py   | `items[3]` 中的 `3`    |
-| linked list        | 链表          | 通   |                        |
-| tree               | 树            | 通   |                        |
-| node               | 节点          | 通   |                        |
-| leaf               | 叶节点        | 通   |                        |
-| range              | 范围          | Py   |                        |
-| iterator           | 迭代器        | Py   |                        |
-| iterable           | 可迭代对象    | Py   |                        |
-| generator          | 生成器        | Py   |                        |
-| generator function | 生成器函数    | Py   |                        |
-| stream             | 流            | 通   |                        |
-| hash / hashable    | 哈希 / 可哈希 | Py   |                        |
-| list comprehension | 列表推导式    | Py   |                        |
-| closure property   | 闭包性质      | SICP | 与「闭包 closure」不同 |
+| English            | 中文          | 来源 | 说明                                   |
+| ------------------ | ------------- | ---- | -------------------------------------- |
+| data abstraction   | 数据抽象      | SICP |                                        |
+| constructor        | 构造函数      | 通   |                                        |
+| selector           | 选择函数      | 通   |                                        |
+| mutator            | 修改函数      | 通   |                                        |
+| sequence           | 序列          | Py   |                                        |
+| list               | 列表          | Py   |                                        |
+| tuple              | 元组          | Py   | 具名元组 named tuple                   |
+| dictionary         | 字典          | Py   |                                        |
+| mapping            | 映射          | Py   |                                        |
+| set                | 集合          | Py   |                                        |
+| string             | 字符串        | Py   |                                        |
+| index              | 索引          | Py   | 从 0 开始                              |
+| slice              | 切片          | Py   |                                        |
+| subscript          | 下标          | Py   | `items[3]` 中的 `3`                    |
+| linked list        | 链表          | 通   |                                        |
+| tree               | 树            | 通   |                                        |
+| node               | 节点          | 通   |                                        |
+| leaf               | 叶节点        | 通   | 不简称为「叶」                         |
+| range              | 范围          | Py   |                                        |
+| immutable          | 不可变        | Py   |                                        |
+| mutation           | 变更          | 通   | 动词/名词；不译作「值修改」            |
+| identity           | 同一性        | Py   | 对象身份；指唯一编号时可用「唯一标识」 |
+| list literal       | 列表字面值    | 通   |                                        |
+| iterator           | 迭代器        | Py   |                                        |
+| iterable           | 可迭代对象    | Py   |                                        |
+| generator          | 生成器        | Py   |                                        |
+| generator function | 生成器函数    | Py   |                                        |
+| stream             | 流            | 通   |                                        |
+| hash / hashable    | 哈希 / 可哈希 | Py   |                                        |
+| list comprehension | 列表推导式    | Py   |                                        |
+| closure property   | 闭包性质      | SICP | 与「闭包 closure」不同                 |
 
 ## 4. 对象与类
 
@@ -119,8 +134,11 @@
 | ----------------------- | ------------ | ---- | ---------------------- |
 | object                  | 对象         | Py   |                        |
 | class                   | 类           | Py   |                        |
+| base class              | 基类         | Py   |                        |
+| subclass                | 子类         | Py   |                        |
 | instance                | 实例         | 通   |                        |
 | attribute               | 属性         | Py   |                        |
+| field                   | 字段         | 通   |                        |
 | method                  | 方法         | Py   |                        |
 | special method          | 特殊方法     | Py   | `__xx__` 这类方法      |
 | inheritance             | 继承         | 通   |                        |
@@ -210,6 +228,22 @@
 | LBYL        | 先看后跳             | Py   |                          |
 | Pythonic    | Pythonic             | Py   | 保留原文                 |
 | framework   | 框架                 | 通   | 与「帧 frame」区分       |
+
+## 10. 类型系统与函数式编程（第三版 / Gleam）
+
+| English             | 中文         | 来源 | 说明                                            |
+| ------------------- | ------------ | ---- | ----------------------------------------------- |
+| type hint           | 类型提示     | Py   | Python 类型标注                                 |
+| type annotation     | 类型注解     | Py   | 通用/Gleam 类型标注                             |
+| type inference      | 类型推断     | 通   |                                                 |
+| type checker        | 类型检查器   | Py   |                                                 |
+| type variable       | 类型变量     | Py   |                                                 |
+| algebraic data type | 代数数据类型 | 通   |                                                 |
+| product type        | 积类型       | 通   |                                                 |
+| sum type            | 和类型       | 通   |                                                 |
+| custom type         | 自定义类型   | 通   | Gleam `pub type` 定义的类型                     |
+| variant             | 变体         | 通   | 和类型/自定义类型的各个构造分支                 |
+| block               | 代码块       | 通   | Gleam 花括号块；与 Python `suite`「语句块」区分 |
 
 ---
 

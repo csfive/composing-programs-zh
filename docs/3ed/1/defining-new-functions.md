@@ -3,39 +3,39 @@ source: https://composingprograms.com/3ed/defining-new-functions
 sourceTitle: 1.3 Defining New Functions
 ---
 
-# 1.3 Defining New Functions
+# 1.3 定义新函数
 
-> Video: [Defining Functions](https://www.youtube.com/watch?v=j3uTRrPBrKk)
+> 视频：[定义函数](https://www.youtube.com/watch?v=j3uTRrPBrKk)
 
-We have identified in Python some of the elements that must appear in any powerful programming language:
+我们已经认识了 Python 中任何强大编程语言都必须具备的几个基本要素：
 
-1. Numbers and arithmetic are _primitive_ built-in data values and functions or operators.
-2. Nested function application provides a means of _combining_ operations.
-3. Binding names to values provides a limited means of _abstraction_.
+1. 数字与算术运算是**基本的**（primitive）内置数据值和函数或运算符。
+2. 嵌套函数调用提供了一种**组合**（combining）运算的方式。
+3. 将名称绑定到值提供了一种有限的**抽象**（abstraction）手段。
 
-Now we will learn about _function definitions_, a much more powerful abstraction technique by which a name can be bound to a compound operation, which can then be referred to as a unit.
+接下来我们要学习**函数定义**（function definition），这是一种强大得多的抽象技术。通过它，我们可以将一个名称绑定到某个复合操作上，之后就能把这个操作当作一个整体来引用。
 
-We begin by examining how to express the idea of _squaring_. We might say, “To square something, multiply it by itself.” This is expressed in Python as
+先来看看如何表达**平方**（squaring）这个概念。我们可能会说：「要对一个数求平方，就把它和自己相乘。」在 Python 中可以这样写：
 
 ```python
 >>> def square(x):
         return mul(x, x)
 ```
 
-which defines a new function that has been given the name `square`. This user-defined function is not built into the interpreter. It represents the compound operation of multiplying something by itself. The `x` in this definition is called a _formal parameter_, which provides a name for the thing to be multiplied. The definition creates this user-defined function and binds it to the name `square`.
+这就定义了一个名为 `square` 的新函数。这个用户定义函数并非解释器内置的，它表示「把一个数与自身相乘」这一复合操作。定义中的 `x` 称为**形式参数**（formal parameter），为要相乘的那个值提供了一个名称。这条定义会创建出这个用户定义函数，并将它绑定到名称 `square` 上。
 
-## Def Statements
+## `def` 语句
 
-Function definitions consist of a `def` statement that indicates a `<name>` and a comma-separated list of named `<formal parameters>`, then a `return` statement, called the function body, that specifies the `<return expression>` of the function, which is an expression to be evaluated whenever the function is applied:
+函数定义由一条 `def` 语句组成，它先给出函数名 `<name>` 和用逗号分隔的 `<formal parameters>` 列表，接着是一条 `return` 语句——称为函数体——用于指定函数的 `<return expression>`，也就是每次应用该函数时要求值的表达式：
 
-```
+```text
 def <name>(<formal parameters>):
     return <return expression>
 ```
 
-The second line _must_ be indented --- most programmers use four spaces to indent. The return expression is not evaluated right away; it is stored as part of the newly defined function and evaluated only when the function is eventually applied.
+第二行**必须**缩进——大多数程序员使用四个空格来缩进。返回表达式不会立刻求值；它会作为新定义函数的一部分保存起来，直到函数真正被应用时才求值。
 
-Having defined `square`, we can apply it with a call expression:
+定义好 `square` 之后，我们就可以用调用表达式来应用它：
 
 ```python
 >>> square(21)
@@ -46,7 +46,7 @@ Having defined `square`, we can apply it with a call expression:
 81
 ```
 
-We can also use `square` as a building block in defining other functions. For example, we can easily define a function `sum_squares` that, given any two numbers as arguments, returns the sum of their squares:
+我们还可以把 `square` 当作积木块来定义其他函数。例如，我们可以轻松定义一个 `sum_squares` 函数，它接受任意两个数作为参数，返回它们的平方和：
 
 ```python
 >>> def sum_squares(x, y):
@@ -56,9 +56,9 @@ We can also use `square` as a building block in defining other functions. For ex
 25
 ```
 
-User-defined functions are used in exactly the same way as built-in functions. Indeed, one cannot tell from the definition of `sum_squares` whether `square` is built into the interpreter, imported from a module, or defined by the user.
+用户定义函数的使用方式与内置函数完全相同。事实上，单看 `sum_squares` 的定义，你根本无法分辨 `square` 是解释器内置的、从模块导入的，还是用户自己定义的。
 
-Both `def` statements and assignment statements bind names to values, and any existing bindings are lost. For example, `g` below first refers to a function of no arguments, then a number, and then a different function of two arguments.
+`def` 语句和赋值语句都会将名称绑定到值，而且会覆盖原有的任何绑定。例如，下面的 `g` 先是指向一个无参函数，接着指向一个数字，最后又指向另一个接受两个参数的函数：
 
 ```python
 >>> def g():
@@ -74,22 +74,22 @@ Both `def` statements and assignment statements bind names to values, and any ex
 3
 ```
 
-## Environments
+## 环境
 
-> Video: [Environment Diagrams](https://www.youtube.com/watch?v=gyk0Qutui1s)
+> 视频：[环境图](https://www.youtube.com/watch?v=gyk0Qutui1s)
 
-Our subset of Python is now complex enough that the meaning of programs is non-obvious. What if a formal parameter has the same name as a built-in function? Can two functions share names without confusion? To resolve such questions, we must describe environments in more detail.
+到目前为止，我们接触到的 Python 子集已经复杂到不能一眼看出程序含义的程度了。如果一个形式参数和某个内置函数同名怎么办？两个函数可以共用同一个名称而不发生混淆吗？要回答这类问题，我们必须更细致地描述环境（environment）。
 
-An environment in which an expression is evaluated is a sequence of _frames_, depicted as boxes. Each frame contains _bindings_, each of which associates a name with its corresponding value. Within a frame, a name can only appear once. There is a single _global_ frame. Assignment and import statements add entries to the first frame of the current environment. So far, our environment consists only of the global frame.
+表达式求值所处的环境是一系列**帧**（frame），在图中画作方框。每个帧都包含若干**绑定**（binding），每条绑定把一个名称关联到对应的值。在同一个帧内，一个名称只能出现一次。整个程序中只有一个**全局**（global）帧。赋值语句和 `import` 语句会在当前环境的第一个帧中添加条目。到目前为止，我们的环境还只包含全局帧。
 
 ```py tutor cumulative=false
 from math import pi
 tau = 2 * pi
 ```
 
-This _environment diagram_ shows the bindings of the current environment, along with the values to which names are bound. The environment diagrams in this text are interactive: you can step through the lines of the small program on the left to see the state of the environment evolve on the right. You can also click on the “Edit code in Online Python Tutor” link to load the example into the [Online Python Tutor](https://composingprograms.com/tutor.html), a tool created by [Philip Guo](https://www.pgbovine.net/) for generating these environment diagrams. You are encouraged to create examples yourself and study the resulting environment diagrams.
+这张**环境图**（environment diagram）展示了当前环境中的绑定，以及各个名称所绑定的值。本书中的环境图都是交互式的：你可以单步执行左侧的小程序，观察右侧环境状态的变化。你也可以点击「Edit code in Online Python Tutor」链接，把示例载入由 [Philip Guo](https://www.pgbovine.net/) 创建的工具 [Online Python Tutor](https://composingprograms.com/tutor.html) 中。我们鼓励你自己构造一些例子，仔细研究它们生成的环境图。
 
-Functions appear in environment diagrams as well. An `import` statement binds a name to a built-in function. A `def` statement binds a name to a user-defined function created by the definition. The resulting environment after importing `mul` and defining `square` appears below:
+函数也会出现在环境图中。`import` 语句会把名称绑定到内置函数上；`def` 语句会把名称绑定到该定义创建的用户定义函数上。导入 `mul` 并定义 `square` 之后的最终环境如下所示：
 
 ```py tutor cumulative=false
 from operator import mul
@@ -97,37 +97,37 @@ def square(x):
     return mul(x, x)
 ```
 
-Each function is a line that starts with `func`, followed by the function name and formal parameters. Built-in functions such as `mul` do not have formal parameter names, and so `...` is always used instead.
+每个函数在图中都占一行，以 `func` 开头，后面跟着函数名和形式参数。像 `mul` 这样的内置函数没有形式参数名，因此始终用 `...` 代替。
 
-The name of a function is repeated twice, once in the frame and again as part of the function itself. The name appearing in the function is called the _intrinsic name_. The name in a frame is a _bound name_. Two or more different bound names may refer to the same function, but that function itself has only one intrinsic name that never changes.
+函数名在图中会出现两次：一次在帧里，一次作为函数本身的一部分。出现在函数本身里的名称称为**内在名称**（intrinsic name），而帧里的名称称为**绑定名称**（bound name）。两个或更多不同的绑定名称可以指向同一个函数，但函数本身只有一个内在名称，而且永远不会改变。
 
-The names bound to functions in frames are the ones used during evaluation. The intrinsic name of a function does not play a role in evaluation. Step through the example below using the _Forward_ button to see that once the name `max` is bound to the value 3, it can no longer be used as a function.
+求值时实际使用的是帧中绑定到函数的名称，函数的内在名称并不参与求值。点击 Forward 按钮逐步查看下面的示例，你会看到：一旦名称 `max` 被绑定到值 `3`，它就不能再作为函数使用了。
 
 ```py tutor step=2 cumulative=false
 f = max
 max = 3
 result = f(2, 3, 4)
-max(1, 2)  # Causes an error
+max(1, 2)  # 会引发错误
 ```
 
-The error message `TypeError: 'int' object is not callable` is reporting that the name `max` (currently bound to the number 3) is an integer and not a function. Therefore, it cannot be used as the operator in a call expression.
+错误信息 `TypeError: 'int' object is not callable` 表明：名称 `max`（当前绑定到数字 `3`）是一个整数而不是函数，因此不能用作调用表达式中的运算符。
 
-**Function signatures.** Functions differ in the number of arguments that they are allowed to take. To track these requirements, we draw each function in a way that shows the function name and its formal parameters. The user-defined function `square` takes only `x`; providing more or fewer arguments will result in an error. A description of the formal parameters of a function is called the function’s signature.
+**函数签名**。不同函数允许接受的参数个数各不相同。为了跟踪这些要求，我们在画每个函数时都会列出它的函数名和形式参数。用户定义函数 `square` 只接受 `x`；传入多于或少于一个参数都会报错。对函数形式参数的描述称为该函数的**签名**（signature）。
 
-The function `max` can take an arbitrary number of arguments. It is rendered as `max(...)`. Regardless of the number of arguments taken, all built-in functions will be rendered as `<name>(...)`, because these primitive functions were never explicitly defined.
+函数 `max` 可以接受任意数量的参数，因此画作 `max(...)`。无论实际接受多少个参数，所有内置函数都会画作 `<name>(...)`，因为这些基本函数从未被显式定义过。
 
-## Calling User-Defined Functions
+## 调用用户定义函数
 
-To evaluate a call expression whose operator names a user-defined function, the Python interpreter follows a computational process. As with any call expression, the interpreter evaluates the operator and operand expressions, and then applies the named function to the resulting arguments.
+当调用表达式的运算符指向一个用户定义函数时，Python 解释器会遵循一个计算过程来对它求值。与任何调用表达式一样，解释器先求值运算符和操作数表达式，再将指定的函数施加于得到的参数上。
 
-Applying a user-defined function introduces a second _local_ frame, which is only accessible to that function. To apply a user-defined function to some arguments:
+应用用户定义函数会引入第二个**局部**（local）帧，这个帧只能被该函数访问。要将一个用户定义函数应用到某些参数上，步骤如下：
 
-1. Bind the arguments to the names of the function’s formal parameters in a new _local_ frame.
-2. Execute the body of the function in the environment that starts with this frame.
+1. 在一个新的**局部**帧中，将各个参数绑定到函数的形式参数名上。
+2. 在以这个帧开头的环境中执行函数体。
 
-The environment in which the body is evaluated consists of two frames: first the local frame that contains formal parameter bindings, then the global frame that contains everything else. Each instance of a function application has its own independent local frame.
+此时函数体求值所处的环境由两个帧组成：首先是包含形式参数绑定的局部帧，其次是包含其余一切绑定的全局帧。每次调用函数，都会创建一个各自独立的局部帧。
 
-To illustrate an example in detail, several steps of the environment diagram for the same example are depicted below. After executing the first import statement, only the name `mul` is bound in the global frame.
+为了详细说明这个过程，下面展示了同一个示例在环境图中的几个不同步骤。执行完第一条导入语句后，全局帧中只绑定了名称 `mul`。
 
 ```py tutor step=1
 from operator import mul
@@ -136,7 +136,7 @@ def square(x):
 square(-2)
 ```
 
-First, the definition statement for the function `square` is executed. Notice that the entire `def` statement is processed in a single step. The body of a function is not executed until the function is called (not when it is defined).
+接着，执行函数 `square` 的定义语句。注意整条 `def` 语句是一步完成处理的；函数体在定义时不会执行，直到函数被调用时才会执行。
 
 ```py tutor step=2
 from operator import mul
@@ -145,7 +145,7 @@ def square(x):
 square(-2)
 ```
 
-Next, the `square` function is called with the argument `-2`, and so a new frame is created with the formal parameter `x` bound to the value `-2`.
+随后，以参数 `-2` 调用 `square` 函数，于是创建了一个新帧，其中形式参数 `x` 被绑定到值 `-2`。
 
 ```py tutor step=3
 from operator import mul
@@ -154,7 +154,7 @@ def square(x):
 square(-2)
 ```
 
-Then, the name `x` is looked up in the current environment, which consists of the two frames shown. In both occurrences, `x` evaluates to `-2`, and so the `square` function returns 4.
+然后，在当前环境（由图中所示的两个帧组成）中查找名称 `x`。两处 `x` 都求值为 `-2`，因此 `square` 函数返回 `4`。
 
 ```py tutor step=4
 from operator import mul
@@ -163,23 +163,23 @@ def square(x):
 square(-2)
 ```
 
-The “Return value” in the `square()` frame is not a name binding; instead it indicates the value returned by the function call that created the frame.
+`square()` 帧里的「Return value」并不是一个名称绑定，它表示创建这个帧的那次函数调用所返回的值。
 
-Even in this simple example, two different environments are used. The top-level expression `square(-2)` is evaluated in the global environment, while the return expression `mul(x, x)` is evaluated in the environment created by calling `square`. Both `x` and `mul` are bound in this environment, but in different frames.
+即便在这个如此简单的例子里，也用到了两个不同的环境。顶层表达式 `square(-2)` 是在全局环境中求值的，而返回表达式 `mul(x, x)` 是在调用 `square` 所创建的环境中求值的。`x` 和 `mul` 都绑定在这个环境中，只是位于不同的帧里。
 
-The order of frames in an environment affects the value returned by looking up a name in an expression. We stated previously that a name is evaluated to the value associated with that name in the current environment. We can now be more precise:
+环境中帧的顺序会影响查找名称时得到的值。之前我们说过，一个名称会求值为当前环境中与它关联的值。现在我们可以说得更精确：
 
-**Name evaluation.** A name evaluates to the value bound to that name in the earliest frame of the current environment in which that name is found. (Here, “earliest” refers to the order in which frames are inspected, starting with the local frame for the function being called.)
+**名称求值**。一个名称求值为当前环境中**最先**找到该名称的那个帧里所绑定的值。（这里的「最先」指的是检查帧的顺序，从正在被调用的函数的局部帧开始。）
 
-The purpose of having multiple frames is to allow the same name to have different meanings in different contexts. Natural languages such as English also have this property: the word “president” refers to different people when used to refer to the President of the United States on an American news broadcast, which is a broad global context shared by millions of viewers and when used to refer to the president of a student group during a meeting of the members of that group, which is a much more local context. Within the student group meeting, the more locally relevant meaning of “president” is used rather than the more global context.
+设置多个帧的目的，是让同一个名称在不同语境下拥有不同的含义。自然语言（比如英语）也有同样的特点：词语「president」在美国新闻广播中提到美国总统时，指代的是一位人物——这是一个面向数百万观众的广阔全局语境；而在某个学生社团开会提到社团主席时，指代的又是另一个人——这是一个小得多的局部语境。在社团会议里，人们采用的是更贴近当地语境的「president」含义，而不是更全局的语境。
 
-This approach to name evaluation means that a name used within the body of a function (the indented code of the `def` statement) will prioritize formal parameters and assignment statements within the function over global names. If the same name is used in both the local and global frame, we say that the local name _shadows_ the global name.
+按照这样的名称求值规则，函数体（`def` 语句中缩进的代码）里使用的名称会优先匹配函数内部的形式参数和赋值语句，而不是全局名称。如果局部帧和全局帧中出现了同一个名称，我们就说局部名称**遮蔽**（shadow）了全局名称。
 
-Our conceptual framework of environments, names, and functions constitutes a _model of evaluation_, which precisely and correctly describes how the interpreter evaluates call expressions. It is called a model because it leaves out some details, such as how the computer’s memory is organized. Those details turn out to be important for speed optimization, but not for understanding the behavior of a program.
+我们构建的这套关于环境、名称和函数的概念框架，构成了一个**求值模型**（model of evaluation），它精确而正确地描述了解释器如何求值调用表达式。之所以称之为「模型」，是因为它省略了一些细节，例如计算机内存是如何组织的。事实证明，那些细节对优化运行速度很重要，但对于理解程序的行为并非必需。
 
-## Example: Calling a User-Defined Function
+## 示例：调用用户定义函数
 
-Let us again consider our two simple function definitions and illustrate the process that evaluates a call expression for a user-defined function.
+让我们再来看那两个简单的函数定义，逐步演示调用用户定义函数的求值过程。
 
 ```py tutor step=3
 from operator import add, mul
@@ -192,9 +192,9 @@ def sum_squares(x, y):
 result = sum_squares(5, 12)
 ```
 
-Python first evaluates the name `sum_squares`, which is bound to a user-defined function in the global frame. The primitive numeric expressions 5 and 12 evaluate to the numbers they represent.
+Python 首先求值名称 `sum_squares`，它在全局帧中绑定到一个用户定义函数。基本的数字表达式 `5` 和 `12` 求值为它们各自代表的数值。
 
-Next, Python applies `sum_squares`, which introduces a local frame that binds x to 5 and y to 12.
+接下来，Python 应用 `sum_squares`，这会引入一个局部帧，把 `x` 绑定到 `5`，把 `y` 绑定到 `12`。
 
 ```py tutor step=4
 from operator import add, mul
@@ -207,17 +207,17 @@ def sum_squares(x, y):
 result = sum_squares(5, 12)
 ```
 
-The body of `sum_squares` contains this call expression:
+`sum_squares` 的函数体包含如下调用表达式：
 
-```
+```text
 add       (  square(x)  ,  square(y)  )
 ________     _________     _________
 operator     operand 0     operand 1
 ```
 
-All three subexpressions are evaluated in the current environment, which begins with the frame labeled `sum_squares()`. The operator subexpression `add` is a name found in the global frame, bound to the built-in function for addition. The two operand subexpressions must be evaluated in turn, before addition is applied. Both operands are evaluated in the current environment beginning with the frame labeled `sum_squares`.
+这三个子表达式都是在当前环境中求值的，该环境以标记为 `sum_squares()` 的帧开头。运算符子表达式 `add` 是全局帧里的名称，绑定到执行加法的内置函数。在应用加法之前，两个操作数子表达式必须依次求值，而且它们都在以 `sum_squares` 帧开头的当前环境中求值。
 
-In `operand 0`, `square` names a user-defined function in the global frame, while `x` names the number 5 in the local frame. Python applies `square` to 5 by introducing yet another local frame that binds x to 5.
+在 `operand 0` 中，`square` 指向全局帧里的用户定义函数，而 `x` 指向局部帧里的数字 `5`。Python 将 `square` 施加于 `5`，为此又引入了一个新的局部帧，把 `x` 绑定到 `5`。
 
 ```py tutor step=5
 from operator import add, mul
@@ -230,9 +230,9 @@ def sum_squares(x, y):
 result = sum_squares(5, 12)
 ```
 
-Using this environment, the expression `mul(x, x)` evaluates to 25.
+在这个环境中，表达式 `mul(x, x)` 求值为 `25`。
 
-Our evaluation procedure now turns to `operand 1`, for which `y` names the number 12. Python evaluates the body of `square` again, this time introducing yet another local frame that binds `x` to 12. Hence, `operand 1` evaluates to 144.
+随后求值过程转向 `operand 1`，其中的 `y` 指向数字 `12`。Python 再次求值 `square` 的函数体，这一次又引入了一个新的局部帧，把 `x` 绑定到 `12`。因此，`operand 1` 求值为 `144`。
 
 ```py tutor step=8
 from operator import add, mul
@@ -245,7 +245,7 @@ def sum_squares(x, y):
 result = sum_squares(5, 12)
 ```
 
-Finally, applying addition to the arguments 25 and 144 yields a final return value for `sum_squares`: 169.
+最后，将加法施加于参数 `25` 和 `144`，得到 `sum_squares` 的最终返回值：`169`。
 
 ```py tutor
 from operator import add, mul
@@ -258,13 +258,13 @@ def sum_squares(x, y):
 result = sum_squares(5, 12)
 ```
 
-This example illustrates many of the fundamental ideas we have developed so far. Names are bound to values, which are distributed across many independent local frames, along with a single global frame that contains shared names. A new local frame is introduced every time a function is called, even if the same function is called twice.
+这个示例展示了我们目前建立起来的许多核心思想。名称被绑定到值上，这些绑定分布在许多独立的局部帧中，并配合一个存放共享名称的全局帧。每当函数被调用时，都会引入一个新的局部帧，即使调用的是同一个函数也是如此。
 
-All of this machinery exists to ensure that names resolve to the correct values at the correct times during program execution. This example illustrates why our model requires the complexity that we have introduced. All three local frames contain a binding for the name `x`, but that name is bound to different values in different frames. Local frames keep these names separate.
+所有这些机制，都是为了确保名称在程序执行的正确时刻解析到正确的值。这个例子正说明了为什么我们的模型需要引入这样的复杂度：三个局部帧里都包含名称 `x` 的绑定，但它在不同的帧中绑定到了不同的值。局部帧把这些名称彼此隔开了。
 
-## Local Names
+## 局部名称
 
-One detail of a function’s implementation that should not affect the function’s behavior is the implementer’s choice of names for the function’s formal parameters. Thus, the following functions should provide the same behavior:
+函数实现中的一个细节不应影响函数的行为，那就是实现者为形式参数所选的名称。因此，下面两个函数的行为应该是相同的：
 
 ```python
 >>> def square(x):
@@ -273,35 +273,35 @@ One detail of a function’s implementation that should not affect the function�
         return mul(y, y)
 ```
 
-This principle -- that the meaning of a function should be independent of the parameter names chosen by its author -- has important consequences, such as the fact that the parameter names of a function only refer to their arguments within the body of the function. They are _local_ to the function.
+函数的含义应当独立于作者所选择的形参名称，这一原则带来了重要推论，例如函数的形参名称只在函数体内部才指向对应的参数。它们对于该函数而言是**局部的**。
 
-If the parameters were not local to the bodies of their respective functions, then the parameter `x` in `square` could be confused with the parameter `x` in `sum_squares`. Critically, this is not the case: the bindings for `x` in different local frames are unrelated. The language is designed to ensure this independence.
+如果形参不是各自函数体内的局部名称，那么 `square` 中的形参 `x` 就可能与 `sum_squares` 中的形参 `x` 混淆。关键在于，这种情况并不会发生：不同局部帧中 `x` 的绑定是互不相关的。语言本身就是为了保证这种独立性而设计的。
 
-We say that the _scope_ of a local name is limited to the body of the user-defined function that defines it. When a name is no longer accessible, it is out of scope. This scoping behavior isn’t a new fact about our model; it is a consequence of the way environments work.
+我们说，局部名称的**作用域**（scope）仅限于定义它的那个用户定义函数的函数体。当一个名称不再可访问时，它就超出了作用域（out of scope）。这种作用域行为并不是我们模型中的一条额外规定，而是环境运作方式的自然结果。
 
-How do scope and environments relate? Scope is about the code: it describes where in the code a name can be used. For example, a function’s parameter names can be used in the function’s body, but not outside of it. Environments are about evaluating code: they keep track of the bindings between names and values as a program runs. Scope and environments are related because the rules by which different environments are created and used ensure that the names which are in scope are always in the current environment, and the names which are out of scope are not.
+作用域和环境之间是什么关系呢？作用域是针对代码而言的：它描述一个名称在代码中的哪些位置可以使用。例如，函数的形参名可以在函数体内部使用，但不能在函数体之外使用。环境则是针对代码求值而言的：它在程序运行期间跟踪名称与值之间的绑定。两者之所以紧密相关，是因为创建和使用不同环境的规则保证了一点：处在作用域内的名称始终位于当前环境中，而超出作用域的名称则不在其中。
 
-## Choosing Names
+## 命名规范
 
-The interchangeability of names does not imply that formal parameter names do not matter at all. On the contrary, well-chosen function and parameter names are essential for the human interpretability of function definitions!
+名称的可互换性并不意味着形式参数名无关紧要。恰恰相反，精心挑选的函数名和形参名对于人类理解函数定义至关重要！
 
-The following guidelines are adapted from the [style guide for Python code](https://www.python.org/dev/peps/pep-0008), which serves as a guide for all (non-rebellious) Python programmers. A shared set of conventions smooths communication among members of a developer community. As a side effect of following these conventions, you will find that your code becomes more internally consistent.
+以下准则改编自 [Python 代码风格指南](https://www.python.org/dev/peps/pep-0008)，它面向所有（不那么叛逆的）Python 程序员。一套共同的约定能够让开发者社区成员之间的沟通更加顺畅。作为遵循这些约定的附带好处，你会发现自己的代码在内部也更加一致。
 
-1. Function names are lowercase, with words separated by underscores. Descriptive names are encouraged.
-2. Function names typically evoke operations applied to arguments by the interpreter (e.g., `print`, `add`, `square`) or the name of the quantity that results (e.g., `max`, `abs`, `sum`).
-3. Parameter names are lowercase, with words separated by underscores. Single-word names are preferred.
-4. Parameter names should evoke the role of the parameter in the function, not just the kind of argument that is allowed.
-5. Single letter parameter names are acceptable when their role is obvious, but avoid “l” (lowercase ell), “O” (capital oh), or “I” (capital i) to avoid confusion with numerals.
+1. 函数名使用小写字母，单词之间用下划线分隔。鼓励使用具有描述性的名称。
+2. 函数名通常应体现解释器对参数执行的操作（例如 `print`、`add`、`square`），或者结果所代表的量的名称（例如 `max`、`abs`、`sum`）。
+3. 形参名使用小写字母，单词之间用下划线分隔，优先使用单个单词。
+4. 形参名应体现它在函数中所扮演的角色，而不仅仅是它允许接受哪类参数。
+5. 当角色一目了然时，可以使用单字母形参名，但应避免使用「l」（小写字母 L）、「O」（大写字母 O）或「I」（大写字母 I），以免与数字混淆。
 
-There are many exceptions to these guidelines, even in the Python standard library. Like the vocabulary of the English language, Python has inherited words from a variety of contributors, and the result is not always consistent.
+这些准则存在许多例外情况，甚至在 Python 标准库中也是如此。就像英语词汇一样，Python 从众多贡献者那里继承了各种各样的命名，结果并不总是完全统一。
 
-## Functions as Abstractions
+## 作为抽象的函数
 
-Though it is very simple, `sum_squares` exemplifies the most powerful property of user-defined functions. The function `sum_squares` is defined in terms of the function `square`, but relies only on the relationship that `square` defines between its input arguments and its output values, not how it works.
+尽管非常简洁，`sum_squares` 却体现了用户定义函数最强大的特性。`sum_squares` 是基于 `square` 定义的，但它只依赖 `square` 在输入参数与输出值之间所定义的关系，而不关心 `square` 内部是如何工作的。
 
-We can write `sum_squares` without concerning ourselves with _how_ to square a number. The details of how the square is computed can be ignored when reading the body of `sum_squares`. Indeed, as far as `sum_squares` is concerned, `square` is not a particular function body, but rather an abstraction of a function, a so-called functional abstraction. It could square by multiplying or by repeatedly adding or first multiplying then adding. Any function that computes the square is equally good.
+编写 `sum_squares` 时，我们根本不需要操心**如何**计算一个数的平方。阅读 `sum_squares` 的函数体时，平方的计算细节完全可以忽略。事实上，对 `sum_squares` 而言，`square` 并不是某个特定的函数体，而是一个函数的抽象，也就是所谓的函数抽象（functional abstraction）。它可以通过乘法来算平方，也可以通过反复相加，或者先乘再加。任何能算出平方的函数都同样好用。
 
-Thus, considering only the values they return, the following two functions for squaring a number should be indistinguishable. Each takes a numerical argument and produces the square of that number as the value.
+因此，如果只考虑返回值，下面两个计算平方的函数应当是无法区分的。它们都接受一个数值参数，并产出该数的平方作为结果：
 
 ```python
 >>> def square(x):
@@ -310,67 +310,67 @@ Thus, considering only the values they return, the following two functions for s
         return mul(x, x-1) + x
 ```
 
-In other words, a function definition gives a name to some relationship between inputs and outputs, but abstracts away the details. The users of the function may not have written the function themselves and might not even know how it works. A programmer should not need to know how the function is implemented in order to use it. The Python Library has this property. Many developers use the functions defined there, but few ever inspect their implementation. That’s abstraction at work.
+换句话说，函数定义给输入与输出之间的某种关系起了个名称，同时抽象掉了实现细节。函数的使用者未必是函数的作者，甚至可能根本不知道它是怎么实现的。程序员应当无需了解函数的实现细节就能使用它。Python 标准库就具备这一特性：许多开发者都会使用库中定义的函数，但很少有人真的去查看它们的源码。这就是抽象在发挥作用。
 
-**Aspects of a functional abstraction.** To master the use of a functional abstraction, it is often useful to consider its three core attributes. The _domain_ of a function is the set of arguments it can take. The _range_ of a function is the set of values it can return. The _intent_ or _behavior_ of a function is the relationship it computes between inputs and output (as well as any side effects it might generate). Understanding functional abstractions via their domain, range, and intent is critical to using them correctly in a complex program.
+**函数抽象的各个方面**。要熟练运用函数抽象，通常需要关注它的三个核心属性。函数的**定义域**（domain）是它所能接受的参数的集合。函数的**值域**（range）是它所能返回的值的集合。函数的**意图**（intent）或**行为**（behavior）是它在输入与输出之间计算的关系（以及它可能产生的任何副作用）。通过定义域、值域和意图来理解函数抽象，是在复杂程序中正确使用它们的关键。
 
-For example, any `square` function that we use to implement `sum_squares` should have these attributes:
+例如，我们用来实现 `sum_squares` 的任何 `square` 函数，都应当具有以下属性：
 
-- The _domain_ is any single real number.
-- The _range_ is any non-negative real number.
-- The _intent_ is that the output is the square of the input.
+- **定义域**是任意单个实数。
+- **值域**是任意非负实数。
+- **意图**是输出为输入的平方。
 
-These attributes do not specify how the intent is carried out; that detail is abstracted away.
+这些属性并没有规定该意图具体如何实现；那些细节已经被抽象掉了。
 
-## Operators
+## 运算符
 
-> Video: [Operators and Division](https://www.youtube.com/watch?v=gDsdcF1bpBs)
+> 视频：[运算符与除法](https://www.youtube.com/watch?v=gDsdcF1bpBs)
 
-Mathematical operators (such as `+` and `-`) provided our first example of a method of combination, but we have yet to define an evaluation procedure for expressions that contain these operators.
+数学运算符（如 `+` 和 `-`）是我们见过的第一种组合方法，但我们还没有为包含这些运算符的表达式给出求值过程。
 
-Python expressions with infix operators each have their own evaluation procedures, but you can often think of them as short-hand for call expressions. When you see
+Python 中包含中缀运算符（infix operator）的表达式各自有对应的求值过程，但通常可以把它们看作调用表达式的简写。当你看到
 
 ```python
 >>> 2 + 3
 5
 ```
 
-simply consider it to be short-hand for
+只需把它看作下面调用表达式的简写：
 
 ```python
 >>> add(2, 3)
 5
 ```
 
-Infix notation can be nested, just like call expressions. Python applies the normal mathematical rules of operator precedence, which dictate how to interpret a compound expression with multiple operators.
+与调用表达式一样，中缀记法也可以嵌套。Python 遵循通常的数学运算符优先级规则，以此决定如何解释包含多个运算符的复合表达式。
 
 ```python
 >>> 2 + 3 * 4 + 5
 19
 ```
 
-evaluates to the same result as
+它的求值结果与下面相同：
 
 ```python
 >>> add(add(2, mul(3, 4)), 5)
 19
 ```
 
-The nesting in the call expression is more explicit than the operator version, but also harder to read. Python also allows subexpression grouping with parentheses, to override the normal precedence rules or make the nested structure of an expression more explicit.
+调用表达式的嵌套比运算符版本更显式，但也更难阅读。Python 还允许使用圆括号对子表达式分组，以覆盖默认的优先级规则，或者让表达式的嵌套结构更加清晰。
 
 ```python
 >>> (2 + 3) * (4 + 5)
 45
 ```
 
-evaluates to the same result as
+它的求值结果与下面相同：
 
 ```python
 >>> mul(add(2, 3), add(4, 5))
 45
 ```
 
-When it comes to division, Python provides two infix operators: `/` and `//`. The former is normal division, so that it results in a _floating point_, or decimal value, even if the divisor evenly divides the dividend:
+说到除法，Python 提供了两个中缀运算符：`/` 和 `//`。前者是普通除法，即使除数能整除被除数，结果也会是一个**浮点数**（floating point），即小数形式的值：
 
 ```python
 >>> 5 / 4
@@ -379,7 +379,7 @@ When it comes to division, Python provides two infix operators: `/` and `//`. Th
 2.0
 ```
 
-The `//` operator, on the other hand, rounds the result down to an integer:
+另一方面，`//` 运算符会将结果向下取整为整数：
 
 ```python
 >>> 5 // 4
@@ -388,7 +388,7 @@ The `//` operator, on the other hand, rounds the result down to an integer:
 -2
 ```
 
-These two operators are shorthand for the `truediv` and `floordiv` functions.
+这两个运算符分别是 `truediv` 和 `floordiv` 函数的简写：
 
 ```python
 >>> from operator import truediv, floordiv
@@ -398,4 +398,4 @@ These two operators are shorthand for the `truediv` and `floordiv` functions.
 1
 ```
 
-You should feel free to use infix operators and parentheses in your programs. Idiomatic Python prefers operators over call expressions for simple mathematical operations.
+在编写程序时，你可以放心地使用中缀运算符和圆括号。对于简单的数学运算，地道的 Python 风格更倾向于使用运算符而不是调用表达式。

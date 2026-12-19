@@ -3,32 +3,32 @@ source: https://composingprograms.com/3ed/elements-of-programming
 sourceTitle: 1.2 Elements of Programming
 ---
 
-# 1.2 Elements of Programming
+# 1.2 编程要素
 
-A programming language is more than just a means for instructing a computer to perform tasks. The language also provides us with ways to organize our descriptions of computational processes. Programs serve to communicate those ideas among the members of a programming community. The preface to the first edition of the original SICP book emphasized this point: “Programs must be written for people to read, and only incidentally for machines to execute.”
+编程语言不只是用来指挥计算机完成任务的工具，它还为我们提供了组织计算过程描述的方式。程序的作用，是在编程社区的成员之间交流这些思想。原版《SICP》第一版前言中就强调了这一点：「程序必须写得让人能读懂，只是顺带交给机器去执行。」
 
-When we describe a language, we should pay particular attention to the means that the language provides for composing simple descriptions into more complex ones. Every powerful language has three such mechanisms:
+描述一门语言时，我们应该特别关注它提供了哪些手段，可以把简单的描述组合成更复杂的描述。每一门强大的语言都具备以下三种机制：
 
-- **primitive expressions and statements**, which represent the simplest building blocks that the language provides,
-- **means of combination**, by which compound elements are built from simpler ones, and
-- **means of abstraction**, by which compound elements can be named and manipulated as units.
+- **基本表达式和语句**（primitive expressions and statements），代表语言提供的最简单的构建块；
+- **组合手段**（means of combination），通过它可以用较简单的元素构建出复合元素；
+- **抽象手段**（means of abstraction），通过它可以将复合元素命名，并将其作为一个整体来操作。
 
-Programming deals primarily with two kinds of things: functions and data. (Soon we will discover that they are really not so distinct.) Informally, data is information that we want to manipulate, and functions describe the steps in manipulating the data. Thus, any powerful programming language should be able to describe data and functions, as well as have some methods for combining and abstracting both functions and data.
+编程主要处理两类东西：函数和数据。（很快我们就会发现，它们其实并没有那么截然不同。）通俗地说，数据是我们想要操作的信息，而函数描述了操作数据的步骤。因此，任何强大的编程语言都应该能够描述数据和函数，同时提供组合与抽象函数和数据的方法。
 
-## Expressions
+## 表达式
 
-> Video: [Expressions](https://www.youtube.com/watch?v=vguCdBIHQmI)
+> 视频：[表达式](https://www.youtube.com/watch?v=vguCdBIHQmI)
 
-We’ll start simple and build up to more interesting examples soon.
+我们从简单的例子开始，很快就会过渡到更有趣的内容。
 
-A primitive expression doesn’t have any other expressions within it. One kind of primitive expression is a number. More precisely, the expression that you type consists of the digits that represent the number.
+**基本表达式**（primitive expression）内部不包含其他表达式。数就是一种基本表达式。更准确地说，你输入的表达式由表示这个数的数字组成。
 
 ```python
 >>> 42
 42
 ```
 
-Expressions representing numbers may be combined with mathematical operators to form a compound expression, which the interpreter will evaluate:
+表示数的表达式可以用数学运算符组合起来，形成一个**复合表达式**（compound expression），由解释器对其进行求值：
 
 ```python
 >>> -1 - -1
@@ -37,26 +37,26 @@ Expressions representing numbers may be combined with mathematical operators to 
 0.9921875
 ```
 
-Python includes many ways to form compound expressions. Rather than attempt to enumerate them all immediately, we will introduce new expression forms as we go, along with the language features that they support.
+Python 提供了许多构建复合表达式的方法。我们不打算一下子把它们全部列出来，而是会在后续讲解相应的语言特性时，逐步引入新的表达式形式。
 
-## Call Expressions
+## 调用表达式
 
-> Video: [Functions, Objects, and Interpreters](https://www.youtube.com/watch?v=2SopsFYlGr4)
+> 视频：[函数、对象与解释器](https://www.youtube.com/watch?v=2SopsFYlGr4)
 
-The most important kind of compound expression is a _call expression_, which calls a function on some arguments. In mathematics, a function maps from input values to an output value. Similarly, in Python a function is applied to input values that are called its _arguments_, performs some computation, and finally _returns_ an output value, often called its _return value_. For example, the `max` function maps its inputs to a single output, which is the largest of the inputs. A call expression has the same form as a function call in mathematics.
+最重要的一种复合表达式是**调用表达式**（call expression），它使用若干参数调用一个函数。在数学中，函数将输入值映射到一个输出值。类似地，在 Python 中，函数被施加于称为**参数**（argument）的输入值上，执行一些计算，最后**返回**（return）一个输出值，通常称为它的**返回值**（return value）。例如，`max` 函数将其输入映射为单个输出，即输入中的最大值。调用表达式的形式与数学中的函数调用相同。
 
 ```python
 >>> max(7.5, 9.5)
 9.5
 ```
 
-This call expression has subexpressions: the _operator_ is an expression that precedes parentheses, which enclose a comma-delimited list of _operand_ expressions. [^operator]
+这个调用表达式包含多个子表达式（subexpression）：**运算符**（operator）是括号前面的表达式，括号内则是由逗号分隔的一组**操作数**（operand）表达式。[^operator]
 
-![](/3ed/img/call_expression-1d9cc541d4f1b0d2180c5aefce2760e9.png)
+![调用表达式的组成：运算符与操作数](/3ed/img/call_expression-1d9cc541d4f1b0d2180c5aefce2760e9.png)
 
-The operator evaluates to the _function_ to be called. Each operand evaluates to one of the _arguments_. Then, the function is _applied_ to its arguments.
+运算符求值为要调用的函数，每个操作数求值为其中一个参数，然后该函数被施加到这些参数上。
 
-The order of the arguments in a call expression matters. For instance, the function `pow` raises its first argument to the power of its second argument.
+调用表达式中参数的顺序很重要。例如，`pow` 函数会计算第一个参数的第二个参数次幂。
 
 ```python
 >>> pow(100, 2)
@@ -65,27 +65,27 @@ The order of the arguments in a call expression matters. For instance, the funct
 1267650600228229401496703205376
 ```
 
-Function notation has three principal advantages over the mathematical convention of placing an operator such as `+` between two expressions, which is called _infix notation_. First, functions may take an arbitrary number of arguments, not just two:
+在数学中，我们习惯把 `+` 这样的运算符放在两个表达式之间，这叫做**中缀记法**（infix notation）。与之相比，函数记法有三个主要优点。第一，函数可以接受任意数量的参数，而不只是两个：
 
 ```python
 >>> max(1, -2, 3, -4)
 3
 ```
 
-Second, function notation supports _nested_ expressions, where the elements are themselves compound expressions. Unlike operators such as `+` and `*` that have order-of-operations rules that must be memorized, the order of a nested call expression is explicit in its nested parentheses.
+第二，函数记法支持**嵌套**（nested）表达式，其中的元素本身也可以是复合表达式。与 `+` 和 `*` 这类需要背诵运算顺序规则的运算符不同，嵌套调用表达式的求值顺序在嵌套的括号中一目了然。
 
 ```python
 >>> max(min(1, -2), min(pow(3, 5), -4))
 -2
 ```
 
-There is no limit (in principle) to the depth of such nesting and to the overall complexity of the expressions that the Python interpreter can evaluate. However, humans quickly get confused by deep nesting. An important role for you as a programmer is to structure expressions so that they remain interpretable by yourself, your programming partners, and other people who may read your expressions in the future.
+从原则上讲，这种嵌套的深度以及 Python 解释器能求值的表达式整体复杂度是没有上限的。不过，人很容易被过深的嵌套绕晕。作为程序员，你的一项重要职责就是合理组织表达式，让它对自己、编程搭档以及未来可能阅读这些代码的人都保持清晰易懂。
 
-Third, mathematical notation has a great variety of forms: multiplication appears between terms, exponents appear as superscripts, division as a horizontal bar, and a square root as a roof with slanted siding. Some of this notation is very hard to type! A convenient way to simplify all of this notation in a way that is easy to type is to express all operations as call expressions.
+第三，数学记法的形式五花八门：乘法写在项与项之间，指数写成上标，除法用横线表示，平方根画成带斜边的屋顶。其中不少记法很难用键盘输入！把所有运算都写成调用表达式，是用易于输入的方式统一简化这些记法的便捷途径。
 
-## Importing Library Functions
+## 导入库函数
 
-Python defines a very large number of functions but does not make all of their names available by default. Instead, it organizes built-in functions into modules, which together comprise the Python Standard Library. To use these elements, one imports them. For example, the `math` module provides a variety of familiar mathematical functions:
+Python 定义了大量函数，但默认并没有把它们的名称全部暴露出来。相反，它将内置函数组织进各个**模块**（module）中，这些模块共同构成了 Python 标准库（Python Standard Library）。要使用其中的元素，需要先导入它们。例如，`math` 模块提供了许多熟悉的数学函数：
 
 ```python
 >>> from math import sqrt
@@ -93,7 +93,7 @@ Python defines a very large number of functions but does not make all of their n
 16.0
 ```
 
-and the `operator` module provides access to functions corresponding to infix operators:
+`operator` 模块则提供了与中缀运算符对应的函数：
 
 ```python
 >>> from operator import add, sub, mul
@@ -103,19 +103,19 @@ and the `operator` module provides access to functions corresponding to infix op
 16
 ```
 
-An `import` statement designates a module name (e.g., `operator` or `math`), and then lists the named attributes of that module to import (e.g., `sqrt`). Once a function is imported, it can be called multiple times.
+`import` 语句指定一个模块名（例如 `operator` 或 `math`），然后列出要从该模块导入的具名属性（例如 `sqrt`）。函数一旦导入，就可以多次调用。
 
-There is no difference between using these `operator` functions (e.g., `add`) and the operator symbols themselves (e.g., `+`).
+使用这些 `operator` 模块中的函数（如 `add`）和使用对应的运算符符号（如 `+`）没有任何区别。
 
-The [Python 3 Standard Library Docs](https://docs.python.org/3/library/index.html) list the functions defined by each module, such as the [math module](https://docs.python.org/3/library/math.html). However, this documentation is written for developers who know the whole language well. For now, you may find that experimenting with a function tells you more about its behavior than reading the documentation. As you become familiar with the Python language and vocabulary, this documentation will become a valuable reference source.
+[Python 3 标准库文档](https://docs.python.org/3/library/index.html)列出了每个模块定义的函数，比如 [math 模块](https://docs.python.org/3/library/math.html)。不过，这份文档是写给熟悉整门语言的开发者的。现阶段，你可能觉得亲手试一试某个函数，比读文档更能理解它的行为。等你逐渐熟悉了 Python 语言和相关术语，这份文档就会成为非常宝贵的参考资料。
 
-## Names and the Environment
+## 名称与环境
 
-> Video: [Names, Assignment, and User-Defined Functions](https://www.youtube.com/watch?v=JinchX1Vn-I)
+> 视频：[名称、赋值与自定义函数](https://www.youtube.com/watch?v=JinchX1Vn-I)
 
-A core feature of a programming language is its ways of assigning names to values. If some value has been given a name, we say that the name _binds_ to the value.
+编程语言的一项核心特性，是如何为值赋予名称。如果某个值被赋予了名称，我们就说这个名称**绑定**（bind）到了该值上。
 
-In Python, we can establish new bindings using an assignment statement, which contains a name to the left of `=` and a value to the right:
+在 Python 中，我们可以用**赋值语句**（assignment statement）建立新的绑定，它的 `=` 左边是一个名称，右边是一个值：
 
 ```python
 >>> radius = 10
@@ -130,7 +130,7 @@ In Python, we can establish new bindings using an assignment statement, which co
 20
 ```
 
-Names are also bound via `import` statements.
+名称也可以通过 `import` 语句来绑定。
 
 ```python
 >>> from math import pi
@@ -138,18 +138,18 @@ Names are also bound via `import` statements.
 1.0002380197528042
 ```
 
-The `=` symbol is called the _assignment_ operator in Python (and many other languages). Assignment is our simplest means of _abstraction_, for it allows us to use simple names to refer to the results of compound expressions, such as the `diameter` computed above. In this way, complex programs are constructed by building, step by step, data of increasing complexity.
+在 Python 以及许多其他语言中，`=` 符号称为**赋值**（assignment）运算符。赋值是我们最简单的**抽象**（abstraction）手段，因为它允许我们用简单的名称来指代复合表达式的结果，例如上面计算出来的 `diameter`。就这样，复杂的程序可以通过一步步构建日益复杂的数据来搭成。
 
-The possibility of binding names to values and later retrieving those values by name means that the interpreter must maintain some sort of memory that keeps track of the names, values, and bindings. This memory is called an _environment_.
+既然可以把名称绑定到值，并在之后通过名称取回这些值，解释器就必须维护某种记忆机制，用来追踪这些名称、值和绑定。这种记忆机制叫做**环境**（environment）。
 
-Names can also be bound to functions. For instance, the name `max` is bound to the max function we have been using. Functions, unlike numbers, are tricky to render as text, so Python prints an identifying description instead, when asked to describe a function:
+名称也可以绑定到函数上。例如，名称 `max` 就绑定到了我们一直使用的 `max` 函数。与数字不同，函数很难直接用文本表示出来，所以当 Python 需要描述一个函数时，会打印一段起标识作用的说明：
 
 ```python
 >>> max
 <built-in function max>
 ```
 
-We can use assignment statements to give new names to existing functions.
+我们可以用赋值语句给已有的函数起新的名称。
 
 ```python
 >>> f = max
@@ -159,7 +159,7 @@ We can use assignment statements to give new names to existing functions.
 4
 ```
 
-And successive assignment statements can rebind a name to a new value.
+连续的赋值语句也可以把一个名称重新绑定到新值。
 
 ```python
 >>> f = 2
@@ -167,7 +167,7 @@ And successive assignment statements can rebind a name to a new value.
 2
 ```
 
-In Python, names are often called _variable names_ or _variables_ because they can be bound to different values in the course of executing a program. When a name is bound to a new value through assignment, it is no longer bound to any previous value. One can even bind built-in names to new values.
+在 Python 中，名称通常称为**变量名**（variable name）或**变量**（variable），因为在程序执行过程中，它们可以绑定到不同的值。当一个名称通过赋值绑定到新值后，它就不再绑定到之前的任何值了。我们甚至可以把内置名称绑定到新值上。
 
 ```python
 >>> max = 5
@@ -175,9 +175,9 @@ In Python, names are often called _variable names_ or _variables_ because they c
 5
 ```
 
-After assigning `max` to 5, the name `max` is no longer bound to a function, and so attempting to call `max(2, 3, 4)` will cause an error.
+把 `max` 赋值为 5 之后，名称 `max` 就不再绑定到函数了，因此此时尝试调用 `max(2, 3, 4)` 就会出错。
 
-When executing an assignment statement, Python evaluates the expression to the right of `=` before changing the binding to the name on the left. Therefore, one can refer to a name in the right-side expression, even if it is the name to be bound by the assignment statement.
+执行赋值语句时，Python 会先对 `=` 右边的表达式求值，再修改左边名称的绑定。因此，你可以在右边的表达式中引用某个名称，哪怕它正是这条赋值语句将要绑定的那个名称。
 
 ```python
 >>> x = 2
@@ -186,7 +186,7 @@ When executing an assignment statement, Python evaluates the expression to the r
 3
 ```
 
-We can also assign multiple values to multiple names in a single statement, where names on the left of `=` and expressions on the right of `=` are separated by commas.
+我们也可以在一条语句中同时把多个值赋给多个名称：`=` 左边的名称和右边的表达式都用逗号分隔。
 
 ```python
 >>> area, circumference = pi * radius * radius, 2 * pi * radius
@@ -196,7 +196,7 @@ We can also assign multiple values to multiple names in a single statement, wher
 62.83185307179586
 ```
 
-Changing the value of one name does not affect other names. Below, even though the name `area` was bound to a value defined originally in terms of `radius`, the value of `area` has not changed. Updating the value of `area` requires another assignment statement.
+改变一个名称的值不会影响其他名称。在下面的例子中，尽管名称 `area` 最初绑定的值是用 `radius` 定义的，但 `area` 的值并不会随之改变。要更新 `area` 的值，必须再执行一条赋值语句。
 
 ```python
 >>> radius = 11
@@ -207,7 +207,7 @@ Changing the value of one name does not affect other names. Below, even though t
 380.1327110843649
 ```
 
-With multiple assignment, _all_ expressions to the right of `=` are evaluated before _any_ names to the left are bound to those values. As a result of this rule, swapping the values bound to two names can be performed in a single statement.
+在多重赋值中，`=` 右边的**所有**表达式都会先完成求值，然后才会将左边的**任何**名称绑定到这些值上。得益于这条规则，交换两个名称所绑定的值只需要一条语句即可完成。
 
 ```python
 >>> x, y = 3, 4.5
@@ -218,86 +218,86 @@ With multiple assignment, _all_ expressions to the right of `=` are evaluated be
 3
 ```
 
-## Evaluating Nested Expressions
+## 对嵌套表达式求值
 
-The process of evaluating expressions is itself a computational procedure that we can describe as a sequence of steps. For example, in evaluating nested call expressions, the interpreter is following this procedure:
+对表达式求值的过程本身也是一个计算过程，我们可以用一系列步骤来描述它。例如，在对嵌套调用表达式求值时，解释器会遵循以下步骤：
 
-1. Evaluate the operator and operand subexpressions, then
-2. Apply the function that is the value of the operator subexpression to the arguments that are the values of the operand subexpressions.
+1. 对运算符和操作数子表达式求值；
+2. 将运算符子表达式的值（即函数）施加到操作数子表达式的值（即参数）上。
 
-Even this simple procedure illustrates some important points about processes in general. The first step dictates that in order to accomplish the evaluation process for a call expression we must first evaluate other expressions. Thus, the evaluation procedure is _recursive_ in nature; that is, it includes, as one of its steps, the need to invoke the rule itself.
+哪怕是这么简单的过程，也体现出计算过程的一些重要特征。第一步要求我们：为了完成一个调用表达式的求值，必须先对其他表达式求值。因此，这个求值过程本质上是**递归的**（recursive）——也就是说，它在自己的某个步骤中需要再次调用这条规则本身。
 
-For example, evaluating
+例如，对下面的表达式求值：
 
 ```python
 >>> mul(add(2, mul(4, 6)), add(3, 5))
 208
 ```
 
-requires that this evaluation procedure be applied four times. If we draw each expression that we evaluate, we can visualize the hierarchical structure of this process.
+需要应用四次上述求值过程。如果把每次求值的表达式都画出来，就能直观看到这个过程的层次结构。
 
-![](/3ed/img/expression_tree-89d69176d799502b9ab36ad5767d80a8.png)
+![表达式树示例](/3ed/img/expression_tree-89d69176d799502b9ab36ad5767d80a8.png)
 
-This illustration is called an _expression tree_. Each position within the tree is an expression paired with its value.
+这幅图叫做**表达式树**（expression tree）。树上的每个位置都是一个表达式以及它对应的值。
 
-Evaluating the full expression at the top requires first evaluating the subexpressions below it. The bottom expressions are primitive expressions that evaluate to either functions or numbers. Viewing evaluation in terms of this tree, we can imagine that the values of the operands percolate upward, starting from the primitive expressions at the bottom and then combining at higher and higher levels.
+要对最顶部的整个表达式求值，必须先对它下面的子表达式求值。最底部的是基本表达式，它们求值为函数或数。从这棵树的视角来看，我们可以想象操作数的值从底部的基本表达式出发，一层层向上传递，并在越来越高的层级上不断组合。
 
-Next, observe that the repeated application of the first step brings us to the point where we need to evaluate, not call expressions, but primitive expressions such as numerals (e.g., 2) and names (e.g., `add`). We take care of the primitive cases by stipulating that
+接着请注意，重复应用第一步最终会把我们带到这样一种情形：需要求值的不再是调用表达式，而是数字符号（如 2）和名称（如 `add`）这样的基本表达式。我们通过以下规定来处理这些基本情况：
 
-- A numeral evaluates[^evaluates] to the number it names,
-- A (variable) name evaluates to the value bound to that name in the current environment.
+- 一个数字符号（numeral）求值[^evaluates]为它所表示的数；
+- 一个（变量）名称求值为当前环境中与该名称绑定的值。
 
-Notice the important role of an environment in determining the values of the symbols in expressions. In Python, it is meaningless to speak of the value of an expression such as
+请注意环境在确定表达式中符号的值时所起的关键作用。在 Python 中，如果不说明能为名称 `x`（甚至名称 `add`）提供值的环境信息，谈论像下面这样的表达式的值是毫无意义的：
 
 ```python
 >>> add(x, 1)
 ```
 
-without specifying any information about the environment that would provide a value for the name `x` (or even for the name `add`). Environments provide the context in which evaluation takes place, which plays an important role in our understanding of program execution.
+环境为求值提供了上下文，这在我们理解程序执行的过程中扮演着重要角色。
 
-This evaluation procedure does not suffice to evaluate all Python code, only call expressions, numerals, and names. For instance, it does not handle assignment statements. Executing
+上述求值过程并不足以处理所有 Python 代码，它只适用于调用表达式、数字符号和名称。例如，它无法处理赋值语句。执行
 
 ```python
 >>> x = 3
 ```
 
-does not return a value nor apply a function to some arguments, since the purpose of assignment is instead to bind a name to a value. Statements are not evaluated but _executed_; they do not produce a value but instead make some change. Each type of expression or statement has its own evaluation or execution procedure.
+既不会返回值，也不会把函数施加到参数上，因为赋值的目的在于把名称绑定到值。语句不是被求值的，而是被**执行**（execute）的；它们不产生值，而是带来某种改变。每种表达式或语句都有其各自的求值或执行过程。
 
-## Pure and Non-Pure Functions
+## 纯函数与非纯函数
 
-> Video: [Print and None](https://www.youtube.com/watch?v=jNYc5Gdwo3c)
+> 视频：[Print 与 None](https://www.youtube.com/watch?v=jNYc5Gdwo3c)
 
-Throughout this text, we will distinguish between two types of functions.
+在本书中，我们会区分两种类型的函数。
 
-### Pure Functions
+### 纯函数
 
-Pure functions have some input (their arguments) and return some output (the result of applying them), and that’s it. Pure functions may perform computation, but what makes them pure is that they don’t have any other impact on the program or computer besides providing their return value and always return the same value each time they are called on the same arguments.
+**纯函数**（pure function）接收输入（参数），返回输出（施加该函数的结果），仅此而已。纯函数内部可能会进行计算，但让它们成为「纯」函数的关键在于：除了提供返回值之外，它们不会对程序或计算机产生任何其他影响，而且每次用相同的参数调用时，总是返回相同的值。
 
-The built-in function `abs`, which computes and returns the absolute value of its argument, is an example.
+内置函数 `abs` 就是一个例子，它计算并返回其参数的绝对值。
 
 ```python
 >>> abs(-2)
 2
 ```
 
-It can be depicted as a small machine that takes input and produces output.
+它可以画成一台接收输入、产生输出的小机器。
 
-![](/3ed/img/function_abs-71215af3da356daab05fc72bd6177f8c.png)
+![纯函数 abs 示意图](/3ed/img/function_abs-71215af3da356daab05fc72bd6177f8c.png)
 
-### Non-Pure Functions
+### 非纯函数
 
-In addition to returning a value, applying a non-pure function can generate _side effects_, which make some change to the state of the interpreter or computer. A common side effect is to generate output on the screen. The `print` function does this.
+除了返回一个值之外，施加**非纯函数**（non-pure function）还会产生**副作用**（side effect），从而改变解释器或计算机的状态。一种常见的副作用是在屏幕上生成输出。`print` 函数就是如此。
 
 ```python
 >>> print(1, 2, 3)
 1 2 3
 ```
 
-While `print` and `abs` may appear to be similar in these examples, they work in fundamentally different ways. The value that `print` returns is always `None`, a special Python value that represents nothing. The interactive Python interpreter does not automatically print the value `None`. In the case of `print`, the function itself is printing output as a side effect of being called.
+虽然在上面两个例子中 `print` 和 `abs` 看起来很像，但它们的工作方式有本质区别。`print` 的返回值始终是 `None`，这是 Python 中用来表示「什么都没有」的特殊值。交互式 Python 解释器不会自动打印 `None` 这个值。在 `print` 的例子里，屏幕上出现的输出其实是调用该函数时附带产生的副作用。
 
-![](/3ed/img/function_print-5740972bc4f6d5a8baf662f7f3e29850.png)
+![非纯函数 print 示意图](/3ed/img/function_print-5740972bc4f6d5a8baf662f7f3e29850.png)
 
-Assigning the return value to a name shows the difference.
+把返回值赋给名称就能看出它们的区别。
 
 ```python
 >>> x = abs(-3)
@@ -309,9 +309,9 @@ Assigning the return value to a name shows the difference.
 None
 ```
 
-Because `print` does not return its argument, the result of calling print can’t be used in some more complicated expression. For example, while `abs(-3) * 2` is 6 because `abs(-3)` _returns_ 3, `print(-3) * 2` causes an error because `print(-3)` returns `None`, which can’t be multiplied by 2.
+因为 `print` 不返回它的参数，所以调用 `print` 的结果不能再放进更复杂的表达式里继续使用。例如，`abs(-3) * 2` 的结果是 6，因为 `abs(-3)` 返回 3；而 `print(-3) * 2` 会报错，因为 `print(-3)` 返回 `None`，`None` 无法和 2 相乘。
 
-A nested expression of calls to `print` is an interesting case to study. Each call to `print` displays one line, and calling `print` on the return value of a call to `print` displays `None`.
+嵌套调用 `print` 是一个值得研究的有趣例子。每次调用 `print` 都会打印一行，而对 `print` 调用的返回值再次调用 `print`，则会打印 `None`。
 
 ```python
 >>> print(print(1), print(2))
@@ -320,14 +320,14 @@ A nested expression of calls to `print` is an interesting case to study. Each ca
 None None
 ```
 
-If you find this output to be unexpected, draw an expression tree to clarify why evaluating this expression produces this peculiar output.
+如果你觉得这个输出出乎意料，不妨画一棵表达式树，理清为什么对这个表达式求值会产生如此奇特的结果。
 
-Pure functions are restricted in that they cannot have side effects or change behavior over time. Imposing these restrictions yields substantial benefits. First, pure functions can be composed reliably into compound call expressions. We have seen that functions such as `max`, `pow` and `sqrt` can be used effectively in nested expressions.
+纯函数受到了一定限制：它们不能产生副作用，也不能随时间改变行为。施加这些限制能带来实实在在的好处。首先，纯函数可以可靠地组合成复合调用表达式。我们已经看到，像 `max`、`pow` 和 `sqrt` 这样的函数都能很好地用于嵌套表达式中。
 
-Pure functions have other advantages, such as making complex programs easier to understand and more predictable, as well as allowing multiple functions to be applied concurrently.
+纯函数还有其他优势，例如能让复杂的程序更易于理解、更可预测，也允许多个函数并发地施加。
 
-For these reasons, we concentrate heavily on creating and using pure functions in the remainder of this chapter. Non-pure functions will be discussed at length in Chapter 2.
+出于这些原因，本章余下部分将主要聚焦于创建和使用纯函数。非纯函数将在第 2 章中详细讨论。
 
-[^operator]: The [official Python language reference](https://docs.python.org/3/reference/expressions.html#calls) uses different terminology to describe the parts of call expressions. Rather than _operator_, the expression before parentheses is called the _primary_ (or sometimes just the _function_). Rather than _operand_, the expressions within parentheses are called _argument expressions_. This text uses the more classic _operator_ and _operand_ terms because they can help distinguish between expressions (which are code) and values (which are data).
+[^operator]: [Python 官方语言参考](https://docs.python.org/3/reference/expressions.html#calls)使用了一套不同的术语来描述调用表达式的各个部分。括号前的表达式不叫「运算符」（operator），而叫「主表达式」（primary，有时也直接称作 function）；括号内的表达式不叫「操作数」（operand），而叫「参数表达式」（argument expression）。本书沿用更经典的「运算符」和「操作数」这两个术语，因为它们有助于区分表达式（代码）与值（数据）。
 
-[^evaluates]: A pedantic note: when we say that some expression evaluates to a value, we actually mean that the Python interpreter evaluates that expression to that value. It is the interpreter that endows meaning to the programming language by running programs. Since the interpreter is a fixed program that always behaves consistently, it’s natural to talk about what expressions evaluate to what values in the context of Python programs.
+[^evaluates]: 严谨地补充一句：每当我们说某个表达式求值为某个值时，确切的意思其实是 Python 解释器将该表达式求值为那个值。正是解释器通过运行程序赋予了编程语言以意义。由于解释器本身是一个行为始终一致的固定程序，所以在讨论 Python 程序时，直接说「某个表达式求值为某个值」也是很自然的。

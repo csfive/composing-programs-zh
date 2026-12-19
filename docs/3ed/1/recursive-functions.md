@@ -3,13 +3,13 @@ source: https://composingprograms.com/3ed/recursive-functions
 sourceTitle: 1.7 Recursive Functions
 ---
 
-# 1.7 Recursive Functions
+# 1.7 递归函数
 
-> Video: [Recursive Functions](https://www.youtube.com/watch?v=B2_8t2jyvX0)
+> 视频：[Recursive Functions](https://www.youtube.com/watch?v=B2_8t2jyvX0)
 
-A function is called _recursive_ if the body of the function calls the function itself, either directly or indirectly. That is, the process of executing the body of a recursive function may in turn require applying that function again. Recursive functions do not use any special syntax in Python, but they do require some effort to understand and create.
+如果一个函数的函数体直接或间接地调用了它自己，就称这个函数是**递归的**（recursive）。也就是说，在执行递归函数函数体的过程中，可能又需要再次施加这个函数。在 Python 中，递归函数不需要使用任何特殊语法，但理解和编写递归函数确实需要花些功夫。
 
-We’ll begin with an example problem: write a function that sums the digits of a natural number. When designing recursive functions, we look for ways in which a problem can be broken down into simpler problems. In this case, the operators `%` and `//` can be used to separate a number into two parts: its last digit and all but its last digit.
+我们先从一个例题开始：写一个函数，计算自然数的各位数字之和。设计递归函数时，我们要寻找把一个问题拆分成更简单问题的方法。在这里，运算符 `%` 和 `//` 可以把一个数拆成两部分：最后一位数字，以及去掉最后一位后剩下的部分。
 
 ```python
 >>> 18117 % 10
@@ -18,11 +18,11 @@ We’ll begin with an example problem: write a function that sums the digits of 
 1811
 ```
 
-The sum of the digits of 18117 is `1+8+1+1+7 = 18`. Just as we can separate the number, we can separate this sum into the last digit, 7, and the sum of all but the last digit, `1+8+1+1 = 11`. This separation gives us an algorithm: to sum the digits of a number `n`, add its last digit `n % 10` to the sum of the digits of `n // 10`. There’s one special case: if a number has only one digit, then the sum of its digits is itself. This algorithm can be implemented as a recursive function.
+18117 的各位数字之和是 `1+8+1+1+7 = 18`。就像可以拆分这个数一样，我们也能把这个和拆成最后一位数字 7，加上其余各位之和 `1+8+1+1 = 11`。这一拆分直接给出了一个算法：要求数 `n` 的各位数字之和，就把它的最后一位 `n % 10` 加上 `n // 10` 的各位数字之和。这里还有一个特殊情况：如果一个数只有一位数字，那么它的各位数字之和就是它自己。这个算法可以实现为一个递归函数。
 
 ```python
 >>> def sum_digits(n):
-        """Return the sum of the digits of positive integer n."""
+        """返回正整数 n 的各位数字之和。"""
         if n < 10:
             return n
         else:
@@ -30,7 +30,7 @@ The sum of the digits of 18117 is `1+8+1+1+7 = 18`. Just as we can separate the 
             return sum_digits(all_but_last) + last
 ```
 
-This definition of `sum_digits` is both complete and correct, even though the `sum_digits` function is called within its own body. The problem of summing the digits of a number is broken down into two steps: summing all but the last digit, then adding the last digit. Both of these steps are simpler than the original problem. The function is recursive because the first step is the same kind of problem as the original problem. That is, `sum_digits` is exactly the function we need in order to implement `sum_digits`.
+尽管 `sum_digits` 在自己的函数体内调用了自己，但这个定义既完整又正确。求各位数字之和的问题被拆成了两步：先求去掉最后一位后的各位之和，再加上最后一位。这两步都比原问题更简单。这个函数之所以是递归的，是因为第一步和原问题属于同一类问题——也就是说，要实现 `sum_digits`，我们恰恰需要用到 `sum_digits` 自己。
 
 ```python
 >>> sum_digits(9)
@@ -43,7 +43,7 @@ This definition of `sum_digits` is both complete and correct, even though the `s
 126
 ```
 
-We can understand precisely how this recursive function applies successfully using our environment model of computation. No new rules are required.
+利用计算的环境模型，我们无需任何新规则，就能准确理解这个递归函数是如何成功执行的。
 
 ```py tutor
 def sum_digits(n):
@@ -56,33 +56,33 @@ def sum_digits(n):
 sum_digits(738)
 ```
 
-When the `def` statement is executed, the name `sum_digits` is bound to a new function, but the body of that function is not yet executed. Therefore, the circular nature of `sum_digits` is not a problem yet. Then, `sum_digits` is called on 738:
+执行 `def` 语句时，名称 `sum_digits` 会绑定到一个新函数，但这个函数体此时还没有执行。因此，`sum_digits` 的这种循环引用暂时并不是问题。接着，以 738 为参数调用 `sum_digits`：
 
-1. A local frame for `sum_digits` with `n` bound to 738 is created, and the body of `sum_digits` is executed in the environment that starts with that frame.
-2. Since 738 is not less than 10, the assignment statement on line 5 is executed, splitting 738 into 73 and 8.
-3. In the following return statement, `sum_digits` is called on 73, the value of `all_but_last` in the current environment.
-4. Another local frame for `sum_digits` is created, this time with `n` bound to 73. The body of `sum_digits` is again executed in the new environment that starts with this frame.
-5. Since 73 is also not less than 10, 73 is split into 7 and 3 and `sum_digits` is called on 7, the value of `all_but_last` evaluated in this frame.
-6. A third local frame for `sum_digits` is created, with `n` bound to 7.
-7. In the environment starting with this frame, it is true that `n < 10`, and therefore 7 is returned.
-8. In the second local frame, this return value 7 is summed with 3, the value of `last`, to return 10.
-9. In the first local frame, this return value 10 is summed with 8, the value of `last`, to return 18.
+1. 创建一个 `sum_digits` 的局部帧，将 `n` 绑定到 738，并在以该帧开头的环境中执行 `sum_digits` 的函数体。
+2. 由于 738 不小于 10，执行第 5 行的赋值语句，将 738 拆成 73 和 8。
+3. 在随后的返回语句中，以当前环境中 `all_but_last` 的值 73 为参数调用 `sum_digits`。
+4. 再次创建一个 `sum_digits` 的局部帧，这次 `n` 绑定到 73。函数体在以这个新帧开头的新环境中再次执行。
+5. 由于 73 也不小于 10，73 被拆成 7 和 3，并以该帧中求值得到的 `all_but_last` 值 7 为参数调用 `sum_digits`。
+6. 创建第三个 `sum_digits` 的局部帧，其中 `n` 绑定到 7。
+7. 在以该帧开头的环境中，`n < 10` 为真，因此返回 7。
+8. 回到第二个局部帧，将返回值 7 与 `last` 的值 3 相加，返回 10。
+9. 回到第一个局部帧，将返回值 10 与 `last` 的值 8 相加，返回 18。
 
-This recursive function applies correctly, despite its circular character, because it is applied twice, but with a different argument each time. Moreover, the second application was a simpler instance of the digit summing problem than the first. Generate the environment diagram for the call `sum_digits(18117)` to see that each successive call to `sum_digits` takes a smaller argument than the last, until eventually a single-digit input is reached.
+这个递归函数虽然具有循环特征，却能够正确执行，是因为每次施加时传入的参数都不同；而且，后续每次调用面对的都是比上一次更简单的求和实例。你可以试着画出 `sum_digits(18117)` 的环境图，观察每次连续调用 `sum_digits` 时传入的参数是如何越来越小，直到最后变成一位数的。
 
-This example also illustrates how functions with simple bodies can evolve complex computational processes by using recursion.
+这个例子也说明了，函数体很简单的函数如何借助递归演化出复杂的计算过程。
 
-## The Anatomy of Recursive Functions
+## 递归函数的解剖
 
-> Video: [Recursion in Environment Diagrams](https://www.youtube.com/watch?v=8G7a8ANMwzQ)
+> 视频：[Recursion in Environment Diagrams](https://www.youtube.com/watch?v=8G7a8ANMwzQ)
 
-A common pattern can be found in the body of many recursive functions. The body begins with a _base case_, a conditional statement that defines the behavior of the function for the inputs that are simplest to process. In the case of `sum_digits`, the base case is any single-digit argument, and we simply return that argument. Some recursive functions will have multiple base cases.
+许多递归函数的函数体中都有一个共同的模式。函数体通常以一个**基本情形**（base case）开头——这是一个条件语句，定义了函数在最容易处理的输入上的行为。在 `sum_digits` 中，基本情形就是任意一位数参数，我们只需直接返回它即可。有些递归函数还会有多个基本情形。
 
-The base cases are then followed by one or more _recursive calls_. Recursive calls always have a certain character: they simplify the original problem. Recursive functions express computation by simplifying problems incrementally. For example, summing the digits of 7 is simpler than summing the digits of 73, which in turn is simpler than summing the digits of 738. For each subsequent call, there is less work left to be done.
+基本情形之后，通常会跟着一次或多次**递归调用**（recursive call）。递归调用总有一个共同的特点：它们会简化原问题。递归函数正是通过逐步简化问题来表达计算的。比如，求 7 的各位数字之和比求 73 的更简单，而求 73 的又比求 738 的更简单。随着每次后续调用推进，剩下的工作越来越少。
 
-Recursive functions often solve problems in a different way than the iterative approaches that we have used previously. Consider a function `fact` to compute `n` factorial, where for example `fact(4)` computes $4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$.
+递归函数解决问题的方式，往往与我们之前用过的迭代方法不同。来看计算 `n` 的阶乘的函数 `fact`，比如 `fact(4)` 计算的是 $4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$。
 
-A natural implementation using a `while` statement accumulates the total by multiplying together each positive integer up to `n`.
+用 `while` 语句来实现的话，很自然的做法是从 1 到 `n` 把每个正整数逐一乘进累积结果里。
 
 ```python
 >>> def fact_iter(n):
@@ -95,7 +95,7 @@ A natural implementation using a `while` statement accumulates the total by mult
 24
 ```
 
-On the other hand, a recursive implementation of factorial can express `fact(n)` in terms of `fact(n-1)`, a simpler problem. The base case of the recursion is the simplest form of the problem: `fact(1)` is 1.
+另一方面，阶乘的递归实现可以用更简单的问题 `fact(n-1)` 来表达 `fact(n)`。递归的基本情形就是问题的最简形式：`fact(1)` 等于 1。
 
 ```py tutor
 def fact(n):
@@ -107,11 +107,11 @@ def fact(n):
 fact(4)
 ```
 
-These two factorial functions differ conceptually. The iterative function constructs the result from the base case of 1 to the final total by successively multiplying in each term. The recursive function, on the other hand, constructs the result directly from the final term, `n`, and the result of the simpler problem, `fact(n-1)`.
+这两个阶乘函数在概念上截然不同。迭代函数从基本情形 1 出发，依次乘入每一项，最终构造出结果；而递归函数则是直接用最后一项 `n` 和更简单问题 `fact(n-1)` 的结果来构造结果。
 
-As the recursion “unwinds” through successive applications of the _fact_ function to simpler and simpler problem instances, the result is eventually built starting from the base case. The recursion ends by passing the argument 1 to `fact`; the result of each call depends on the next until the base case is reached.
+随着递归通过不断把 `fact` 施加于更简单的问题实例而逐步「展开」，结果最终会从基本情形开始一步步构建出来。当参数 1 传给 `fact` 时，递归结束；在抵达基本情形之前，每一次调用的结果都依赖于下一次调用。
 
-The correctness of this recursive function is easy to verify from the standard definition of the mathematical function for factorial:
+对照阶乘的标准数学定义，这个递归函数的正确性很容易验证：
 
 $$
 \begin{aligned}
@@ -121,23 +121,23 @@ n!     &= n \cdot (n-1)!
 \end{aligned}
 $$
 
-While we can unwind the recursion using our model of computation, it is often clearer to think about recursive calls as functional abstractions. That is, we should not care about how `fact(n-1)` is implemented in the body of `fact`; we should simply trust that it computes the factorial of `n-1`. Treating a recursive call as a functional abstraction has been called a _recursive leap of faith_. We define a function in terms of itself, but simply trust that the simpler cases will work correctly when verifying the correctness of the function. In this example, we trust that `fact(n-1)` will correctly compute `(n-1)!`; we must only check that `n!` is computed correctly if this assumption holds. In this way, verifying the correctness of a recursive function is a form of proof by induction.
+虽然我们可以用计算模型把递归一步步展开，但把递归调用当作函数抽象来思考往往更清晰。也就是说，在阅读 `fact` 的函数体时，我们不必纠结 `fact(n-1)` 内部是怎么实现的，只需相信它能正确算出 `n-1` 的阶乘即可。这种把递归调用当作函数抽象的做法，被称为**递归的信仰之跃**（recursive leap of faith）。我们用函数自身来定义它，而在验证正确性时，只需先信任更简单的情形能正常工作。在这个例子里，我们相信 `fact(n-1)` 会正确计算出 `(n-1)!`，然后只需要检查：在这个假设成立的前提下，`n!` 是否也被正确计算了出来。从这个角度看，验证递归函数的正确性其实就是一种数学归纳法。
 
-The functions _fact_iter_ and _fact_ also differ because the former must introduce two additional names, `total` and `k`, that are not required in the recursive implementation. In general, iterative functions must maintain some local state that changes throughout the course of computation. At any point in the iteration, that state characterizes the result of completed work and the amount of work remaining. For example, when `k` is 3 and total is 2, there are still two terms remaining to be processed, 3 and 4. On the other hand, _fact_ is characterized by its single argument `n`. The state of the computation is entirely contained within the structure of the environment, which has return values that take the role of `total`, and binds `n` to different values in different frames rather than explicitly tracking `k`.
+`fact_iter` 和 `fact` 还有一个区别：前者必须额外引入两个名称 `total` 和 `k`，而递归实现并不需要它们。一般来说，迭代函数必须维护一些在计算过程中不断变化的局部状态。在迭代的任意时刻，这些状态刻画了已经完成的工作结果，以及还剩下多少工作要做。例如，当 `k` 为 3、`total` 为 2 时，还有 3 和 4 两项等待处理。而 `fact` 只由单个参数 `n` 刻画；整个计算状态完全蕴含在环境的结构之中：返回值承担了 `total` 的角色，不同的帧把 `n` 绑定到不同的值，而不必显式维护一个 `k`。
 
-Recursive functions leverage the rules of evaluating call expressions to bind names to values, often avoiding the nuisance of correctly assigning local names during iteration. For this reason, recursive functions can be easier to define correctly. However, learning to recognize the computational processes evolved by recursive functions certainly requires practice.
+递归函数利用了调用表达式的求值规则来把名称绑定到值，常常避免了迭代过程中小心维护局部名称赋值的麻烦。因此，递归函数有时更容易写对。不过，要学会看清递归函数演化出的计算过程，确实需要一番练习。
 
-## Mutual Recursion
+## 互递归
 
-> Video: [Mutual Recursion](https://www.youtube.com/watch?v=IhY2cNaFktw)
+> 视频：[Mutual Recursion](https://www.youtube.com/watch?v=IhY2cNaFktw)
 
-When a recursive procedure is divided among two functions that call each other, the functions are said to be _mutually recursive_. As an example, consider the following definition of even and odd for non-negative integers:
+当一个递归过程分散在两个相互调用的函数中时，这两个函数就称为**互递归的**（mutually recursive）。来看一个关于非负整数奇偶性的定义：
 
-- a number is even if it is one more than an odd number
-- a number is odd if it is one more than an even number
-- 0 is even
+- 如果一个数比某个奇数大 1，它就是偶数
+- 如果一个数比某个偶数大 1，它就是奇数
+- 0 是偶数
 
-Using this definition, we can implement mutually recursive functions to determine whether a number is even or odd:
+利用这个定义，我们可以实现一对互递归函数来判断一个数是偶数还是奇数：
 
 ```py tutor cumulative=false
 def is_even(n):
@@ -155,7 +155,7 @@ def is_odd(n):
 result = is_even(4)
 ```
 
-Mutually recursive functions can be turned into a single recursive function by breaking the abstraction boundary between the two functions. In this example, the body of `is_odd` can be incorporated into that of `is_even`, making sure to replace `n` with `n-1` in the body of `is_odd` to reflect the argument passed into it:
+只要打破两个函数之间的抽象边界，互递归函数也可以改写成一个单一的递归函数。在这个例子里，我们可以把 `is_odd` 的函数体直接合并进 `is_even`，只需注意把 `is_odd` 函数体里的 `n` 替换成 `n-1`，以对应传入的参数：
 
 ```python
 >>> def is_even(n):
@@ -168,17 +168,17 @@ Mutually recursive functions can be turned into a single recursive function by b
                 return is_even((n-1)-1)
 ```
 
-As such, mutual recursion is no more mysterious or powerful than simple recursion, and it provides a mechanism for maintaining abstraction within a complicated recursive program.
+可见，互递归并不比普通递归更神秘，也没有更强的计算能力；它只是提供了一种在复杂递归程序中维持抽象边界的机制。
 
-## Printing in Recursive Functions
+## 递归函数中的打印
 
-> Video: [Order of Recursive Calls](https://www.youtube.com/watch?v=VYYkJ1OLXBw)
+> 视频：[Order of Recursive Calls](https://www.youtube.com/watch?v=VYYkJ1OLXBw)
 
-The computational process evolved by a recursive function can often be visualized using calls to `print`. As an example, we will implement a function `cascade` that prints all prefixes of a number from largest to smallest to largest.
+借助 `print` 调用，我们往往能直观地看到递归函数演化出的计算过程。作为示例，我们来实现一个 `cascade` 函数，它按「从大到小、再从小到大」的顺序打印一个数的所有前缀。
 
 ```python
 >>> def cascade(n):
-        """Print a cascade of prefixes of n."""
+        """打印 n 的前缀级联。"""
         if n < 10:
             print(n)
         else:
@@ -196,29 +196,29 @@ The computational process evolved by a recursive function can often be visualize
 2013
 ```
 
-In this recursive function, the base case is a single-digit number, which is printed. Otherwise, a recursive call is placed between two calls to `print`.
+在这个递归函数中，基本情形是个位数，直接打印它；否则就在两次 `print` 调用之间放一次递归调用。
 
-> Video: [Example: Inverse Cascade](https://www.youtube.com/watch?v=uK3KrG8qxPg)
+> 视频：[Example: Inverse Cascade](https://www.youtube.com/watch?v=uK3KrG8qxPg)
 
-It is not a rigid requirement that base cases be expressed before recursive calls. In fact, this function can be expressed more compactly by observing that `print(n)` is repeated in both clauses of the conditional statement, and therefore can precede it.
+并没有硬性规定说基本情形必须写在递归调用前面。事实上，注意到 `print(n)` 在条件语句的两个分支里都重复出现了，我们可以把它提到前面，从而把函数写得更紧凑：
 
 ```python
 >>> def cascade(n):
-        """Print a cascade of prefixes of n."""
+        """打印 n 的前缀级联。"""
         print(n)
         if n >= 10:
             cascade(n//10)
             print(n)
 ```
 
-As another example of mutual recursion, consider a two-player game in which there are `n` initial pebbles on a table. The players take turns, removing either one or two pebbles from the table, and the player who removes the final pebble wins. Suppose that Alice and Bob play this game, each using a simple strategy:
+再来看一个互递归的例子。考虑一个双人游戏：桌上最初有 `n` 颗石子，两位玩家轮流取石子，每次取一颗或两颗，取走最后一颗石子的人获胜。假设 Alice 和 Bob 玩这个游戏，各自采用一个简单的策略：
 
-- Alice always removes a single pebble
-- Bob removes two pebbles if an even number of pebbles is on the table, and one otherwise
+- Alice 每次总是取一颗石子
+- 如果桌上剩偶数颗石子，Bob 取两颗；否则取一颗
 
-Given `n` initial pebbles and Alice starting, who wins the game?
+已知初始有 `n` 颗石子，并且由 Alice 先手，谁会赢？
 
-A natural decomposition of this problem is to encapsulate each strategy in its own function. This allows us to modify one strategy without affecting the other, maintaining the abstraction barrier between the two. In order to incorporate the turn-by-turn nature of the game, these two functions call each other at the end of each turn.
+这个问题很自然的一种拆分方式，是把每位玩家的策略封装进各自的函数里。这样一来，修改一方的策略不会影响另一方，维持了二者之间的抽象边界。为了体现游戏轮流进行的特性，这两个函数会在各自回合结束时调用对方。
 
 ```python
 >>> def play_alice(n):
@@ -239,13 +239,13 @@ A natural decomposition of this problem is to encapsulate each strategy in its o
 Bob wins!
 ```
 
-In `play_bob`, we see that multiple recursive calls may appear in the body of a function. However, in this example, each call to `play_bob` calls `play_alice` at most once. In the next section, we consider what happens when a single function call makes multiple direct recursive calls.
+在 `play_bob` 中可以看到，函数体里可以出现多条递归调用。不过在这个例子里，每次调用 `play_bob` 最多只会调用 `play_alice` 一次。在下一小节中，我们将看看单次函数调用里发出多次直接递归调用时会发生什么。
 
-## Tree Recursion
+## 树形递归
 
-> Video: [Tree Recursion](https://www.youtube.com/watch?v=ls0GsJyLVLw)
+> 视频：[Tree Recursion](https://www.youtube.com/watch?v=ls0GsJyLVLw)
 
-Another common pattern of computation is called tree recursion, in which a function calls itself more than once. As an example, consider computing the sequence of Fibonacci numbers, in which each number is the sum of the preceding two.
+另一种常见的计算模式叫做**树形递归**（tree recursion），指的是一个函数会调用自己不止一次。举例来说，考虑计算斐波那契数列，其中每个数都是前两个数之和。
 
 ```py tutor cumulative=false
 def fib(n):
@@ -259,15 +259,15 @@ def fib(n):
 result = fib(6)
 ```
 
-This recursive definition is tremendously appealing relative to our previous attempts: it exactly mirrors the familiar definition of Fibonacci numbers. A function with multiple recursive calls is said to be _tree recursive_ because each call branches into multiple smaller calls, each of which branches into yet smaller calls, just as the branches of a tree become smaller but more numerous as they extend from the trunk.
+与我们之前的实现相比，这个递归定义非常吸引人：它完全照搬了大家熟悉的斐波那契数列定义。包含多次递归调用的函数称为**树形递归的**（tree recursive），因为每一次调用都会分叉出多个规模更小的调用，每一个小调用又会继续分叉出更小的调用，就像树枝从树干向外伸展时，变得越来越细、越来越多一样。
 
-We were already able to define a function to compute Fibonacci numbers without tree recursion. In fact, our previous attempts were more efficient, a topic discussed in [Section 2.9](/3ed/efficiency). Next, we consider a problem for which the tree recursive solution is substantially simpler than any iterative alternative.
+我们之前其实已经能不用树形递归来定义计算斐波那契数的函数了。事实上，之前的实现效率更高，这个话题将在[2.9 节](/3ed/efficiency)讨论。接下来，我们来看一个更适合树形递归的问题——它的树形递归解法比任何迭代解法都要简单得多。
 
-## Example: Partitions
+## 示例：整数划分
 
-> Video: [Tree Recursion (Part 2)](https://www.youtube.com/watch?v=DvgT4dnSMVM)
+> 视频：[Tree Recursion (Part 2)](https://www.youtube.com/watch?v=DvgT4dnSMVM)
 
-The number of partitions of a positive integer `n`, using parts up to size `m`, is the number of ways in which `n` can be expressed as the sum of positive integer parts up to `m` in increasing order. For example, the number of partitions of 6 using parts up to 4 is 9.
+正整数 `n` 使用不超过 `m` 的正整数进行的划分数，指的是将 `n` 表示为若干个不超过 `m` 的正整数之和（按递增顺序排列）的方法总数。例如，用不超过 4 的数划分 6，一共有 9 种方法：
 
 1. `6 = 2 + 4`
 2. `6 = 1 + 1 + 4`
@@ -279,26 +279,26 @@ The number of partitions of a positive integer `n`, using parts up to size `m`, 
 8. `6 = 1 + 1 + 1 + 1 + 2`
 9. `6 = 1 + 1 + 1 + 1 + 1 + 1`
 
-We will define a function `count_partitions(n, m)` that returns the number of different partitions of `n` using parts up to `m`. This function has a simple solution as a tree-recursive function, based on the following observation:
+我们要定义一个函数 `count_partitions(n, m)`，返回用不超过 `m` 的数划分 `n` 的不同方法数。基于下面这条观察，这个函数有一个非常简洁的树形递归解法：
 
-The number of ways to partition `n` using integers up to `m` equals
+用不超过 `m` 的整数划分 `n` 的方法数，等于下面两项之和：
 
-1. the number of ways to partition `n-m` using integers up to `m`, and
-2. the number of ways to partition `n` using integers up to `m-1`.
+1. 用不超过 `m` 的整数划分 `n-m` 的方法数，以及
+2. 用不超过 `m-1` 的整数划分 `n` 的方法数。
 
-To see why this is true, observe that all the ways of partitioning `n` can be divided into two groups: those that include at least one `m` and those that do not. Moreover, each partition in the first group is a partition of `n-m`, followed by `m` added at the end. In the example above, the first two partitions contain 4, and the rest do not.
+想明白这一点并不难：所有划分 `n` 的方式都可以分成两组——至少包含一个 `m` 的划分，以及不包含 `m` 的划分。而且，第一组里的每一种划分，都对应于把 `n-m` 划分好之后，再在末尾添上一个 `m`。在上面的例子中，前两种划分包含 4，其余的都不包含。
 
-Therefore, we can recursively reduce the problem of partitioning `n` using integers up to `m` into two simpler problems: (1) partition a smaller number `n-m`, and (2) partition with smaller components up to `m-1`.
+因此，我们可以把「用不超过 `m` 的整数划分 `n`」这个问题，递归地归约为两个更简单的问题：(1) 划分一个更小的数 `n-m`，以及 (2) 用更小的部分（不超过 `m-1`）来划分。
 
-To complete the implementation, we need to specify the following base cases:
+为了完成实现，还需要指定以下基本情形：
 
-1. There is one way to partition 0: include no parts.
-2. There are 0 ways to partition a negative `n`.
-3. There are 0 ways to partition any `n` greater than 0 using parts of size 0 or less.
+1. 划分 0 有 1 种方法：不包含任何部分。
+2. 划分负数 `n` 有 0 种方法。
+3. 用不超过 0 的部分划分任何大于 0 的 `n`，有 0 种方法。
 
 ```python
 >>> def count_partitions(n, m):
-        """Count the ways to partition n using parts up to m."""
+        """计算使用不超过 m 的正整数来划分 n 的方法数。"""
         if n == 0:
             return 1
         elif n < 0:
@@ -320,6 +320,6 @@ To complete the implementation, we need to specify the following base cases:
 627
 ```
 
-We can think of a tree-recursive function as exploring different possibilities. In this case, we explore the possibility that we use a part of size `m` and the possibility that we do not. The first and second recursive calls correspond to these possibilities.
+我们可以把树形递归函数看作是在探索不同的可能性。在这个问题里，我们探索了「使用一个大小为 `m` 的部分」和「不使用它」这两种可能，两次递归调用恰好分别对应这两种可能性。
 
-Implementing this function without recursion would be substantially more involved. Interested readers are encouraged to try.
+如果不用递归来实现这个函数，代码会复杂得多。感兴趣的读者不妨自己试一试。

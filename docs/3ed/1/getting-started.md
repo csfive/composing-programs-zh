@@ -3,85 +3,85 @@ source: https://composingprograms.com/3ed/getting-started
 sourceTitle: 1.1 Getting Started
 ---
 
-# 1.1 Getting Started
+# 1.1 入门
 
-Computer science is a broad academic discipline. The areas of globally distributed systems, theory, robotics, graphics, security, computer architecture, and dozens of emerging sub-fields all expand with new techniques and discoveries every year. The rapid progress of computer science has left few aspects of human life unaffected, and advances in artificial intelligence are increasing the rate of change. Commerce, communication, science, art, leisure, and politics have all become computational domains.
+计算机科学是一门覆盖面极广的学科。全球分布式系统、计算理论、机器人学、图形学、安全、计算机体系结构，以及数十个新兴子领域，每年都在涌现新的技术与发现。计算机科学的飞速发展几乎影响了人类生活的方方面面，而人工智能的进步正在进一步加快这种变化。商业、通信、科学、艺术、娱乐与政治，如今都已成为计算发挥作用的领域。
 
-The vast impact of computer science is due in large part to an elegant and powerful set of fundamental ideas: all computing begins with representing information, specifying problem-solving logic to process it, and creating abstractions that manage the complexity of that logic. A programming language, which is one of humanity’s most clever and flexible inventions, is the medium by which these ideas are expressed. Understanding how computer programs are written and organized, as well as how computers run programs to carry out computational processes, provides the background needed to create new programs and expand the impact of computer science even further.
+计算机科学之所以能产生如此深远的影响，很大程度上归功于一组优雅而强大的基本思想：一切计算都始于表示信息、描述处理信息的问题求解逻辑，以及构建抽象来管理这些逻辑的复杂度。编程语言是人类最巧妙、最灵活的发明之一，正是用来表达这些思想的媒介。理解计算机程序如何编写与组织，以及计算机如何运行程序来执行计算过程，能为你打下必要的基础，帮助你创作出新的程序，进一步拓展计算机科学的影响力。
 
-These fundamental ideas have long been taught using the classic textbook _Structure and Interpretation of Computer Programs_ ([SICP](https://mitpress.mit.edu/sicp)) by Harold Abelson and Gerald Jay Sussman with Julie Sussman, first published in 1984. This text borrows heavily from that textbook, which the original authors have kindly licensed for adaptation and reuse.
+长期以来，这些基本思想一直通过经典教材《计算机程序的构造和解释》（Structure and Interpretation of Computer Programs，简称 [SICP](https://mitpress.mit.edu/sicp)）来教授。该书由 Harold Abelson、Gerald Jay Sussman 和 Julie Sussman 合著，首版于 1984 年。本书大量借鉴了这本教材，感谢原作者慷慨授权改编与复用。
 
-This third edition of Composing Programs focuses on how to use artificial intelligence (AI) tools to write, extend, and understand computer programs. It requires no human skill at all to tell AI to write programs that have already been fully and precisely described. However, creating novel and useful programs requires someone to invent and describe them, which currently often requires the same thorough understanding of representation, logic, abstraction, and programming languages that are needed to write programs from scratch. Creating programs can be vastly more efficient now, since AI can generate or edit a large program based on only a short description, but the human expertise required to envisage a program’s design, describe it accurately, and improve upon the output of AI tools remains central to the process of creating programs. The right time to learn about effectively using AI to develop programs is just after developing that core understanding, which is why the topic comes at the end of this book.
+《Composing Programs》第三版重点关注如何使用人工智能（AI）工具来编写、扩展和理解计算机程序。如果一个程序已经得到了完整而精确的描述，让 AI 把它写出来根本不需要多少人类技巧。然而，创造新颖而有用的程序，需要有人构思并描述它们；而在目前，这往往仍离不开从零编写程序时所需的那些扎实理解——关于表示、逻辑、抽象和编程语言的理解。如今编写程序的效率确实可以大幅提高，因为 AI 只需要一段简短的描述就能生成或修改大型程序；但构思程序设计、准确描述需求以及改进 AI 工具输出的人类专业能力，依然是创作程序的核心所在。学习如何高效利用 AI 开发程序的最佳时机，恰好是在建立起这些核心理解之后，这也是本书把这一主题放在最后的原因。
 
-## Programming in Python
+## 使用 Python 编程
 
-> > A language isn’t something you learn so much as something you join.
+> > 一门语言与其说是用来学的，不如说是用来融入的。
 >
 > [Arika Okrent](https://arikaokrent.com/)
 
-In this text, we will work primarily with the [Python](https://docs.python.org/3/) language.
+在本书中，我们主要使用 [Python](https://docs.python.org/3/) 语言。
 
-Python is a widely used programming language that has recruited enthusiasts from many professions: web programmers, game engineers, scientists, academics, and even designers of new programming languages. When you learn Python, you join a million-person-strong community of developers. Developer communities are tremendously important institutions: members help each other solve problems, share their projects and experiences, and collectively develop software and tools. Dedicated members often achieve celebrity and widespread esteem for their contributions.
+Python 是一门应用广泛的编程语言，吸引了各行各业的爱好者：Web 程序员、游戏工程师、科学家、学者，甚至还包括新编程语言的设计者。学习 Python，意味着你加入了一个拥有数百万开发者的庞大社区。开发者社区是非常重要的组织：成员们互相帮助解决问题、分享项目与经验，并共同开发软件和工具。长期投入的成员往往会凭借自己的贡献赢得声誉和广泛尊重。
 
-The Python language itself is the product of a [large volunteer community](https://www.python.org/psf/members/) that prides itself on the [diversity](https://python.org/community/diversity/) of its contributors. The language was conceived and first implemented by [Guido van Rossum](https://en.wikipedia.org/wiki/Guido_van_Rossum) in the late 1980’s. The first chapter of his [Python 3 Tutorial](https://docs.python.org/3/tutorial/appetite.html) explains why Python is so popular, among the many languages available today.
+Python 语言本身是一个[庞大的志愿者社区](https://www.python.org/psf/members/)的成果，这个社区以贡献者的[多样性](https://python.org/community/diversity/)为荣。Python 由 [Guido van Rossum](https://en.wikipedia.org/wiki/Guido_van_Rossum) 于 20 世纪 80 年代末构思并首次实现。他在 [Python 3 官方教程](https://docs.python.org/3/tutorial/appetite.html)的第一章中，解释了为什么在众多语言中 Python 如此受欢迎。
 
-Python excels as an instructional language because, throughout its history, Python’s developers have emphasized the human interpretability of Python code, reinforced by the [Zen of Python](https://www.python.org/dev/peps/pep-0020/) guiding principles of beauty, simplicity, and readability. Python is particularly appropriate for this text because its broad set of features support a variety of different programming styles, which we will explore.
+Python 非常适合用作教学语言，因为在它的整个发展历程中，开发者一直强调代码对人类的可读性与可理解性，这一点也体现在 [Python 之禅](https://www.python.org/dev/peps/pep-0020/)所倡导的优美、简洁与易读的原则上。Python 尤其契合本书，因为它丰富的特性支持多种不同的编程风格，我们将在后续章节中逐一探索。
 
-The best way to get started programming in Python is to interact with the interpreter directly. This section describes how to install Python 3 and the Visual Studio Code editor, then initiate an interactive session with the interpreter and start programming. All of this software is free and used regularly by millions of programmers.
+开始学习 Python 编程的最佳方式，是直接与解释器交互。本节将介绍如何安装 Python 3 和 Visual Studio Code 编辑器，然后启动与解释器的交互式会话并开始编程。这些软件全部免费，并且每天都在被数百万程序员使用。
 
-## Installing Python 3
+## 安装 Python 3
 
-Install Python using the official installer for your operating system. Always choose a version of Python labeled **stable** that begins with a 3, such as 3.14.7. The larger the version number, the better.
+请使用适用于你操作系统的官方安装程序来安装 Python。务必选择标记为 **stable**（稳定版）且版本号以 3 开头的版本，例如 3.14.7。版本号越新越好。
 
-**Windows.** Download the _Windows installer (64-bit)_ from the [Windows downloads page](https://www.python.org/downloads/windows/) and run it. On the first screen of the installer, check the box labeled **Add python.exe to PATH** before clicking _Install Now_.
+**Windows**。从 [Windows 下载页面](https://www.python.org/downloads/windows/)下载 Windows installer (64-bit) 并运行。在安装程序的首个界面上，先勾选 **Add python.exe to PATH**，再点击「Install Now」。
 
-**Mac.** Download the _macOS 64-bit universal2 installer_ from the [macOS downloads page](https://www.python.org/downloads/macos/), open the downloaded `.pkg` file, and follow the instructions of the installer.
+**Mac**。从 [macOS 下载页面](https://www.python.org/downloads/macos/)下载 macOS 64-bit universal2 installer，打开下载的 `.pkg` 文件，按照安装程序的提示完成安装。
 
-## Installing and Configuring Visual Studio Code
+## 安装并配置 Visual Studio Code
 
-Editors are applications used to write and edit programs. Visual Studio Code, commonly called VS Code, is the most popular editor globally.
+编辑器是用来编写和修改程序的应用程序。Visual Studio Code（通常简称为 VS Code）是目前全球最受欢迎的编辑器。
 
-Install Visual Studio Code using the official installer for your operating system, which is available from the [Visual Studio Code download page](https://code.visualstudio.com/download).
+请从 [Visual Studio Code 下载页面](https://code.visualstudio.com/download)获取适用于你操作系统的官方安装程序并完成安装。
 
-**Windows.** Download the _Windows x64 User Installer_ and run it.
+**Windows**。下载 Windows x64 User Installer 并运行。
 
-**Mac.** Download the _Mac Universal_ archive, open the downloaded file, and drag the _Visual Studio Code_ application into your _Applications_ folder.
+**Mac**。下载 Mac Universal 压缩包，打开下载的文件，将 Visual Studio Code 应用程序拖入「应用程序」（Applications）文件夹。
 
-When you first open VS Code and are asked to log in to use GitHub Copilot AI features or anything else, you can just close the login window. There’s no need to log in to VS Code.
+首次打开 VS Code 时，如果它提示你登录以使用 GitHub Copilot AI 功能或其他服务，直接关闭登录窗口即可。使用 VS Code 并不需要登录。
 
-There are two more important steps once VS Code is installed and open. If you open any of the companion assignments to this edition of the textbook, such as a lab or homework or project from [cs61a.org](http://cs61a.org), then these steps should happen automatically. If instead you just want to write your own programs, then follow these two steps:
+安装并打开 VS Code 后，还有两个重要步骤。如果你打开的是本书第三版的配套作业，例如 [cs61a.org](http://cs61a.org) 上的实验（lab）、课后作业（homework）或项目（project），那么这两个步骤通常会自动完成。如果你只是想自己编写程序，请按以下两步操作：
 
-1. Add support for Python by clicking the _Extensions_ icon ![Extensions icon](/3ed/img/vscode_extension-6e48208a51b452571a78165ec368c39a.png) in the left sidebar, searching for `python`, and installing the extension called [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) published by Microsoft. It should be the top option and have a description that starts with, “Python language support.”
-2. Turn off GitHub Copilot by searching for `copilot` and clicking on the pre-installed “GitHub Copilot Chat” extension. Near the top of the page that opens describing the extension, click “Disable AI Features” and then close the extension page.
+1. 添加 Python 支持：点击左侧边栏的「Extensions」（扩展）图标 ![扩展图标](/3ed/img/vscode_extension-6e48208a51b452571a78165ec368c39a.png)，搜索 `python`，安装由 Microsoft 发布的 [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) 扩展。它通常位于搜索结果第一位，简介以「Python language support.」开头。
+2. 关闭 GitHub Copilot：搜索 `copilot`，点击预装的「GitHub Copilot Chat」扩展。在打开的扩展介绍页面顶部附近，点击「Disable AI Features」，然后关闭该页面。
 
-## Interactive Sessions
+## 交互式会话
 
-In an interactive Python session, you type some Python _code_ after the _prompt_, `>>>`. The Python _interpreter_ reads and executes what you type, carrying out your various commands.
+在 Python 的交互式会话（interactive session）中，你在**提示符**（prompt）`>>>` 后面输入 Python **代码**（code）。Python **解释器**（interpreter）会读取并执行你输入的内容，完成你发出的各种指令。
 
-To start an interactive session within VS Code, first select `New Terminal` from the `Terminal` menu, then start the Python interpreter by typing either `py` (Windows) or `python3` (Mac/Linux).
+要在 VS Code 中启动交互式会话，先从 `Terminal` 菜单中选择 `New Terminal`，然后输入 `py`（Windows）或 `python3`（Mac/Linux）启动 Python 解释器。
 
-If you see the Python prompt, `>>>`, then you have successfully started an interactive session. Try typing `2 + 2` and pressing enter (Windows) or return (Mac/Linux). You should see the answer 4.
+如果看到了 Python 提示符 `>>>`，说明你已经成功启动了交互式会话。试着输入 `2 + 2`，然后按回车键（Windows 为 Enter，Mac/Linux 为 Return），你应该会看到结果 4。
 
 ```python
 >>> 2 + 2
 4
 ```
 
-Within VS Code, the terminal running the Python interpreter should look something like this:
+在 VS Code 中，运行 Python 解释器的终端看起来大致如下图所示：
 
-![](/3ed/img/vscode_terminal-98f51557563a5065d45757cb3a2f9df1.png)
+![VS Code 中运行 Python 解释器的终端](/3ed/img/vscode_terminal-98f51557563a5065d45757cb3a2f9df1.png)
 
-**Tip.** Up and down arrows cycle through the history of Python code you’ve written.
+**提示**。按上下方向键可以浏览你之前输入过的 Python 代码历史记录。
 
-## Errors
+## 错误
 
-Python awaits your commands. You are encouraged to experiment with the language. In the rest of this chapter, type in the expressions you read about and change them around to see what happens. However, be prepared for errors. While programming languages are powerful tools, they are also extremely rigid. Even the smallest spelling and formatting changes will cause unexpected output and errors.
+Python 随时等待着你的指令。我们鼓励你多动手尝试这门语言。在本章剩下的内容里，不妨把读到的表达式都亲手敲一遍，改一改再看看会发生什么。不过，也要做好遇到错误的准备。编程语言虽然是强大的工具，却也非常严格。哪怕是最微小的拼写或格式差异，都可能引发意料之外的输出和错误。
 
-Learning to interpret errors and diagnose the cause of unexpected errors is called _debugging_. Some guiding principles of debugging are:
+学习如何解读错误信息并诊断意外错误的成因，叫做**调试**（debugging）。调试有一些值得遵循的指导原则：
 
-1. **Test incrementally**: Every well-written program is composed of small, modular components that can be tried individually. Instead of starting with a long and complicated expression, first try evaluating its parts to make sure you get the result you expect. This approach will help you identify problems early and gain confidence in your components.
-2. **Isolate errors**: An error in the output of a statement can typically be attributed to a particular place in the code. When trying to diagnose a problem, trace the error to the smallest fragment of code you can before trying to correct it.
-3. **Check your assumptions**: Interpreters do carry out your instructions to the letter --- no more and no less. Their output is unexpected when the behavior of some code does not match what the programmer believes (or assumes) that behavior to be. Know your assumptions, then focus your debugging effort on verifying that your assumptions actually hold.
-4. **Consult others**: You are not alone! If you don’t understand an error message, ask a friend, instructor, search engine, or AI tool. A lot of valuable programming knowledge is shared in the process of discussing programs.
+1. **增量测试**：每一个写得好的程序都由小而模块化的组件构成，这些组件可以单独测试。不要一上来就尝试一个又长又复杂的表达式，而是先对它的各个部分分别求值，确认结果符合预期。这样做能帮助你尽早发现问题，并对各个组件建立信心。
+2. **定位隔离错误**：一条语句输出的错误通常可以归因于代码中的某个特定位置。诊断问题时，在动手修改之前，先尽可能把错误缩小到最小的一段代码片段。
+3. **检查你的假设**：解释器确实会一字不差地执行你的指令——不多也不少。当输出不符合预期时，是因为代码的实际行为与程序员以为（或假设）的行为不一致。先弄清楚自己的假设，再把调试精力集中在验证这些假设是否真的成立上。
+4. **向他人求助**：你不是一个人在面对问题！如果看不懂某条错误信息，可以问朋友、老师、搜索引擎或 AI 工具。许多宝贵的编程知识正是在讨论程序的过程中传递开的。
 
-Incremental testing, modular design, precise assumptions, and discussion are themes that persist throughout this text. Hopefully, they will also persist throughout your computer science career.
+增量测试、模块化设计、严谨的假设与交流讨论，是贯穿本书始终的主题。希望它们也会伴随你的整个计算机科学之旅。
