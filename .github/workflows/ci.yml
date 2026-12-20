@@ -15,4 +15,4 @@ jobs:
   build:
     uses: csfive/workflows/.github/workflows/ci-bun.yml@main
     with:
-      scripts: typecheck lint format:check test build
+      scripts: typecheck lint format:check check:translation test build

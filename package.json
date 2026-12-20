@@ -32,7 +32,6 @@
     "@codemirror/legacy-modes": "^6.5.5",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.3",
-    "biwascheme": "^0.8.3",
-    "codemirror": "^6.0.2"
+    "biwascheme": "^0.8.3"
   }
 }

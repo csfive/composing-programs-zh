@@ -22,6 +22,7 @@ bun run dev          # 预览，http://localhost:5173
 bun run typecheck    # 类型检查
 bun run lint         # 代码检查
 bun run format:check # 格式检查（bun run format 可自动格式化）
+bun run check:translation # 译文规范与术语检查
 bun run test         # 单元测试
 ```
 
@@ -41,4 +42,4 @@ bun run test         # 单元测试
 ## Pull Request
 
 - 在描述里关联对应 issue（如 `Closes #123`）。
-- CI 会跑 typecheck / lint / format / test / build，全部通过后再合并。
+- CI 会跑 typecheck / lint / format / check:translation / test / build，全部通过后再合并。
