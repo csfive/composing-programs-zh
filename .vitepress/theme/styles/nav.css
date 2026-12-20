@@ -1,0 +1,268 @@
+/* Continuous left & right 1440px outer frame rails (coss.com / kero.sh style) */
+@media (min-width: 1489px) {
+  .Layout::before,
+  .Layout::after {
+    content: '';
+    position: fixed;
+    top: var(--vp-nav-height);
+    bottom: 0;
+    width: 1px;
+    background-color: var(--vp-c-divider);
+    pointer-events: none;
+    z-index: 25;
+  }
+
+  .Layout::before {
+    left: calc(50% - var(--vp-layout-max-width) / 2);
+  }
+
+  .Layout::after {
+    right: calc(50% - var(--vp-layout-max-width) / 2);
+  }
+}
+
+/* Clean single-row navbar: brand + links left, search + icons right */
+.Layout .VPNavBar {
+  background-color: var(--vp-nav-bg-color);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--vp-c-divider);
+  z-index: 36;
+}
+
+.Layout .VPNavBar .divider,
+.Layout .VPNavBar .divider-line {
+  display: none;
+}
+
+.Layout .VPNavBarTitle.has-sidebar .title {
+  border-bottom-color: transparent;
+}
+
+.Layout .VPNavBar .menu + .translations::before,
+.Layout .VPNavBar .menu + .appearance::before,
+.Layout .VPNavBar .menu + .social-links::before,
+.Layout .VPNavBar .translations + .appearance::before,
+.Layout .VPNavBar .appearance + .social-links::before {
+  display: none;
+}
+
+.Layout .VPNavBar .appearance,
+.Layout .VPNavBar .social-links,
+.Layout .VPNavScreen .VPNavScreenAppearance,
+.Layout .VPNavScreen .VPNavScreenSocialLinks {
+  display: none;
+}
+
+:root:not([data-edition='3ed']) .VPNavScreenMenuLink[href='/'],
+:root[data-edition='3ed'] .VPNavScreenMenuLink[href='/3ed/'] {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.cp-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cp-nav-sep {
+  display: none;
+}
+
+.cp-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.cp-nav-btn svg {
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.cp-nav-btn:hover {
+  color: var(--vp-c-brand-1);
+  background-color: color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent);
+}
+
+.cp-nav-btn:hover svg {
+  opacity: 1;
+}
+
+.cp-nav-github {
+  padding: 0 9px;
+  gap: 6px;
+}
+
+.cp-nav-stars {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--vp-c-text-2);
+  transition: color 0.15s ease;
+}
+
+.cp-nav-btn:hover .cp-nav-stars {
+  color: var(--vp-c-brand-1);
+}
+
+.cp-nav-theme {
+  width: 32px;
+  padding: 0;
+}
+
+.cp-nav-theme svg {
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 639px) {
+  .cp-nav-github {
+    width: 32px;
+    padding: 0;
+  }
+
+  .cp-nav-stars {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .Layout .VPNavBar .content-body {
+    column-gap: 4px;
+  }
+}
+
+@media (min-width: 768px) {
+  .cp-nav-sep {
+    display: block;
+    width: 1px;
+    height: 20px;
+    margin: 0 6px;
+    background-color: var(--vp-c-divider);
+  }
+}
+
+@media (min-width: 960px) {
+  .Layout .VPNavBar .wrapper,
+  .Layout .VPNavBar.has-sidebar .wrapper {
+    position: relative;
+    max-width: var(--vp-layout-max-width);
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .Layout .VPNavBar .container,
+  .Layout .VPNavBar.has-sidebar .container {
+    position: relative;
+    max-width: var(--vp-layout-max-width);
+    margin: 0 auto;
+    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .Layout .VPNavBar .title,
+  .Layout .VPNavBar.has-sidebar .title {
+    position: static;
+    width: auto;
+    padding: 0;
+    height: var(--vp-nav-height);
+    background: transparent;
+  }
+
+  .Layout .VPNavBarTitle .title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .Layout .VPNavBarTitle .logo {
+    height: 26px;
+    width: 26px;
+  }
+
+  .Layout .VPNavBar .content,
+  .Layout .VPNavBar.has-sidebar .content {
+    position: static;
+    padding: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .Layout .VPNavBar .content-body,
+  .Layout .VPNavBar:not(.home.top) .content-body {
+    background-color: transparent;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .Layout .VPNavBar .menu {
+    order: 1;
+    margin-right: 4px;
+  }
+
+  .Layout .VPNavBarMenu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .Layout .VPNavBarMenu .VPNavBarMenuLink {
+    height: 32px;
+    line-height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--vp-c-text-2);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .Layout .VPNavBarMenu .VPNavBarMenuLink:hover {
+    color: var(--vp-c-brand-1);
+    background-color: color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent);
+  }
+
+  .Layout .VPNavBarMenu .VPNavBarMenuLink.active {
+    color: var(--vp-c-brand-1);
+    background-color: var(--vp-c-brand-soft);
+  }
+
+  .Layout .VPNavBar .VPNavBarSearch {
+    order: 2;
+    flex-grow: 0;
+    padding-left: 0;
+    margin: 0 4px 0 8px;
+  }
+
+  .Layout .VPNavBar .cp-nav-actions {
+    order: 3;
+  }
+
+  .Layout .VPNavBar .extra {
+    order: 4;
+  }
+}
+
+@media (min-width: 1489px) {
+  .Layout .VPNavBar .container,
+  .Layout .VPNavBar.has-sidebar .container {
+    box-sizing: border-box;
+    border-left: 1px solid var(--vp-c-divider);
+    border-right: 1px solid var(--vp-c-divider);
+  }
+}
