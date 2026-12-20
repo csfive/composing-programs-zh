@@ -239,9 +239,9 @@ function sidebar3ed(): DefaultTheme.SidebarItem[] {
     {
       text: '第一章：函数',
       items: [
-        { text: '1.1 开始', link: '/3ed/getting-started' },
+        { text: '1.1 入门', link: '/3ed/getting-started' },
         { text: '1.2 编程要素', link: '/3ed/elements-of-programming' },
-        { text: '1.3 定义新的函数', link: '/3ed/defining-new-functions' },
+        { text: '1.3 定义新函数', link: '/3ed/defining-new-functions' },
         { text: '1.4 设计函数', link: '/3ed/designing-functions' },
         { text: '1.5 控制', link: '/3ed/control' },
         { text: '1.6 高阶函数', link: '/3ed/higher-order-functions' },

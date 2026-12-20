@@ -10,9 +10,9 @@ sourceTitle: Introduction
 
 - [前言](/3ed/)
 - 第一章：函数
-  - [1.1 开始](/3ed/getting-started)
+  - [1.1 入门](/3ed/getting-started)
   - [1.2 编程要素](/3ed/elements-of-programming)
-  - [1.3 定义新的函数](/3ed/defining-new-functions)
+  - [1.3 定义新函数](/3ed/defining-new-functions)
   - [1.4 设计函数](/3ed/designing-functions)
   - [1.5 控制](/3ed/control)
   - [1.6 高阶函数](/3ed/higher-order-functions)
@@ -48,7 +48,7 @@ sourceTitle: Introduction
 
 本书包含由 [Online Python Tutor](https://pythontutor.com/) 生成的交互式**环境图**（environment diagram）。
 
-本作品采用 [知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/) 发布。
+本作品采用[知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/)发布。
 
 这部在线教材衍生自 Harold Abelson、Gerald Jay Sussman 和 Julie Sussman 所著的《计算机程序的构造和解释》（Structure and Interpretation of Computer Programs，第 2 版）。《Composing Programs》最初于 2011 年依据当时 MIT Press 授予 SICP 的 CC BY-NC-SA 3.0 Unported 许可编写（SICP 后来在 2016 年重新以 CC BY-SA 4.0 许可发布）。根据原 3.0 许可第 4(b) 条的规定，本改编作品已升级至 CC BY-NC-SA 4.0，但仍保留非商业性使用限制。
 

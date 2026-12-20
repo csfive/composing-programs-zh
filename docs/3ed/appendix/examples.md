@@ -5,7 +5,7 @@ sourceTitle: 'Appendix: Examples'
 
 # 附录：示例
 
-以下是本书的配套代码。每个 Python 文件都可以单独下载并运行；它们的 docstring 中包含文档测试（例如 `python3 -m doctest -v link.py`）。
+以下是本书的配套代码。每个 Python 文件都可以单独下载并运行；它们的文档字符串中包含文档测试（例如 `python3 -m doctest -v link.py`）。
 
 ## Hog Two Ways
 
@@ -17,7 +17,7 @@ sourceTitle: 'Appendix: Examples'
 
 源码：[link.py](https://composingprograms.com/3ed/examples/link.py)
 
-如果要将链表显示为箱子指针图，可以把它的 repr 或 str 输出粘贴到[绘图工具](https://composingprograms.com/3ed/draw)中。
+如果要将链表显示为盒与指针图，可以把它的 `repr` 或 `str` 输出粘贴到[绘图工具](https://composingprograms.com/3ed/draw)中。
 
 ```python
 from __future__ import annotations
@@ -71,7 +71,7 @@ def format_link(s: Link):
 
 源码：[tree.py](https://composingprograms.com/3ed/examples/tree.py)
 
-[绘图工具](https://composingprograms.com/3ed/draw)可以根据树的 repr 或 str 输出画出对应的树图。
+[绘图工具](https://composingprograms.com/3ed/draw)可以根据树的 `repr` 或 `str` 输出画出对应的树图。
 
 ```python
 from __future__ import annotations

@@ -7,7 +7,7 @@ sourceTitle: 2.6 Implementing Classes and Objects
 
 在使用面向对象编程范式（object-oriented programming paradigm）时，我们借助对象隐喻（object metaphor）来指导程序的组织方式。关于如何表示和操作数据的大部分逻辑，都写在类声明中。在本节中，我们将看到，类和对象本身也可以仅用函数和字典来表示。用这种方式实现一个对象系统，是为了说明使用对象隐喻并不需要特殊的编程语言。即使在没有内置对象系统的编程语言中，程序同样可以采用面向对象的方式来编写。
 
-为了实现对象，我们将放弃点记法（dot notation）——它确实需要内置的语言支持——转而创建在行为上与内置类和实例非常相似的字典。模仿 Python 的内置对象系统，我们将在实例、类和基类（base class）之间发送消息。在我们的实现中，消息是字符串而不是属性名，而属性本身则存储在字典中。
+为了实现对象，我们将舍弃点记法（dot notation，这确实需要语言的内置支持），转而创建在行为上与内置类和实例非常相似的字典。模仿 Python 的内置对象系统，我们将在实例、类和基类（base class）之间发送消息。在我们的实现中，消息是字符串而不是属性名，而属性本身则存储在字典中。
 
 我们的实现并不打算复刻 Python 类型系统的每一个细节，而是旨在抓住支持面向对象编程的核心功能。
 
@@ -104,7 +104,7 @@ sourceTitle: 2.6 Implementing Classes and Objects
         return cls
 ```
 
-与实例不同，类的 `get` 函数在找不到属性时不会查询它自己的类，而是查询它的 `base_class`。类不需要进行方法绑定。
+与实例不同，类的 `get` 函数在找不到属性时不会查询它自己的类，而是查询它的 `base_class`。类不需要方法绑定。
 
 **初始化**（initialization）。`make_class` 中的 `new` 函数会调用 `init_instance`，后者先创建一个新实例，再调用名为 `__init__` 的方法。
 
@@ -118,9 +118,9 @@ sourceTitle: 2.6 Implementing Classes and Objects
         return instance
 ```
 
-这最后一个函数完成了我们的对象系统。如今我们有了实例，它在 `set` 时把属性保存在本地，在 `get` 时如果本地没有，就会回退到所属的类中查找。实例在类中找到某个名称后，会把自身绑定到函数值上以创建方法。最后，类可以创建 `new` 实例，并在实例创建后立即应用它们的 `__init__` 构造函数。
+这最后一个函数完成了我们的对象系统。如今我们有了实例：在执行 `set` 时，它会把属性保存在局部属性字典中；在执行 `get` 时，如果局部没有找到，就会回退到所属的类中查找。实例在类中找到某个名称后，会把自身绑定到函数值上以创建方法。最后，类可以创建新实例，并在实例创建后立即调用其 `__init__` 构造函数。
 
-在这个对象系统中，用户唯一应该调用的函数是 `make_class`。其他所有功能都通过消息传递（message passing）来实现。同样，Python 的对象系统通过 `class` 语句调用，其余所有功能都通过点表达式（dot expression）和类调用来实现。
+在这个对象系统中，用户唯一应该调用的函数是 `make_class`。其他所有功能都通过消息传递（message passing）来实现。同样，Python 的对象系统通过 `class` 语句启用，其余所有功能则通过点表达式（dot expression）和调用类来实现。
 
 ## 使用实现的对象
 
@@ -185,7 +185,7 @@ sourceTitle: 2.6 Implementing Classes and Objects
 0.02
 ```
 
-**继承**（inheritance）。我们可以通过重载一部分类属性来创建子类 `CheckingAccount`。在这里，我们修改 `withdraw` 方法以收取手续费，并降低利率。
+**继承**（inheritance）。我们可以通过重写一部分类属性来创建子类 `CheckingAccount`。在这里，我们修改 `withdraw` 方法以收取手续费，并降低利率。
 
 ```python
 >>> def make_checking_account_class():
@@ -205,7 +205,7 @@ sourceTitle: 2.6 Implementing Classes and Objects
 >>> spock_acct = CheckingAccount['new']('Spock')
 ```
 
-存款的行为和构造函数的行为都完全一样。取款时会按特化后的 `withdraw` 方法收取 1 美元手续费，而 `interest` 则取 `CheckingAccount` 中更低的新值。
+存款和构造函数的行为都与之前完全一样。取款时会通过子类专门定义的 `withdraw` 方法收取 1 美元手续费，而 `interest` 则取 `CheckingAccount` 中更低的新值。
 
 ```python
 >>> spock_acct['get']('interest')
