@@ -1,11 +1,13 @@
 import { fileURLToPath } from 'node:url'
 import footnotePlugin from 'markdown-it-footnote'
 import { defineConfig, type DefaultTheme } from 'vitepress'
+import { imageDimensionsPlugin } from './markdown/image-dimensions'
 import { pytutorFencePlugin } from './markdown/pytutor-fence'
 import { schemeFencePlugin } from './markdown/scheme-fence'
 import { videoEmbedPlugin } from './markdown/video-embed'
 
 const HOST = 'https://composingprograms.csfive.org'
+const PUBLIC_DIR = fileURLToPath(new URL('../docs/public', import.meta.url))
 
 export default defineConfig({
   title: 'CS Five',
@@ -93,6 +95,7 @@ export default defineConfig({
     },
     config(md) {
       md.use(footnotePlugin)
+      imageDimensionsPlugin(md, PUBLIC_DIR)
       pytutorFencePlugin(md)
       schemeFencePlugin(md)
       videoEmbedPlugin(md)

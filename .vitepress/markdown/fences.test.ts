@@ -1,6 +1,8 @@
+import { fileURLToPath } from 'node:url'
 import footnotePlugin from 'markdown-it-footnote'
 import { createMarkdownRenderer } from 'vitepress'
 import { describe, expect, it } from 'bun:test'
+import { imageDimensionsPlugin, readLocalImageDimensions } from './image-dimensions'
 import {
   buildPythonTutorUrl,
   buildPythonTutorViewUrl,
@@ -187,5 +189,31 @@ describe('videoEmbedPlugin', () => {
     const normalQuoteHtml = md.render('> 一门语言与其说是用来学的，不如说是用来融入的。\n')
     expect(normalQuoteHtml).toContain('<blockquote>')
     expect(normalQuoteHtml).not.toContain('VideoEmbed')
+  })
+})
+
+describe('imageDimensionsPlugin', () => {
+  const publicDir = fileURLToPath(new URL('../../docs/public', import.meta.url))
+
+  it('reads intrinsic dimensions from local PNG and SVG assets', () => {
+    expect(readLocalImageDimensions('/img/fib.png', publicDir)).toEqual({
+      width: 773,
+      height: 423,
+    })
+    expect(
+      readLocalImageDimensions('/3ed/img/77605507bb76b3d77497f09be992e175.svg', publicDir),
+    ).not.toBeNull()
+    expect(readLocalImageDimensions('https://example.com/a.png', publicDir)).toBeNull()
+    expect(readLocalImageDimensions('/img/../secret.png', publicDir)).toBeNull()
+  })
+
+  it('injects width, height, and decoding="async" onto local markdown images', async () => {
+    const md = await createMarkdownRenderer('./docs')
+    imageDimensionsPlugin(md, publicDir)
+
+    const html = md.render('![fib](/img/fib.png)\n')
+    expect(html).toContain('width="773"')
+    expect(html).toContain('height="423"')
+    expect(html).toContain('decoding="async"')
   })
 })

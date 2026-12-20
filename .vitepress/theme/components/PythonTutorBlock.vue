@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import '../pytutor.css'
 import { buildPythonTutorUrl, buildPythonTutorViewUrl } from '../../markdown/pytutor-fence'
 import type {
   PyToken,

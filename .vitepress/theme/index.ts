@@ -1,19 +1,18 @@
 import { useData, useRoute, type Theme } from 'vitepress'
 import giscusTalk from 'vitepress-plugin-comment-with-giscus'
 import DefaultTheme from 'vitepress/theme-without-fonts'
-import { h, nextTick, watch } from 'vue'
+import { defineAsyncComponent, h, nextTick, watch } from 'vue'
 import '@fontsource-variable/jetbrains-mono'
 import './fonts/misans/fonts.css'
 import './fonts/alimama-fangyuanti/result.css'
 import './styles.css'
-import './scheme.css'
-import './pytutor.css'
 import FootnotePopover from './components/FootnotePopover.vue'
 import NavActions from './components/NavActions.vue'
-import PythonTutorBlock from './components/PythonTutorBlock.vue'
-import SchemeRunBlock from './components/SchemeRunBlock.vue'
 import SourceLink from './components/SourceLink.vue'
 import VideoEmbed from './components/VideoEmbed.vue'
+
+const PythonTutorBlock = defineAsyncComponent(() => import('./components/PythonTutorBlock.vue'))
+const SchemeRunBlock = defineAsyncComponent(() => import('./components/SchemeRunBlock.vue'))
 
 const GISCUS_HOST = 'https://composingprograms.csfive.org'
 
