@@ -1,7 +1,7 @@
 import { useData, useRoute, type Theme } from 'vitepress'
 import giscusTalk from 'vitepress-plugin-comment-with-giscus'
 import DefaultTheme from 'vitepress/theme-without-fonts'
-import { h, watch } from 'vue'
+import { h, nextTick, watch } from 'vue'
 import '@fontsource-variable/jetbrains-mono'
 import './fonts/misans/fonts.css'
 import './fonts/alimama-fangyuanti/result.css'
@@ -14,6 +14,20 @@ import PythonTutorBlock from './components/PythonTutorBlock.vue'
 import SchemeRunBlock from './components/SchemeRunBlock.vue'
 import SourceLink from './components/SourceLink.vue'
 import VideoEmbed from './components/VideoEmbed.vue'
+
+const GISCUS_HOST = 'https://composingprograms.csfive.org'
+
+function is3edPath(path: string): boolean {
+  return /^\/3ed(\/|$)/.test(path)
+}
+
+function getGiscusThemes(ed3: boolean) {
+  const prefix = ed3 ? 'giscus-3ed' : 'giscus'
+  return {
+    lightTheme: `${GISCUS_HOST}/${prefix}-light.css`,
+    darkTheme: `${GISCUS_HOST}/${prefix}-dark.css`,
+  }
+}
 
 const theme: Theme = {
   extends: DefaultTheme,
@@ -31,39 +45,59 @@ const theme: Theme = {
     ctx.app.component('VideoEmbed', VideoEmbed)
   },
   setup() {
-    const { frontmatter } = useData()
+    const { frontmatter, isDark } = useData()
     const route = useRoute()
+
+    const giscusConfig = {
+      repo: 'csfive/composing-programs-zh' as const,
+      repoId: 'R_kgDOI7ryQw',
+      category: 'Announcements',
+      categoryId: 'DIC_kwDOI7ryQ84CWSPL',
+      mapping: 'title' as const,
+      strict: '1' as const,
+      ...getGiscusThemes(is3edPath(route.path)),
+    }
+
+    const syncGiscusTheme = () => {
+      if (typeof document === 'undefined') return
+      const ed3 = is3edPath(route.path)
+      const themes = getGiscusThemes(ed3)
+      giscusConfig.lightTheme = themes.lightTheme
+      giscusConfig.darkTheme = themes.darkTheme
+      const activeTheme = isDark.value ? themes.darkTheme : themes.lightTheme
+      const widget = document.getElementById('comment')
+      if (widget && widget.getAttribute('theme') !== activeTheme) {
+        widget.setAttribute('theme', activeTheme)
+      }
+    }
 
     if (typeof document !== 'undefined') {
       watch(
         () => route.path,
         (path) => {
-          if (/^\/3ed(\/|$)/.test(path)) {
+          const ed3 = is3edPath(path)
+          if (ed3) {
             document.documentElement.dataset.edition = '3ed'
           } else {
             delete document.documentElement.dataset.edition
           }
+          syncGiscusTheme()
         },
         { immediate: true },
       )
     }
 
-    giscusTalk(
-      {
-        repo: 'csfive/composing-programs-zh',
-        repoId: 'R_kgDOI7ryQw',
-        category: 'Announcements',
-        categoryId: 'DIC_kwDOI7ryQ84CWSPL',
-        mapping: 'title',
-        strict: '1',
-        lightTheme: 'https://composingprograms.csfive.org/giscus-light.css',
-        darkTheme: 'https://composingprograms.csfive.org/giscus-dark.css',
-      },
-      {
-        frontmatter,
-        route,
-      },
-    )
+    giscusTalk(giscusConfig, { frontmatter, route })
+
+    if (typeof document !== 'undefined') {
+      // Override giscusTalk's static light/dark closure after dark-mode toggles on 3ed pages
+      watch([isDark, () => route.path], () => {
+        void nextTick(() => {
+          syncGiscusTheme()
+          requestAnimationFrame(syncGiscusTheme)
+        })
+      })
+    }
   },
 }
 

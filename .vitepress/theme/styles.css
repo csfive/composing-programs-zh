@@ -168,8 +168,16 @@
 }
 
 .Layout .VPNavBar .appearance,
-.Layout .VPNavBar .social-links {
+.Layout .VPNavBar .social-links,
+.Layout .VPNavScreen .VPNavScreenAppearance,
+.Layout .VPNavScreen .VPNavScreenSocialLinks {
   display: none;
+}
+
+:root:not([data-edition='3ed']) .VPNavScreenMenuLink[href='/'],
+:root[data-edition='3ed'] .VPNavScreenMenuLink[href='/3ed/'] {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
 }
 
 .cp-nav-actions {
