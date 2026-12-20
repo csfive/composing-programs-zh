@@ -1,3 +1,7 @@
+<script setup>
+import ContributorsImage from '../.vitepress/theme/components/ContributorsImage.vue'
+</script>
+
 # Composing Programs
 
 这是一个翻译项目，原书为 UCB CS61A 的配套教材 [Composing Programs](https://www.composingprograms.com/)，也是计算机经典 [SICP](https://book.douban.com/subject/1148282/) 的 Python 版本。
@@ -13,6 +17,4 @@
 
 ## 贡献者列表
 
-<a href="https://github.com/csfive/composing-programs-zh/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=csfive/composing-programs-zh" alt="贡献者列表" loading="lazy" decoding="async" />
-</a>
+<ContributorsImage />
