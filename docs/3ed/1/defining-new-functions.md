@@ -87,7 +87,7 @@ from math import pi
 tau = 2 * pi
 ```
 
-这张**环境图**（environment diagram）展示了当前环境中的绑定，以及各个名称所绑定的值。本书中的环境图都是交互式的：你可以单步执行上方的小程序，观察下方环境状态的变化。你也可以点击右上角的「在 Python Tutor 打开」链接，把示例载入由 [Philip Guo](https://www.pgbovine.net/) 创建的工具 [Online Python Tutor](https://composingprograms.com/tutor.html) 中。我们鼓励你自己构造一些例子，仔细研究它们生成的环境图。
+这张**环境图**（environment diagram）展示了当前环境中的绑定，以及各个名称所绑定的值。本书中的环境图都是交互式的：你可以单步执行上方的小程序，观察下方环境状态的变化。你也可以点击右上角的「Python Tutor ↗」链接，把示例载入由 [Philip Guo](https://www.pgbovine.net/) 创建的工具 [Online Python Tutor](https://composingprograms.com/tutor.html) 中。我们鼓励你自己构造一些例子，仔细研究它们生成的环境图。
 
 函数也会出现在环境图中。`import` 语句会把名称绑定到内置函数上；`def` 语句会把名称绑定到该定义创建的用户定义函数上。导入 `mul` 并定义 `square` 之后的最终环境如下所示：
 
