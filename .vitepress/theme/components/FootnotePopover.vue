@@ -282,7 +282,7 @@ onUnmounted(() => {
         <div class="cp-fn-popover__head">
           <span class="cp-fn-popover__label">{{ noteLabel }}</span>
           <a class="cp-fn-popover__jump" :href="targetHref" @click.prevent="jumpToFooter">
-            文末原注 ↓
+            文末 ↓
           </a>
         </div>
         <!-- eslint-disable-next-line vue/no-v-html -->

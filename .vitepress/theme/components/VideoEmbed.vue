@@ -51,23 +51,19 @@ function toggle() {
             <path d="M4 10 8 6l4 4" />
           </svg>
         </span>
-        <span class="cp-video-embed__tag">视频</span>
         <span class="cp-video-embed__title">{{ title }}</span>
       </span>
 
-      <span class="cp-video-embed__actions">
-        <span class="cp-video-embed__toggle">{{ expanded ? '收起' : '展开播放' }}</span>
-        <a
-          class="cp-video-embed__ext"
-          :href="url"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="在 YouTube 中打开"
-          @click.stop
-        >
-          YouTube ↗
-        </a>
-      </span>
+      <a
+        class="cp-video-embed__ext"
+        :href="url"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="在 YouTube 中打开"
+        @click.stop
+      >
+        YouTube ↗
+      </a>
     </div>
 
     <div v-if="expanded" class="cp-video-embed__stage">
@@ -150,21 +146,6 @@ function toggle() {
   color: #fff;
 }
 
-.cp-video-embed__tag {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 5px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-2);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1;
-}
-
 .cp-video-embed__title {
   color: var(--vp-c-text-1);
   font-size: 13.5px;
@@ -175,26 +156,9 @@ function toggle() {
   white-space: nowrap;
 }
 
-.cp-video-embed__actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+.cp-video-embed__ext {
   flex-shrink: 0;
   font-size: 12px;
-}
-
-.cp-video-embed__toggle {
-  color: var(--vp-c-text-2);
-  font-weight: 500;
-  white-space: nowrap;
-  transition: color 0.15s ease;
-}
-
-.cp-video-embed__bar:hover .cp-video-embed__toggle {
-  color: var(--vp-c-brand-1);
-}
-
-.cp-video-embed__ext {
   color: var(--vp-c-text-3);
   text-decoration: none;
   font-weight: 500;
@@ -225,10 +189,6 @@ function toggle() {
 @media (max-width: 640px) {
   .cp-video-embed__title {
     white-space: normal;
-  }
-
-  .cp-video-embed__toggle {
-    display: none;
   }
 }
 </style>

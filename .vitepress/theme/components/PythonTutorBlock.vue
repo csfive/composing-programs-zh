@@ -122,7 +122,7 @@ const exceptionDisplayMessage = computed(() => {
 
 const stepPillText = computed(() => {
   if (totalSteps.value > 0) {
-    return `第 ${stepIndex.value + 1} / ${totalSteps.value} 步`
+    return `${stepIndex.value + 1} / ${totalSteps.value}`
   }
   return tracesLoaded.value ? '无静态轨迹' : '加载中…'
 })
@@ -591,7 +591,7 @@ onUnmounted(() => {
         <span v-if="!cumulative" class="pytutor-mode-tag">仅活跃帧</span>
       </div>
       <a class="pytutor-block__open" :href="viewUrl" target="_blank" rel="noreferrer">
-        在 Python Tutor 打开 ↗
+        Python Tutor ↗
       </a>
     </div>
 
@@ -732,7 +732,7 @@ onUnmounted(() => {
       </div>
 
       <div ref="diagramScrollEl" class="pytutor-diagram">
-        <div v-if="!tracesLoaded" class="pytutor-diagram__empty">正在加载环境图…</div>
+        <div v-if="!tracesLoaded" class="pytutor-diagram__empty">加载中…</div>
         <div v-else-if="visibleState" ref="stageEl" class="pytutor-diagram__stage">
           <svg class="pytutor-arrows" aria-hidden="true">
             <path

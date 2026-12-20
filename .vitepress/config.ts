@@ -24,6 +24,11 @@ export default defineConfig({
     ['link', { rel: 'icon', href: '/logo.svg' }],
     [
       'script',
+      {},
+      "if (/^\\/3ed(\\/|$)/.test(location.pathname)) document.documentElement.dataset.edition = '3ed';",
+    ],
+    [
+      'script',
       {
         defer: '',
         src: 'https://a.mancuoj.me/script.js',
