@@ -248,6 +248,7 @@ function sidebarClassic(): DefaultTheme.SidebarItem[] {
         { text: '4.8 并行计算', link: '/4/8' },
       ],
     },
+    { text: '术语表', link: '/glossary' },
   ]
 }
 
@@ -295,6 +296,7 @@ function sidebar3ed(): DefaultTheme.SidebarItem[] {
         { text: 'Gleam 函数与控制', link: '/3ed/gleam-functions-and-control' },
         { text: 'Gleam 数据类型', link: '/3ed/gleam-lists-and-data' },
         { text: '示例', link: '/3ed/examples' },
+        { text: '术语表', link: '/glossary' },
       ],
     },
   ]

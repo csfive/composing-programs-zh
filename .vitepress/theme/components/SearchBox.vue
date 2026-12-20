@@ -9,8 +9,10 @@ interface SearchEntry {
   id: string
   title: string
   breadcrumb?: string
-  edition?: '3ed' | 'classic'
+  edition?: '3ed' | 'classic' | 'glossary'
 }
+
+type SearchScope = 'all' | 'current'
 
 const { localeIndex, theme } = useData()
 const route = useRoute()
@@ -21,10 +23,18 @@ const modKey = ref<'⌘' | 'Ctrl'>('Ctrl')
 const inputRef = ref<HTMLInputElement | null>(null)
 const listRef = ref<HTMLElement | null>(null)
 const query = ref('')
+const scope = ref<SearchScope>('all')
 const selectedIndex = ref(0)
 const isLoadingIndex = ref(false)
 const searchIndex = shallowRef<MiniSearch | null>(null)
 const indexData = shallowRef(localSearchIndex)
+
+const currentEdition = computed<'3ed' | 'classic'>(() => {
+  const norm = normalizePath(route.path)
+  return norm === '/3ed' || norm.startsWith('/3ed/') ? '3ed' : 'classic'
+})
+
+const currentEditionLabel = computed(() => (currentEdition.value === '3ed' ? '仅 3ed' : '仅经典版'))
 
 if (import.meta.hot) {
   import.meta.hot.accept('@localSearchIndex', (mod) => {
@@ -131,27 +141,40 @@ async function ensureIndex() {
   }
 }
 
+function classifyEdition(normPath: string): '3ed' | 'classic' | 'glossary' {
+  if (normPath === '/3ed' || normPath.startsWith('/3ed/')) return '3ed'
+  if (normPath === '/glossary') return 'glossary'
+  return 'classic'
+}
+
 const entries = computed<SearchEntry[]>(() => {
   const q = query.value.trim()
   if (!q) return sidebarQuickLinks.value
   if (!searchIndex.value) return []
 
-  return searchIndex.value
+  const activeEdition = currentEdition.value
+  const scored = searchIndex.value
     .search(q)
-    .slice(0, 16)
     .map((hit) => {
       const id = String(hit.id)
       const norm = normalizePath(id)
-      const titles = Array.isArray(hit.titles)
-        ? (hit.titles as string[]).map(decodeHtmlEntities)
-        : []
-      return {
-        id,
-        title: decodeHtmlEntities(String(hit.title || '')),
-        breadcrumb: titles.length ? titles.join(' › ') : undefined,
-        edition: norm === '/3ed' || norm.startsWith('/3ed/') ? '3ed' : 'classic',
-      }
+      const edition = classifyEdition(norm)
+      const boost = edition === activeEdition ? 1.35 : edition === 'glossary' ? 1.1 : 1
+      return { hit, id, edition, rankScore: hit.score * boost }
     })
+    .filter((item) => scope.value === 'all' || item.edition === activeEdition)
+    .sort((a, b) => b.rankScore - a.rankScore)
+    .slice(0, 16)
+
+  return scored.map(({ hit, id, edition }) => {
+    const titles = Array.isArray(hit.titles) ? (hit.titles as string[]).map(decodeHtmlEntities) : []
+    return {
+      id,
+      title: decodeHtmlEntities(String(hit.title || '')),
+      breadcrumb: titles.length ? titles.join(' › ') : undefined,
+      edition,
+    }
+  })
 })
 
 watch(entries, (next) => {
@@ -356,6 +379,27 @@ onBeforeUnmount(() => {
             </div>
 
             <div ref="listRef" class="cp-search-list">
+              <div v-if="query.trim()" class="cp-search-toolbar">
+                <span class="cp-search-section-title">搜索结果</span>
+                <div class="cp-search-scope" role="group" aria-label="搜索范围">
+                  <button
+                    type="button"
+                    class="cp-search-scope-btn"
+                    :class="{ 'is-active': scope === 'all' }"
+                    @click="scope = 'all'"
+                  >
+                    全部
+                  </button>
+                  <button
+                    type="button"
+                    class="cp-search-scope-btn"
+                    :class="{ 'is-active': scope === 'current' }"
+                    @click="scope = 'current'"
+                  >
+                    {{ currentEditionLabel }}
+                  </button>
+                </div>
+              </div>
               <div v-if="isLoadingIndex" class="cp-search-empty">加载搜索索引…</div>
               <div v-else-if="!entries.length" class="cp-search-empty">没有找到相关内容</div>
               <div v-else class="cp-search-items">
@@ -395,7 +439,9 @@ onBeforeUnmount(() => {
                     class="cp-search-item-badge"
                     :class="`is-${item.edition}`"
                   >
-                    {{ item.edition === '3ed' ? '3ed' : '经典' }}
+                    {{
+                      item.edition === '3ed' ? '3ed' : item.edition === 'glossary' ? '术语' : '经典'
+                    }}
                   </span>
                 </button>
               </div>

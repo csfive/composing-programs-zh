@@ -404,11 +404,54 @@
   gap: 2px;
 }
 
+.cp-search-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 4px 0;
+}
+
 .cp-search-section-title {
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 500;
   color: var(--vp-c-text-3);
+}
+
+.cp-search-scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.cp-search-scope-btn {
+  border: 0;
+  border-radius: 5px;
+  padding: 2px 8px;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.cp-search-scope-btn:hover {
+  color: var(--vp-c-text-1);
+}
+
+.cp-search-scope-btn.is-active {
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-brand-1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .cp-search-item {
@@ -940,6 +983,66 @@
 
 .cp-source-link a:hover {
   color: var(--vp-c-brand-1);
+}
+
+.cp-continue-reading {
+  margin: 0 0 18px;
+}
+
+.cp-continue-reading__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 9px;
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.cp-continue-reading__link:hover {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 42%, var(--vp-c-divider));
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.cp-continue-reading__label {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+}
+
+.cp-continue-reading__link:hover .cp-continue-reading__label {
+  color: var(--vp-c-brand-1);
+}
+
+.cp-continue-reading__title {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-continue-reading__arrow {
+  flex-shrink: 0;
+  color: var(--vp-c-text-3);
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
+}
+
+.cp-continue-reading__link:hover .cp-continue-reading__arrow {
+  color: var(--vp-c-brand-1);
+  transform: translateX(2px);
 }
 
 .vp-doc img[src*='vscode_extension'] {

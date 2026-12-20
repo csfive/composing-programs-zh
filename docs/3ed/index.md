@@ -35,6 +35,7 @@ sourceTitle: Introduction
 - [附录：Gleam 函数与控制](/3ed/gleam-functions-and-control)
 - [附录：Gleam 数据类型](/3ed/gleam-lists-and-data)
 - [附录：示例](/3ed/examples)
+- [术语表](/glossary)
 
 ---
 

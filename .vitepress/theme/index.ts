@@ -6,10 +6,12 @@ import '@fontsource-variable/jetbrains-mono'
 import './fonts/misans/fonts.css'
 import './fonts/alimama-fangyuanti/result.css'
 import './styles.css'
+import ContinueReading from './components/ContinueReading.vue'
 import FootnotePopover from './components/FootnotePopover.vue'
 import NavActions from './components/NavActions.vue'
 import SourceLink from './components/SourceLink.vue'
 import VideoEmbed from './components/VideoEmbed.vue'
+import { useReadingHistory } from './composables/useReadingHistory'
 
 const PythonTutorBlock = defineAsyncComponent(() => import('./components/PythonTutorBlock.vue'))
 const SchemeRunBlock = defineAsyncComponent(() => import('./components/SchemeRunBlock.vue'))
@@ -32,7 +34,7 @@ const theme: Theme = {
   extends: DefaultTheme,
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
-      'doc-before': () => h(SourceLink),
+      'doc-before': () => [h(SourceLink), h(ContinueReading)],
       'doc-after': () => h(FootnotePopover),
       'nav-bar-content-after': () => h(NavActions),
     })
@@ -44,8 +46,9 @@ const theme: Theme = {
     ctx.app.component('VideoEmbed', VideoEmbed)
   },
   setup() {
-    const { frontmatter, isDark } = useData()
+    const { frontmatter, isDark, page } = useData()
     const route = useRoute()
+    const { recordVisit } = useReadingHistory()
 
     const giscusConfig = {
       repo: 'csfive/composing-programs-zh' as const,
@@ -72,8 +75,8 @@ const theme: Theme = {
 
     if (typeof document !== 'undefined') {
       watch(
-        () => route.path,
-        (path) => {
+        [() => route.path, () => page.value.title],
+        ([path, title]) => {
           const ed3 = is3edPath(path)
           if (ed3) {
             document.documentElement.dataset.edition = '3ed'
@@ -81,6 +84,7 @@ const theme: Theme = {
             delete document.documentElement.dataset.edition
           }
           syncGiscusTheme()
+          recordVisit(path, title)
         },
         { immediate: true },
       )
