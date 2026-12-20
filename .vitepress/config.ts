@@ -63,12 +63,22 @@ export default defineConfig({
     hostname: HOST,
   },
 
+  transformPageData(pageData) {
+    if (pageData.relativePath.startsWith('3ed/') && pageData.relativePath !== '3ed/index.md') {
+      pageData.titleTemplate = ':title · 第三版'
+    }
+  },
+
   // 每页的 og:title / og:url 与 canonical，避免与 head 里的重复
   transformHead({ pageData }) {
     const path = pageData.relativePath.replace(/index\.md$/, '').replace(/\.md$/, '')
     const url = `${HOST}/${path}`
+    const is3edChapter =
+      pageData.relativePath.startsWith('3ed/') && pageData.relativePath !== '3ed/index.md'
+    const baseTitle = pageData.title || 'Composing Programs 中文译本'
+    const ogTitle = is3edChapter && pageData.title ? `${pageData.title} · 第三版` : baseTitle
     return [
-      ['meta', { property: 'og:title', content: pageData.title || 'Composing Programs 中文译本' }],
+      ['meta', { property: 'og:title', content: ogTitle }],
       ['meta', { property: 'og:url', content: url }],
       ['link', { rel: 'canonical', href: url }],
     ]
