@@ -5,10 +5,43 @@
  */
 
 .scheme-run-block {
+  position: relative;
   margin: 16px -24px;
   background-color: var(--vp-code-block-bg);
-  transition: background-color 0.5s;
+  transition:
+    background-color 0.5s,
+    border-color 0.15s ease;
   overflow: hidden;
+}
+
+.scheme-run-block--focused {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 45%, var(--vp-c-divider));
+}
+
+.scheme-run-block__badge {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--vp-c-text-3);
+  opacity: 0.72;
+  pointer-events: none;
+  user-select: none;
+  transition:
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.scheme-run-block:hover .scheme-run-block__badge,
+.scheme-run-block--focused .scheme-run-block__badge {
+  color: var(--vp-c-brand-1);
+  opacity: 1;
 }
 
 @media (min-width: 640px) {
