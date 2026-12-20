@@ -134,6 +134,11 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        _render(src, env, md) {
+          const html = md.render(src, env)
+          if (env.frontmatter?.search === false) return ''
+          return html
+        },
         translations: {
           button: {
             buttonText: '搜索',

@@ -9,7 +9,7 @@ interface SearchEntry {
   id: string
   title: string
   breadcrumb?: string
-  edition?: '3ed' | 'classic' | 'glossary'
+  edition?: '3ed' | 'classic'
 }
 
 type SearchScope = 'all' | 'current'
@@ -141,10 +141,8 @@ async function ensureIndex() {
   }
 }
 
-function classifyEdition(normPath: string): '3ed' | 'classic' | 'glossary' {
-  if (normPath === '/3ed' || normPath.startsWith('/3ed/')) return '3ed'
-  if (normPath === '/glossary') return 'glossary'
-  return 'classic'
+function classifyEdition(normPath: string): '3ed' | 'classic' {
+  return normPath === '/3ed' || normPath.startsWith('/3ed/') ? '3ed' : 'classic'
 }
 
 const entries = computed<SearchEntry[]>(() => {
@@ -159,7 +157,7 @@ const entries = computed<SearchEntry[]>(() => {
       const id = String(hit.id)
       const norm = normalizePath(id)
       const edition = classifyEdition(norm)
-      const boost = edition === activeEdition ? 1.35 : edition === 'glossary' ? 1.1 : 1
+      const boost = edition === activeEdition ? 1.35 : 1
       return { hit, id, edition, rankScore: hit.score * boost }
     })
     .filter((item) => scope.value === 'all' || item.edition === activeEdition)
@@ -439,9 +437,7 @@ onBeforeUnmount(() => {
                     class="cp-search-item-badge"
                     :class="`is-${item.edition}`"
                   >
-                    {{
-                      item.edition === '3ed' ? '3ed' : item.edition === 'glossary' ? '术语' : '经典'
-                    }}
+                    {{ item.edition === '3ed' ? '3ed' : '经典' }}
                   </span>
                 </button>
               </div>
