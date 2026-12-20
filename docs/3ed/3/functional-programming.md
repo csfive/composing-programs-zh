@@ -188,7 +188,7 @@ pub fn describe(n: Int) -> String {
 }
 ```
 
-`case` 表达式的头部可以放置两个或更多用逗号分隔的表达式，称为[多待匹配项](/3ed/gleam-functions-and-control#multiple-subjects)（multiple subjects）。此时每个模式也由逗号分隔出对应数量的组成部分，每一部分各自与相应待匹配项的值进行匹配。
+`case` 表达式的头部可以放置两个或更多用逗号分隔的表达式，称为[多待匹配项](/3ed/gleam-functions-and-control#multiple-subjects)（multiple subjects）。此时每个模式也由逗号分隔出对应数量的组成部分，每一部分各自与相应待匹配项的值匹配。
 
 ```gleam
 /// 当 a 和 b 中恰好有一个为 True 时返回 True，否则返回 False。
@@ -377,7 +377,7 @@ pub fn show_example() {
 pub fn first(list: List(a)) -> Result(a, Nil)
 ```
 
-`case` 表达式可以对 `Result` 的两个变体进行模式匹配（pattern matching），从而分别决定存在首个元素和不存在首个元素时该如何处理。
+`case` 表达式可以对 `Result` 的两个变体做模式匹配（pattern matching），从而分别决定存在首个元素和不存在首个元素时该如何处理。
 
 ```gleam
 /// 如果 result 中包含值，则返回该值；否则返回 default。

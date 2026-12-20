@@ -463,7 +463,7 @@ True
 
 字符串中的元素本身也是只包含单个字符的字符串。字符可以是任意单个字母、标点符号或其他符号。与许多其他编程语言不同，Python 没有独立的字符类型；任何文本都是字符串，表示单个字符的字符串长度为 1。
 
-与列表一样，字符串也可以通过加法和乘法进行组合。
+与列表一样，字符串也可以通过加法和乘法组合。
 
 ```python
 >>> 'Berkeley' + ', CA'
@@ -504,7 +504,7 @@ Read more: import this."""
 '2 is an item of [1, 8, 2, 8]'
 ```
 
-**延伸阅读**。在计算机中对文本进行编码是一个复杂的话题。在本章中，我们会抽象掉字符串具体表示的细节。然而，对许多应用程序来说，理解计算机如何编码字符串至关重要。[《Dive Into Python 3》的字符串一章](https://diveintopython3.net/strings.html)介绍了字符编码和 Unicode。[Python 教程中关于 f-string 的小节](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals)则说明了指定值格式的各种方式。
+**延伸阅读**。在计算机中如何编码文本是一个复杂的话题。在本章中，我们会抽象掉字符串具体表示的细节。然而，对许多应用程序来说，理解计算机如何编码字符串至关重要。[《Dive Into Python 3》的字符串一章](https://diveintopython3.net/strings.html)介绍了字符编码和 Unicode。[Python 教程中关于 f-string 的小节](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals)则说明了指定值格式的各种方式。
 
 ## 字典
 
