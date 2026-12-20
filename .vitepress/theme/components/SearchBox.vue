@@ -9,6 +9,7 @@ interface SearchEntry {
   id: string
   title: string
   breadcrumb?: string
+  edition?: '3ed' | 'classic'
 }
 
 const { localeIndex, theme } = useData()
@@ -139,13 +140,16 @@ const entries = computed<SearchEntry[]>(() => {
     .search(q)
     .slice(0, 16)
     .map((hit) => {
+      const id = String(hit.id)
+      const norm = normalizePath(id)
       const titles = Array.isArray(hit.titles)
         ? (hit.titles as string[]).map(decodeHtmlEntities)
         : []
       return {
-        id: String(hit.id),
+        id,
         title: decodeHtmlEntities(String(hit.title || '')),
         breadcrumb: titles.length ? titles.join(' › ') : undefined,
+        edition: norm === '/3ed' || norm.startsWith('/3ed/') ? '3ed' : 'classic',
       }
     })
 })
@@ -385,6 +389,13 @@ onBeforeUnmount(() => {
                       {{ item.breadcrumb }} ›
                     </span>
                     <span class="cp-search-item-title">{{ item.title }}</span>
+                  </span>
+                  <span
+                    v-if="item.edition"
+                    class="cp-search-item-badge"
+                    :class="`is-${item.edition}`"
+                  >
+                    {{ item.edition === '3ed' ? '3ed' : '经典' }}
                   </span>
                 </button>
               </div>
