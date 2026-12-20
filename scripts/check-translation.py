@@ -187,6 +187,7 @@ def check_file(path: Path) -> list[Issue]:
     in_code = False
     fence_char = ""
     in_math_block = False
+    math_block_start_line = 0
     en_parens: dict[str, list[int]] = {}
 
     for idx, line in enumerate(lines, 1):
@@ -226,11 +227,26 @@ def check_file(path: Path) -> list[Issue]:
 
         # Block math
         if line.strip().startswith("$$"):
-            if line.strip() == "$$":
-                in_math_block = not in_math_block
+            stripped_math = line.strip()
+            if re.search(r"\$\$\s*\[\^", stripped_math):
+                issues.append(
+                    Issue(path, idx, "error", "math-glued-footnote", "块级公式闭合 `$$` 后不应紧贴脚注引用，请移至前文", line[:80])
+                )
+            if stripped_math == "$$":
+                if not in_math_block:
+                    in_math_block = True
+                    math_block_start_line = idx
+                else:
+                    in_math_block = False
             continue
         if in_math_block:
             continue
+
+        # Nested blockquotes (> >) render double vertical borders in VitePress
+        if re.match(r"^\s*>\s*>", line):
+            issues.append(
+                Issue(path, idx, "error", "nested-blockquote", "存在双层嵌套引用 `> >`，请改为单层引用 `>`", line[:80])
+            )
 
         # 3. Bold punctuation
         for bad_bold in check_bold_spans(line):
@@ -285,6 +301,11 @@ def check_file(path: Path) -> list[Issue]:
             issues.append(
                 Issue(path, idx, "warning", "style-double-emdash", "句中出现成对破折号插入语，可检查是否更适合拆句或用括号", line[:80])
             )
+
+    if in_math_block:
+        issues.append(
+            Issue(path, math_block_start_line, "error", "math-unclosed", "存在未闭合或孤立的块级公式分隔符 `$$`")
+        )
 
     for term, line_nums in sorted(en_parens.items()):
         if len(line_nums) >= 2:

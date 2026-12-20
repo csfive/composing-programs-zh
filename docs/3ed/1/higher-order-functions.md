@@ -5,7 +5,7 @@ sourceTitle: 1.6 Higher-Order Functions
 
 # 1.6 高阶函数
 
-> 视频：[Higher-Order Functions](https://www.youtube.com/watch?v=UlXvz-34Me0)
+> 视频：[高阶函数](https://www.youtube.com/watch?v=UlXvz-34Me0)
 
 我们已经看到，函数描述的是不依赖具体参数值的复合运算。也就是说，在 `square` 中：
 
@@ -340,7 +340,7 @@ result = sqrt(256)
 
 ## 函数作为返回值
 
-> 视频：[Functions as Return Values](https://www.youtube.com/watch?v=Q9ztlG4ezVs)
+> 视频：[函数作为返回值](https://www.youtube.com/watch?v=Q9ztlG4ezVs)
 
 如果创建的函数本身就能返回函数作为结果，程序的表达能力还会更上一层楼。支持词法作用域的编程语言有一个重要特性：局部定义的函数在被返回时，依然保留着它的父环境。下面这个例子说明了这个特性有多实用。
 
@@ -381,7 +381,7 @@ result = square_successor(12)
 
 ## 示例：牛顿法
 
-> 视频：[Newton's Method](https://www.youtube.com/watch?v=zJlcbEOw1VU)
+> 视频：[牛顿法](https://www.youtube.com/watch?v=zJlcbEOw1VU)
 
 下面这个较长的示例将展示函数返回值与局部定义如何相互配合，简洁地表达通用思想。我们要实现一个广泛应用于机器学习、科学计算、硬件设计和最优化领域的算法。
 
@@ -432,9 +432,9 @@ result = square_successor(12)
 
 ![](/3ed/img/curves-ba850b8116c401136155fa92a30a3379.png)
 
-> 视频：[Iterative Improvement](https://www.youtube.com/watch?v=71Vp90zsSds)
+> 视频：[迭代改进](https://www.youtube.com/watch?v=71Vp90zsSds)
 
-> 视频：[Implementing Newton's Method](https://www.youtube.com/watch?v=OtNBPOKpB30)
+> 视频：[实现牛顿法](https://www.youtube.com/watch?v=OtNBPOKpB30)
 
 我们先通过定义 `f` 和它的导数 `df` 来实现 `square_root_newton`。这里用到微积分里的一个结论：$f(x) = x^2 - a$ 的导数是线性函数 $df(x) = 2x$。
 
@@ -481,7 +481,7 @@ result = square_successor(12)
 
 ## 柯里化
 
-> 视频：[Currying](https://www.youtube.com/watch?v=6HMa5hfhRVc)
+> 视频：[柯里化](https://www.youtube.com/watch?v=6HMa5hfhRVc)
 
 我们可以用高阶函数把一个接收多个参数的函数，转换成一串各自只接收单个参数的函数。更具体地说，给定一个函数 `f(x, y)`，我们可以定义一个函数 `g`，使得 `g(x)(y)` 等价于 `f(x, y)`。这里的 `g` 是一个高阶函数，它接收单个参数 `x`，返回另一个接收单个参数 `y` 的函数。这种变换称为**柯里化**（currying）。
 
@@ -566,7 +566,7 @@ result = square_successor(12)
 
 ## Lambda 表达式
 
-> 视频：[Lambda Expressions](https://www.youtube.com/watch?v=vCeNq_P3akI)
+> 视频：[Lambda 表达式](https://www.youtube.com/watch?v=vCeNq_P3akI)
 
 到目前为止，每次想定义一个新函数，我们都必须给它起个名称。但对于其他类型的表达式，我们并不需要把中间值关联到某个名称上。也就是说，我们可以直接计算 `a*b + c*d`，而不必给子表达式 `a*b`、`c*d` 或整个表达式命名。在 Python 中，我们可以使用 `lambda` 表达式随时随地创建函数值，它会求值为一个没有名称的函数。lambda 表达式求值得到的函数，函数体只能包含单个返回表达式，不允许出现赋值语句和控制语句。
 
@@ -615,15 +615,15 @@ result = f(12)
 
 **lambda** 这个术语来自一段历史意外——源于手写数学记号与早期排版系统限制之间的不兼容。
 
-> > 用 lambda 来引入过程或函数看起来可能有点古怪。这个记号要追溯到 Alonzo Church，他在 1930 年代最初使用的是「帽号」，把平方函数写作「ŷ . y × y」。但无奈的排版工人把帽号挪到了形参左边，还把它改成了大写希腊字母 lambda：「Λy . y × y」；后来大写的 lambda 又变成了小写，于是我们如今在数学书里看到的是「λy . y × y」，在 Lisp 里看到的是 `(lambda (y) (* y y))`。
+> 用 lambda 来引入过程或函数看起来可能有点古怪。这个记号要追溯到 Alonzo Church，他在 1930 年代最初使用的是「帽号」，把平方函数写作「ŷ . y × y」。但无奈的排版工人把帽号挪到了形参左边，还把它改成了大写希腊字母 lambda：「Λy . y × y」；后来大写的 lambda 又变成了小写，于是我们如今在数学书里看到的是「λy . y × y」，在 Lisp 里看到的是 `(lambda (y) (* y y))`。
 >
-> Peter Norvig（[norvig.com/lispy2.html](http://norvig.com/lispy2.html)）
+> —— Peter Norvig（[norvig.com/lispy2.html](http://norvig.com/lispy2.html)）
 
 尽管词源有些奇特，`lambda` 表达式以及与之对应的函数应用形式语言——**λ 演算**（lambda calculus）——却是计算机科学中最基本的概念之一，其影响远不止于 Python 编程社区。我们在第 3 章学习解释器设计时，还会再次回到这个话题。
 
 ## 抽象与一等函数
 
-> 视频：[Abstraction](https://www.youtube.com/watch?v=bi_2gAetCiI)
+> 视频：[抽象](https://www.youtube.com/watch?v=bi_2gAetCiI)
 
 本节一开始我们就指出，用户定义函数是一项至关重要的抽象机制，因为它允许我们把通用的计算方法作为编程语言中的显式元素来表达。现在我们又看到，高阶函数还能让我们进一步操纵这些通用方法，从而构建出更高层次的抽象。
 
@@ -640,7 +640,7 @@ Python 赋予了函数完整的一等地位，由此带来的表达能力提升�
 
 ## 函数装饰器
 
-> 视频：[Decorators](https://www.youtube.com/watch?v=th_SlHfhlBo)
+> 视频：[装饰器](https://www.youtube.com/watch?v=th_SlHfhlBo)
 
 Python 提供了一种特殊语法，可以在执行 `def` 语句的同时顺带应用高阶函数，这种机制称为**装饰器**（decorator）。最常见的例子大概要数跟踪（trace）函数了。
 

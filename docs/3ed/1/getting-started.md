@@ -15,9 +15,9 @@ sourceTitle: 1.1 Getting Started
 
 ## 使用 Python 编程
 
-> > 一门语言与其说是用来学的，不如说是用来融入的。
+> 一门语言与其说是用来学的，不如说是用来融入的。
 >
-> [Arika Okrent](https://arikaokrent.com/)
+> —— [Arika Okrent](https://arikaokrent.com/)
 
 在本书中，我们主要使用 [Python](https://docs.python.org/3/) 语言。
 

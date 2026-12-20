@@ -12,6 +12,7 @@ import NavActions from './components/NavActions.vue'
 import PythonTutorBlock from './components/PythonTutorBlock.vue'
 import SchemeRunBlock from './components/SchemeRunBlock.vue'
 import SourceLink from './components/SourceLink.vue'
+import VideoEmbed from './components/VideoEmbed.vue'
 
 const theme: Theme = {
   extends: DefaultTheme,
@@ -25,6 +26,7 @@ const theme: Theme = {
     DefaultTheme.enhanceApp?.(ctx)
     ctx.app.component('PythonTutorBlock', PythonTutorBlock)
     ctx.app.component('SchemeRunBlock', SchemeRunBlock)
+    ctx.app.component('VideoEmbed', VideoEmbed)
   },
   setup() {
     const { frontmatter } = useData()

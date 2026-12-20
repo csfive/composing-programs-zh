@@ -53,6 +53,14 @@ describe('createSchemeSession', () => {
     const second = createSchemeSession()
     expect(second.run('leaked').lines).toEqual(['undefined'])
   })
+
+  it('provides CS61A Scheme aliases (nil, true, false) across resets', () => {
+    const session = createSchemeSession()
+    expect(session.run('(cons 1 (cons 2 (cons 3 (cons 4 nil))))').lines).toEqual(['(1 2 3 4)'])
+    expect(session.run('(and true (not false))').lines).toEqual(['#t'])
+    session.reset()
+    expect(session.run('nil').lines).toEqual(['()'])
+  })
 })
 
 describe('formatSchemeOutput', () => {

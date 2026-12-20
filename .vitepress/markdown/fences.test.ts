@@ -8,6 +8,7 @@ import {
   pytutorFencePlugin,
 } from './pytutor-fence'
 import { schemeFencePlugin } from './scheme-fence'
+import { extractYouTubeId, parseVideoBlockquote, videoEmbedPlugin } from './video-embed'
 
 interface MockToken {
   info: string
@@ -153,5 +154,38 @@ describe('markdown-it-footnote', () => {
     expect(html).toContain('<li id="fn1" class="footnote-item">')
     expect(html).toContain('此处说明与英文原版的差异。')
     expect(html).toContain('<a href="#fnref1" class="footnote-backref">')
+  })
+})
+
+describe('videoEmbedPlugin', () => {
+  it('extracts YouTube IDs from standard, short, and embed URLs', () => {
+    expect(extractYouTubeId('https://www.youtube.com/watch?v=j3uTRrPBrKk')).toBe('j3uTRrPBrKk')
+    expect(extractYouTubeId('https://youtu.be/UlXvz-34Me0?t=12')).toBe('UlXvz-34Me0')
+    expect(extractYouTubeId('https://www.youtube-nocookie.com/embed/dijoBZH44kU')).toBe(
+      'dijoBZH44kU',
+    )
+    expect(extractYouTubeId('https://example.com/watch?v=j3uTRrPBrKk')).toBeNull()
+  })
+
+  it('parses standalone video blockquotes and renders VideoEmbed component', async () => {
+    expect(
+      parseVideoBlockquote('视频：[定义函数](https://www.youtube.com/watch?v=j3uTRrPBrKk)'),
+    ).toEqual({
+      videoId: 'j3uTRrPBrKk',
+      title: '定义函数',
+      url: 'https://www.youtube.com/watch?v=j3uTRrPBrKk',
+    })
+
+    const md = await createMarkdownRenderer('./docs')
+    videoEmbedPlugin(md)
+
+    const videoHtml = md.render('> 视频：[定义函数](https://www.youtube.com/watch?v=j3uTRrPBrKk)\n')
+    expect(videoHtml).toContain(
+      '<VideoEmbed video-id="j3uTRrPBrKk" title="定义函数" url="https://www.youtube.com/watch?v=j3uTRrPBrKk" />',
+    )
+
+    const normalQuoteHtml = md.render('> 一门语言与其说是用来学的，不如说是用来融入的。\n')
+    expect(normalQuoteHtml).toContain('<blockquote>')
+    expect(normalQuoteHtml).not.toContain('VideoEmbed')
   })
 })

@@ -5,7 +5,7 @@ sourceTitle: 1.7 Recursive Functions
 
 # 1.7 递归函数
 
-> 视频：[Recursive Functions](https://www.youtube.com/watch?v=B2_8t2jyvX0)
+> 视频：[递归函数](https://www.youtube.com/watch?v=B2_8t2jyvX0)
 
 如果一个函数的函数体直接或间接地调用了它自己，就称这个函数是**递归的**（recursive）。也就是说，在执行递归函数函数体的过程中，可能又需要再次施加这个函数。在 Python 中，递归函数不需要使用任何特殊语法，但理解和编写递归函数确实需要花些功夫。
 
@@ -74,7 +74,7 @@ sum_digits(738)
 
 ## 递归函数的解剖
 
-> 视频：[Recursion in Environment Diagrams](https://www.youtube.com/watch?v=8G7a8ANMwzQ)
+> 视频：[环境图中的递归](https://www.youtube.com/watch?v=8G7a8ANMwzQ)
 
 许多递归函数的函数体中都有一个共同的模式。函数体通常以一个**基本情况**（base case）开头——这是一个条件语句，定义了函数在最容易处理的输入上的行为。在 `sum_digits` 中，基本情况就是任意一位数参数，我们只需直接返回它即可。有些递归函数还会有多个基本情况。
 
@@ -129,7 +129,7 @@ $$
 
 ## 互递归
 
-> 视频：[Mutual Recursion](https://www.youtube.com/watch?v=IhY2cNaFktw)
+> 视频：[互递归](https://www.youtube.com/watch?v=IhY2cNaFktw)
 
 当一个递归过程分散在两个相互调用的函数中时，这两个函数就称为**互递归的**（mutually recursive）。来看一个关于非负整数奇偶性的定义：
 
@@ -172,7 +172,7 @@ result = is_even(4)
 
 ## 递归函数中的打印
 
-> 视频：[Order of Recursive Calls](https://www.youtube.com/watch?v=VYYkJ1OLXBw)
+> 视频：[递归调用的顺序](https://www.youtube.com/watch?v=VYYkJ1OLXBw)
 
 借助 `print` 调用，我们往往能直观地看到递归函数演化出的计算过程。作为示例，我们来实现一个 `cascade` 函数，它按「从大到小、再从小到大」的顺序打印一个数的所有前缀。
 
@@ -198,7 +198,7 @@ result = is_even(4)
 
 在这个递归函数中，基本情况是个位数，直接打印它；否则就在两次 `print` 调用之间放一次递归调用。
 
-> 视频：[Example: Inverse Cascade](https://www.youtube.com/watch?v=uK3KrG8qxPg)
+> 视频：[示例：逆向层叠打印](https://www.youtube.com/watch?v=uK3KrG8qxPg)
 
 并没有硬性规定说基本情况必须写在递归调用前面。事实上，注意到 `print(n)` 在条件语句的两个子句里都重复出现了，我们可以把它提到前面，从而把函数写得更紧凑：
 
@@ -243,7 +243,7 @@ Bob wins!
 
 ## 树形递归
 
-> 视频：[Tree Recursion](https://www.youtube.com/watch?v=ls0GsJyLVLw)
+> 视频：[树形递归](https://www.youtube.com/watch?v=ls0GsJyLVLw)
 
 另一种常见的计算模式叫做**树形递归**（tree recursion），指的是函数在单次调用中会调用自己不止一次。举例来说，考虑计算斐波那契数列，其中每个数都是前两个数之和。
 
@@ -265,7 +265,7 @@ result = fib(6)
 
 ## 示例：整数划分
 
-> 视频：[Tree Recursion (Part 2)](https://www.youtube.com/watch?v=DvgT4dnSMVM)
+> 视频：[树形递归（下）](https://www.youtube.com/watch?v=DvgT4dnSMVM)
 
 用大小不超过 `m` 的部分划分正整数 `n`，其划分数指的是将 `n` 表示为若干个不超过 `m` 的正整数之和（按非递减顺序排列）的方法总数。例如，用大小不超过 4 的部分划分 6，一共有 9 种方法：
 

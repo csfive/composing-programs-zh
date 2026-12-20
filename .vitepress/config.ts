@@ -3,6 +3,7 @@ import footnotePlugin from 'markdown-it-footnote'
 import { defineConfig, type DefaultTheme } from 'vitepress'
 import { pytutorFencePlugin } from './markdown/pytutor-fence'
 import { schemeFencePlugin } from './markdown/scheme-fence'
+import { videoEmbedPlugin } from './markdown/video-embed'
 
 const HOST = 'https://composingprograms.csfive.org'
 
@@ -79,6 +80,7 @@ export default defineConfig({
       md.use(footnotePlugin)
       pytutorFencePlugin(md)
       schemeFencePlugin(md)
+      videoEmbedPlugin(md)
     },
   },
 

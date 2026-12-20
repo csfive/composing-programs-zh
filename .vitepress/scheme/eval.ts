@@ -18,8 +18,17 @@ const snapshotTopEnv = (): Set<string> => new Set(Object.keys(BiwaScheme.TopEnv)
 
 let pristineTopEnv: Set<string> | null = null
 
+const ensureCs61aAliases = () => {
+  if (!('nil' in BiwaScheme.TopEnv)) BiwaScheme.TopEnv.nil = BiwaScheme.nil
+  if (!('true' in BiwaScheme.TopEnv)) BiwaScheme.TopEnv.true = true
+  if (!('false' in BiwaScheme.TopEnv)) BiwaScheme.TopEnv.false = false
+}
+
 const getPristineTopEnv = (): Set<string> => {
-  if (!pristineTopEnv) pristineTopEnv = snapshotTopEnv()
+  if (!pristineTopEnv) {
+    ensureCs61aAliases()
+    pristineTopEnv = snapshotTopEnv()
+  }
   return pristineTopEnv
 }
 
