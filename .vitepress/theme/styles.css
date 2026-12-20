@@ -714,6 +714,7 @@
 .vp-doc p {
   margin: 1.15em 0;
   line-height: 1.78;
+  line-break: strict;
 }
 
 .vp-doc strong {
@@ -734,7 +735,8 @@
   margin-top: 0.4em;
 }
 
-.vp-doc a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open) {
+.vp-doc
+  a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open):not(.cp-video-embed__ext) {
   color: var(--vp-c-brand-1);
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
@@ -744,9 +746,33 @@
     text-decoration-color 0.15s ease;
 }
 
-.vp-doc a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open):hover {
+.vp-doc
+  a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open):not(
+    .cp-video-embed__ext
+  ):hover {
   color: var(--vp-c-brand-2);
   text-decoration-color: var(--vp-c-brand-2);
+}
+
+/* Keep component toolbar chrome links subtle (prevent VitePress .vp-doc a underline/brand override) */
+.vp-doc a.pytutor-block__open {
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+}
+
+.vp-doc a.pytutor-block__open:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.vp-doc a.cp-video-embed__ext {
+  color: var(--vp-c-text-3);
+  text-decoration: none;
+}
+
+.vp-doc a.cp-video-embed__ext:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
 }
 
 .vp-doc blockquote {
@@ -783,6 +809,30 @@
 
 .vp-doc th {
   background-color: var(--vp-c-bg-soft);
+  white-space: nowrap;
+}
+
+.vp-doc td:first-child {
+  min-width: 4.2em;
+}
+
+@media (max-width: 640px) {
+  .vp-doc table {
+    font-size: 14px;
+  }
+
+  .vp-doc th,
+  .vp-doc td {
+    padding: 7px 10px;
+  }
+}
+
+.vp-doc mjx-container[display='true'] {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
 }
 
 .vp-doc tr:nth-child(2n) {
@@ -805,9 +855,19 @@
 }
 
 .cp-source-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
   margin: 0 0 12px;
   font-size: 13px;
   color: var(--vp-c-text-3);
+}
+
+.cp-source-link__sep {
+  color: var(--vp-c-divider);
+  user-select: none;
 }
 
 .cp-source-link a {
@@ -819,6 +879,15 @@
 
 .cp-source-link a:hover {
   color: var(--vp-c-brand-1);
+}
+
+.vp-doc img[src*='vscode_extension'] {
+  display: inline-block;
+  height: 1.35em;
+  width: auto;
+  vertical-align: -0.25em;
+  margin: 0 2px;
+  border-radius: 4px;
 }
 
 .vp-doc img[src*='/img/']:not([src*='vscode']) {

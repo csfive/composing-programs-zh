@@ -8,6 +8,7 @@ import './fonts/alimama-fangyuanti/result.css'
 import './styles.css'
 import './scheme.css'
 import './pytutor.css'
+import FootnotePopover from './components/FootnotePopover.vue'
 import NavActions from './components/NavActions.vue'
 import PythonTutorBlock from './components/PythonTutorBlock.vue'
 import SchemeRunBlock from './components/SchemeRunBlock.vue'
@@ -19,6 +20,7 @@ const theme: Theme = {
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
       'doc-before': () => h(SourceLink),
+      'doc-after': () => h(FootnotePopover),
       'nav-bar-content-after': () => h(NavActions),
     })
   },
