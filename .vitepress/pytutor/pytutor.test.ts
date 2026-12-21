@@ -154,11 +154,24 @@ describe('pytutor traces and diagram state', () => {
             ['lst', { ref: 'h1' }],
           ],
         },
+        {
+          id: 1,
+          name: 'approx_eq',
+          parentId: 0,
+          active: true,
+          highlighted: true,
+          locals: [
+            ['a', 1],
+            ['b', 2],
+          ],
+        },
       ],
       heap: { h1: { type: 'list', items: ['X', 'b', 'c'] } },
     }
 
     const diff = computeStepChanges(prev, curr)
+    expect(diff.newFrames.has(1)).toBe(true)
+    expect(diff.changedBindings.has('1:a')).toBe(false)
     expect(diff.changedBindings.has('0:x')).toBe(true)
     expect(diff.changedHeapCells.has('h1:0')).toBe(true)
     expect(diff.changedHeapCells.has('h1:1')).toBe(false)

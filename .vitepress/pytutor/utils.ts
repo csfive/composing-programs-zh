@@ -463,9 +463,6 @@ export function computeStepChanges(prevStep: TutorStep | null, currStep: TutorSt
     const prevFrame = prevFrameMap.get(frame.id)
     if (!prevFrame) {
       newFrames.add(frame.id)
-      for (const [name] of frame.locals) {
-        changedBindings.add(`${frame.id}:${name}`)
-      }
       if (frame.returnVal !== undefined) {
         changedBindings.add(`${frame.id}:__return__`)
       }

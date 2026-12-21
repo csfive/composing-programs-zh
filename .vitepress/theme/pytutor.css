@@ -436,33 +436,12 @@
     opacity 0.15s ease;
 }
 
-@keyframes pytutor-card-enter {
-  from {
-    opacity: 0.35;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pytutor-cell-pulse {
-  from {
-    background-color: color-mix(in srgb, var(--vp-c-brand-1) 20%, transparent);
-  }
-  to {
-    background-color: color-mix(in srgb, var(--vp-c-brand-soft) 68%, transparent);
-  }
-}
-
 .pytutor-frame-card--highlighted {
   border-color: var(--vp-c-brand-1);
 }
 
 .pytutor-frame-card--new {
   border-color: color-mix(in srgb, var(--vp-c-brand-1) 58%, var(--vp-c-border));
-  animation: pytutor-card-enter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pytutor-frame-card--returned {
@@ -538,8 +517,7 @@
 }
 
 .pytutor-binding--changed {
-  background: color-mix(in srgb, var(--vp-c-brand-soft) 68%, transparent);
-  animation: pytutor-cell-pulse 0.36s ease-out;
+  background: color-mix(in srgb, var(--vp-c-brand-soft) 55%, transparent);
 }
 
 .pytutor-binding--changed .pytutor-binding__name {
@@ -694,7 +672,6 @@
 
 .pytutor-heap-card--new {
   border-color: color-mix(in srgb, var(--vp-c-brand-1) 55%, var(--vp-c-border));
-  animation: pytutor-card-enter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pytutor-heap-card__head {
@@ -757,8 +734,7 @@
 }
 
 .pytutor-seq-cell--changed .pytutor-seq-cell__val {
-  background: color-mix(in srgb, var(--vp-c-brand-soft) 72%, transparent);
-  animation: pytutor-cell-pulse 0.38s ease-out;
+  background: color-mix(in srgb, var(--vp-c-brand-soft) 55%, transparent);
 }
 
 .pytutor-seq-cell--changed .pytutor-seq-cell__idx {
@@ -808,8 +784,7 @@
 }
 
 .pytutor-dict-row--changed .pytutor-dict-val {
-  background: color-mix(in srgb, var(--vp-c-brand-soft) 72%, transparent);
-  animation: pytutor-cell-pulse 0.38s ease-out;
+  background: color-mix(in srgb, var(--vp-c-brand-soft) 55%, transparent);
 }
 
 .pytutor-dict-row + .pytutor-dict-row .pytutor-dict-key,
