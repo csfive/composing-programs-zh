@@ -1,14 +1,25 @@
 /* Native Python Tutor interactive visualizer — Coss + Vitesse + Terracotta aesthetic */
 
 .pytutor-block {
-  margin: 18px 0;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
+  margin: 18px -24px;
+  border-top: 1px solid var(--vp-c-divider);
+  border-bottom: 1px solid var(--vp-c-divider);
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
   overflow: hidden;
   background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
   outline: none;
   transition: border-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .pytutor-block {
+    margin: 18px 0;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 10px;
+  }
 }
 
 .pytutor-block:focus-visible {
@@ -74,6 +85,7 @@
 }
 
 .pytutor-block__open {
+  border-radius: 5px;
   color: var(--vp-c-text-2);
   text-decoration: none;
   font-weight: 500;
@@ -83,6 +95,11 @@
 
 .pytutor-block__open:hover {
   color: var(--vp-c-brand-1);
+}
+
+.pytutor-block__open:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 2px;
 }
 
 /* Fallback iframe (only if trace missing after JSON load) */
@@ -99,6 +116,7 @@
 
 /* Full-width Code Pane (stacked layout) */
 .pytutor-code-pane {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -106,6 +124,20 @@
   max-height: 290px;
   background: var(--vp-code-block-bg);
   border-bottom: none;
+}
+
+@media (max-width: 639px) {
+  .pytutor-code-pane::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 24px;
+    background: linear-gradient(to left, var(--vp-code-block-bg), transparent);
+    pointer-events: none;
+    z-index: 1;
+  }
 }
 
 .pytutor-code-scroll {
@@ -298,6 +330,8 @@
 
 /* Inline exception banner */
 .pytutor-error-banner {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -881,12 +915,22 @@
   transition:
     background-color 0.15s ease,
     color 0.15s ease,
-    border-color 0.15s ease;
+    border-color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .pytutor-nav-btn:hover:not(:disabled) {
   color: var(--vp-c-brand-1);
   background-color: color-mix(in srgb, var(--vp-c-brand-1) 8%, transparent);
+}
+
+.pytutor-nav-btn:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 1px;
+}
+
+.pytutor-nav-btn:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 .pytutor-nav-btn:disabled {
@@ -929,6 +973,14 @@
   transform: scale(1.14);
 }
 
+.pytutor-scrubber:focus-visible {
+  outline: none;
+}
+
+.pytutor-scrubber:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vp-c-brand-1) 34%, transparent);
+}
+
 .pytutor-scrubber::-moz-range-thumb {
   width: 13px;
   height: 13px;
@@ -936,4 +988,8 @@
   background: var(--vp-c-brand-1);
   border: 2px solid var(--vp-c-bg);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
+}
+
+.pytutor-scrubber:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vp-c-brand-1) 34%, transparent);
 }

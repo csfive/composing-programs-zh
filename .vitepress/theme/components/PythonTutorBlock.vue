@@ -18,9 +18,8 @@ function loadTutorTraces(): Promise<TutorTraceMap> {
         return map
       })
       .catch(() => {
-        const empty: TutorTraceMap = {}
-        cachedTraces = empty
-        return empty
+        tracesPromise = null
+        return {}
       })
   }
   return tracesPromise

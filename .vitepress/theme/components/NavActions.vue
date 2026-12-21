@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useData, useRoute, withBase } from 'vitepress'
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { data as buildStars } from '../../data/stars.data'
 import { getOppositeEditionTarget } from '../edition-map'
 
@@ -23,8 +23,17 @@ const themeTitle = computed(() =>
     : theme.value.darkModeSwitchTitle || '切换到深色模式',
 )
 
-function toggleTheme() {
+async function toggleTheme() {
+  if (typeof document === 'undefined') {
+    isDark.value = !isDark.value
+    return
+  }
+  const root = document.documentElement
+  root.classList.add('cp-theme-switching')
   isDark.value = !isDark.value
+  await nextTick()
+  void root.offsetHeight
+  root.classList.remove('cp-theme-switching')
 }
 
 async function fetchStars(): Promise<number | null> {

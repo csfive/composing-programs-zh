@@ -229,9 +229,18 @@
   background-color: transparent;
 }
 
-/* Unified hairline framing for code, Scheme interactive blocks, and Python Tutor */
-.vp-doc div[class*='language-'] {
+/* Eliminate VitePress's legacy 0.4s–0.5s theme-toggle lag on static doc chrome */
+.vp-doc blockquote,
+.vp-doc blockquote > p,
+.vp-doc tr,
+.vp-doc :not(pre) > code,
+.vp-doc div[class*='language-'],
+.vp-doc [class*='language-'] code {
   transition: none;
+}
+
+.vp-doc [class*='language-'] > span.lang {
+  transition: opacity 0.2s ease;
 }
 
 .vp-doc div[class*='language-'],
@@ -300,6 +309,16 @@
 .vp-doc div[class*='language-'] > button.copy.copied {
   border-color: color-mix(in srgb, var(--vp-c-brand-1) 42%, var(--vp-c-divider));
   background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc div[class*='language-'] > button.copy:focus-visible {
+  opacity: 1;
+  outline: var(--cp-focus-ring);
+  outline-offset: 2px;
+}
+
+.vp-doc div[class*='language-'] > button.copy:active {
+  transform: scale(0.94);
 }
 
 .vp-doc div[class*='language-'] > button.copy.copied::before {
@@ -401,13 +420,23 @@
   transition:
     border-color 0.15s ease,
     background-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .cp-continue-reading__link:hover {
   border-color: color-mix(in srgb, var(--vp-c-brand-1) 42%, var(--vp-c-divider));
   background-color: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
+}
+
+.cp-continue-reading__link:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 2px;
+}
+
+.cp-continue-reading__link:active {
+  transform: scale(0.98);
 }
 
 .cp-continue-reading__label {

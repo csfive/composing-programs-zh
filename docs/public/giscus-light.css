@@ -13,16 +13,16 @@ main {
   --color-btn-selected-bg: #f4f4f5;
 
   --color-btn-primary-text: #ffffff;
-  --color-btn-primary-bg: #c05b4d;
-  --color-btn-primary-border: #c05b4d;
+  --color-btn-primary-bg: #b54e40;
+  --color-btn-primary-border: #b54e40;
   --color-btn-primary-shadow: none;
   --color-btn-primary-inset-shadow: none;
-  --color-btn-primary-hover-bg: #a5473a;
-  --color-btn-primary-hover-border: #a5473a;
-  --color-btn-primary-selected-bg: #953e32;
+  --color-btn-primary-hover-bg: #9a3d31;
+  --color-btn-primary-hover-border: #9a3d31;
+  --color-btn-primary-selected-bg: #8a352a;
   --color-btn-primary-selected-shadow: none;
   --color-btn-primary-disabled-text: rgba(255, 255, 255, 0.72);
-  --color-btn-primary-disabled-bg: rgba(192, 91, 77, 0.5);
+  --color-btn-primary-disabled-bg: rgba(181, 78, 64, 0.5);
   --color-btn-primary-disabled-border: transparent;
 
   --color-action-list-item-default-hover-bg: #f4f4f5;
@@ -41,11 +41,11 @@ main {
   --color-border-muted: rgba(60, 60, 67, 0.1);
   --color-neutral-muted: rgba(142, 150, 170, 0.14);
 
-  --color-accent-fg: #c05b4d;
-  --color-accent-emphasis: #c05b4d;
-  --color-accent-muted: rgba(192, 91, 77, 0.4);
-  --color-accent-subtle: rgba(204, 122, 111, 0.12);
+  --color-accent-fg: #b54e40;
+  --color-accent-emphasis: #b54e40;
+  --color-accent-muted: rgba(181, 78, 64, 0.4);
+  --color-accent-subtle: rgba(181, 78, 64, 0.11);
 
   --color-social-reaction-bg-hover: #f4f4f5;
-  --color-social-reaction-bg-reacted-hover: rgba(204, 122, 111, 0.18);
+  --color-social-reaction-bg-reacted-hover: rgba(181, 78, 64, 0.17);
 }

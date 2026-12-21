@@ -36,13 +36,14 @@
   --vp-c-brand-2: #9a3d31;
   --vp-c-brand-3: #a84538;
   --vp-c-brand-soft: var(--cp-classic-soft);
+  --cp-focus-ring: 2px solid color-mix(in srgb, var(--vp-c-brand-1) 55%, transparent);
 
   --vp-code-color: #2f3136;
   --vp-code-bg: rgba(142, 150, 170, 0.1);
   --vp-code-block-bg: #fafafa;
 
   --cp-code-fg: #393a34;
-  --cp-code-comment: #7c8b7c;
+  --cp-code-comment: #647564;
   --cp-code-string: #b56959;
   --cp-code-keyword: #1e754f;
   --cp-code-number: #2f798a;
@@ -129,6 +130,13 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: color-mix(in srgb, var(--vp-c-text-1) 32%, transparent);
+}
+
+html.cp-theme-switching,
+html.cp-theme-switching *:not(.cp-nav-theme):not(.cp-nav-theme *),
+html.cp-theme-switching *::before,
+html.cp-theme-switching *::after {
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -77,14 +77,16 @@
 
   .vp-doc div[class*='language-'],
   .vp-doc .cp-code-block,
-  .scheme-run-block {
+  .scheme-run-block,
+  .pytutor-block {
     margin: 10pt 0 !important;
     border: 1px solid #d4d4d8 !important;
     border-radius: 6px !important;
     background: #fafafa !important;
   }
 
-  .vp-doc div[class*='language-']::after {
+  .vp-doc div[class*='language-']::after,
+  .pytutor-code-pane::after {
     display: none !important;
   }
 

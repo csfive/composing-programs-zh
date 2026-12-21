@@ -169,7 +169,17 @@
   transition:
     background-color 0.15s ease,
     color 0.15s ease,
-    opacity 0.15s ease;
+    opacity 0.15s ease,
+    transform 0.1s ease;
+}
+
+.scheme-run-block__btn:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 1px;
+}
+
+.scheme-run-block__btn:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 @media (max-width: 639px) {

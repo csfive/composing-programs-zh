@@ -68,7 +68,17 @@
   cursor: pointer;
   transition:
     background-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.cp-nav-btn:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 2px;
+}
+
+.cp-nav-btn:active {
+  transform: scale(0.95);
 }
 
 .cp-nav-btn svg {
@@ -205,6 +215,11 @@
   .Layout .VPNavBarMenu .VPNavBarMenuLink:hover {
     color: var(--vp-c-brand-1);
     background-color: color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent);
+  }
+
+  .Layout .VPNavBarMenu .VPNavBarMenuLink:focus-visible {
+    outline: var(--cp-focus-ring);
+    outline-offset: 2px;
   }
 
   .Layout .VPNavBarMenu .VPNavBarMenuLink.active {

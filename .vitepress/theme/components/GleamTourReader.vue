@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import { flattenGleamTrack, GLEAM_TOUR_TRACKS, type GleamTourTrackId } from '../../data/gleam-tour'
 
 const props = defineProps<{
   track: GleamTourTrackId
 }>()
 
+const drawerId = `cp-gleam-tour-drawer-${useId()}`
 const catalogOpen = ref(false)
 const currentIndex = ref(0)
 const isLoading = ref(true)
@@ -94,7 +95,7 @@ onUnmounted(() => {
         type="button"
         class="cp-gleam-tour__picker"
         :aria-expanded="catalogOpen"
-        aria-controls="cp-gleam-tour-drawer"
+        :aria-controls="drawerId"
         @click="catalogOpen = !catalogOpen"
       >
         <svg
@@ -169,14 +170,16 @@ onUnmounted(() => {
           :href="currentLesson.url"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="在 tour.gleam.run 新标签页中打开当前节"
           title="在 tour.gleam.run 中打开当前节"
         >
-          新标签页 ↗
+          <span class="cp-gleam-tour__ext-label">新标签页</span>
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
 
-    <div id="cp-gleam-tour-drawer" class="cp-gleam-tour__drawer" :aria-hidden="!catalogOpen">
+    <div :id="drawerId" class="cp-gleam-tour__drawer" :aria-hidden="!catalogOpen">
       <div class="cp-gleam-tour__drawer-inner">
         <div class="cp-gleam-tour__catalog">
           <div
@@ -280,13 +283,23 @@ onUnmounted(() => {
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .cp-gleam-tour__picker:hover,
 .cp-gleam-tour.is-catalog-open .cp-gleam-tour__picker {
   background: var(--vp-c-bg);
   border-color: var(--vp-c-divider);
+}
+
+.cp-gleam-tour__picker:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 1px;
+}
+
+.cp-gleam-tour__picker:active {
+  transform: scale(0.98);
 }
 
 .cp-gleam-tour__menu-icon,
@@ -349,12 +362,22 @@ onUnmounted(() => {
   cursor: pointer;
   transition:
     background-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .cp-gleam-tour__nav-btn:hover:not(:disabled) {
   color: var(--vp-c-brand-1);
   background: color-mix(in srgb, var(--vp-c-brand-1) 8%, transparent);
+}
+
+.cp-gleam-tour__nav-btn:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 1px;
+}
+
+.cp-gleam-tour__nav-btn:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 .cp-gleam-tour__nav-btn:disabled {
@@ -380,6 +403,10 @@ onUnmounted(() => {
 }
 
 .cp-gleam-tour__ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 6px;
   font-size: 12px;
   font-weight: 500;
   color: var(--vp-c-text-3);
@@ -390,6 +417,11 @@ onUnmounted(() => {
 
 .cp-gleam-tour__ext:hover {
   color: var(--vp-c-brand-1);
+}
+
+.cp-gleam-tour__ext:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 2px;
 }
 
 /* Collapsible grouped lesson catalog */
@@ -442,7 +474,7 @@ onUnmounted(() => {
 
 .cp-gleam-tour__items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(216px, 1fr));
   gap: 4px;
 }
 
@@ -468,6 +500,11 @@ onUnmounted(() => {
 .cp-gleam-tour__item:hover {
   background: color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent);
   color: var(--vp-c-brand-1);
+}
+
+.cp-gleam-tour__item:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 1px;
 }
 
 .cp-gleam-tour__item.is-active {
@@ -540,8 +577,15 @@ onUnmounted(() => {
 @media (max-width: 639px) {
   .cp-gleam-tour__picker-group,
   .cp-gleam-tour__picker-sep,
-  .cp-gleam-tour__ext {
+  .cp-gleam-tour__ext-label {
     display: none;
+  }
+
+  .cp-gleam-tour__ext {
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
   }
 
   .cp-gleam-tour__items {

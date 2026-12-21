@@ -143,12 +143,22 @@
   white-space: nowrap;
   transition:
     background-color 0.12s ease,
-    color 0.12s ease;
+    color 0.12s ease,
+    transform 0.1s ease;
 }
 
 .cp-search-clear:hover {
   background-color: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
+}
+
+.cp-search-clear:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 1px;
+}
+
+.cp-search-clear:active {
+  transform: scale(0.95);
 }
 
 .cp-search-list {
@@ -210,11 +220,21 @@
   cursor: pointer;
   transition:
     background-color 0.12s ease,
-    color 0.12s ease;
+    color 0.12s ease,
+    transform 0.1s ease;
 }
 
 .cp-search-scope-btn:hover {
   color: var(--vp-c-text-1);
+}
+
+.cp-search-scope-btn:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 1px;
+}
+
+.cp-search-scope-btn:active {
+  transform: scale(0.96);
 }
 
 .cp-search-scope-btn.is-active {
@@ -242,6 +262,11 @@
 .cp-search-item[data-selected='true'] {
   background-color: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
+}
+
+.cp-search-item:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
 }
 
 .cp-search-item-icon {
@@ -387,7 +412,17 @@
     transition:
       border-color 0.15s ease,
       color 0.15s ease,
-      background-color 0.15s ease;
+      background-color 0.15s ease,
+      transform 0.1s ease;
+  }
+
+  .cp-search-btn:focus-visible {
+    outline: var(--cp-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .cp-search-btn:active {
+    transform: scale(0.97);
   }
 
   .dark .cp-search-btn {

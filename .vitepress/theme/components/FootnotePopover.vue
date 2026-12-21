@@ -356,6 +356,7 @@ onUnmounted(() => {
 }
 
 .cp-fn-popover__jump {
+  border-radius: 4px;
   color: var(--vp-c-text-3);
   text-decoration: none;
   font-weight: 500;
@@ -364,6 +365,11 @@ onUnmounted(() => {
 
 .cp-fn-popover__jump:hover {
   color: var(--vp-c-brand-1);
+}
+
+.cp-fn-popover__jump:focus-visible {
+  outline: var(--cp-focus-ring);
+  outline-offset: 2px;
 }
 
 .cp-fn-popover__body {

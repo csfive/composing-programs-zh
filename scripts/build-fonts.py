@@ -68,13 +68,22 @@ def collect_site_chars() -> dict[str, object]:
     for fp in sorted((ROOT / "docs").rglob("*.md")):
         text = fp.read_text(encoding="utf-8")
         body_freq.update(text)
-        for line in text.splitlines():
+        lines = text.splitlines()
+        for idx, line in enumerate(lines):
             if re.match(r"^#{1,2}\s+", line):
                 all_h12.update(line)
             elif re.match(r"^#{3,6}\s+", line):
                 h34_outline.update(line)
                 bold_body.update(line)
+            elif (
+                idx + 1 < len(lines)
+                and "|" in line
+                and re.match(r"^\s*\|?[\s:-]+\|[\s|:-]*$", lines[idx + 1])
+            ):
+                bold_body.update(line)
         for m in re.finditer(r"\*\*([^*]+)\*\*", text):
+            bold_body.update(m.group(1))
+        for m in re.finditer(r"<(?:strong|th)\b[^>]*>([^<]+)</(?:strong|th)>", text):
             bold_body.update(m.group(1))
 
     # Extract actual string literals from .vitepress/config.ts and .vue templates (ignore code/comments)
