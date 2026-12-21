@@ -48,6 +48,8 @@
 
 .Layout .VPNavBar .appearance,
 .Layout .VPNavBar .social-links,
+.Layout .VPNavBar .extra,
+.Layout .VPNavBar .hamburger,
 .Layout .VPNavScreen .VPNavScreenAppearance,
 .Layout .VPNavScreen .VPNavScreenSocialLinks {
   display: none;
@@ -63,30 +65,6 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-}
-
-.cp-nav-edition {
-  height: 26px;
-  padding: 0 8px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 7px;
-  background-color: var(--vp-c-bg-soft);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--vp-c-text-2);
-  white-space: nowrap;
-}
-
-.cp-nav-edition.is-3ed:hover {
-  border-color: color-mix(in srgb, var(--cp-3ed-accent) 40%, transparent);
-  background-color: var(--cp-3ed-soft);
-  color: var(--cp-3ed-accent);
-}
-
-.cp-nav-edition.is-classic:hover {
-  border-color: color-mix(in srgb, var(--cp-classic-accent) 40%, transparent);
-  background-color: var(--cp-classic-soft);
-  color: var(--cp-classic-accent);
 }
 
 .cp-nav-sep {
@@ -121,6 +99,30 @@
 
 .cp-nav-btn:hover svg {
   opacity: 1;
+}
+
+.cp-nav-edition {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 7px;
+  background-color: var(--vp-c-bg-soft);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+.cp-nav-edition.is-3ed:hover {
+  border-color: color-mix(in srgb, var(--cp-3ed-accent) 40%, transparent);
+  background-color: var(--cp-3ed-soft);
+  color: var(--cp-3ed-accent);
+}
+
+.cp-nav-edition.is-classic:hover {
+  border-color: color-mix(in srgb, var(--cp-classic-accent) 40%, transparent);
+  background-color: var(--cp-classic-soft);
+  color: var(--cp-classic-accent);
 }
 
 .cp-nav-github {
@@ -168,61 +170,16 @@
 }
 
 @media (min-width: 768px) {
+  .cp-nav-edition {
+    display: none;
+  }
+
   .cp-nav-sep {
     display: block;
     width: 1px;
     height: 20px;
     margin: 0 6px;
     background-color: var(--vp-c-divider);
-  }
-}
-
-@media (min-width: 960px) {
-  .Layout .VPNavBar .wrapper,
-  .Layout .VPNavBar.has-sidebar .wrapper {
-    position: relative;
-    max-width: var(--vp-layout-max-width);
-    margin: 0 auto;
-    padding: 0;
-  }
-
-  .Layout .VPNavBar .container,
-  .Layout .VPNavBar.has-sidebar .container {
-    position: relative;
-    max-width: var(--vp-layout-max-width);
-    margin: 0 auto;
-    padding: 0 26px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-  }
-
-  .Layout .VPNavBar .title,
-  .Layout .VPNavBar.has-sidebar .title {
-    position: static;
-    width: auto;
-    padding: 0;
-    height: var(--vp-nav-height);
-    background: transparent;
-  }
-
-  .Layout .VPNavBarTitle .title {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .Layout .VPNavBarTitle .logo {
-    height: 26px;
-    width: 26px;
-  }
-
-  .Layout .VPNavBar .content,
-  .Layout .VPNavBar.has-sidebar .content {
-    position: static;
-    padding: 0;
-    flex: 1 1 auto;
-    min-width: 0;
   }
 
   .Layout .VPNavBar .content-body,
@@ -276,13 +233,54 @@
   .Layout .VPNavBar .cp-nav-actions {
     order: 3;
   }
+}
 
-  .cp-nav-edition {
-    display: none;
+@media (min-width: 960px) {
+  .Layout .VPNavBar .wrapper,
+  .Layout .VPNavBar.has-sidebar .wrapper {
+    position: relative;
+    max-width: var(--vp-layout-max-width);
+    margin: 0 auto;
+    padding: 0;
   }
 
-  .Layout .VPNavBar .extra {
-    order: 4;
+  .Layout .VPNavBar .container,
+  .Layout .VPNavBar.has-sidebar .container {
+    position: relative;
+    max-width: var(--vp-layout-max-width);
+    margin: 0 auto;
+    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .Layout .VPNavBar .title,
+  .Layout .VPNavBar.has-sidebar .title {
+    position: static;
+    width: auto;
+    padding: 0;
+    height: var(--vp-nav-height);
+    background: transparent;
+  }
+
+  .Layout .VPNavBarTitle .title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .Layout .VPNavBarTitle .logo {
+    height: 26px;
+    width: 26px;
+  }
+
+  .Layout .VPNavBar .content,
+  .Layout .VPNavBar.has-sidebar .content {
+    position: static;
+    padding: 0;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 }
 

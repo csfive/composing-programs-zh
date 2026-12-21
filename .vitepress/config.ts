@@ -212,6 +212,12 @@ export default defineConfig({
     darkModeSwitchLabel: '主题',
     lightModeSwitchTitle: '切换到浅色模式',
     darkModeSwitchTitle: '切换到深色模式',
+    notFound: {
+      title: '页面未找到',
+      quote: '这个页面可能已经移动或不存在，请检查链接或返回首页继续阅读。',
+      linkLabel: '返回首页',
+      linkText: '返回首页',
+    },
   },
 })
 

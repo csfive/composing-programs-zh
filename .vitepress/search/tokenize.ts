@@ -51,24 +51,33 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-function extractQueryTerms(query: string): string[] {
+function extractExactTerms(query: string): string[] {
   const trimmed = query.trim()
   if (!trimmed) return []
-  const terms = new Set<string>()
-  for (const part of trimmed.split(/\s+/)) {
-    if (part) terms.add(part)
-  }
-  for (const tok of tokenizeCjkAware(trimmed)) {
+  const parts = [...new Set(trimmed.split(/\s+/).filter(Boolean))]
+  return parts.sort((a, b) => b.length - a.length)
+}
+
+function extractFallbackTerms(query: string): string[] {
+  const terms = new Set<string>(extractExactTerms(query))
+  for (const tok of tokenizeCjkAware(query)) {
     if (tok.length >= 2 || /^[A-Za-z0-9_]+$/.test(tok)) {
       terms.add(tok)
     }
   }
-  // Prefer longer terms first so full-phrase matches win over sub-bigrams
   return [...terms].sort((a, b) => b.length - a.length)
 }
 
+function selectHighlightTerms(text: string, query: string): string[] {
+  const lower = text.toLowerCase()
+  const exact = extractExactTerms(query)
+  const matchedExact = exact.filter((term) => lower.includes(term.toLowerCase()))
+  if (matchedExact.length > 0) return matchedExact
+  return extractFallbackTerms(query)
+}
+
 export function highlightQuerySpans(text: string, query: string): HighlightSpan[] {
-  const terms = extractQueryTerms(query)
+  const terms = selectHighlightTerms(text, query)
   if (!text || terms.length === 0) return [{ text, matched: false }]
 
   const pattern = new RegExp(`(${terms.map(escapeRegExp).join('|')})`, 'gi')
@@ -89,7 +98,7 @@ export function extractContextSnippet(
   const normalized = rawText.replace(/\s+/g, ' ').trim()
   if (!normalized) return null
 
-  const terms = extractQueryTerms(query)
+  const terms = selectHighlightTerms(normalized, query)
   if (terms.length === 0) return null
 
   const lower = normalized.toLowerCase()

@@ -260,6 +260,10 @@
   border-radius: 0;
 }
 
+.vp-doc .cp-code-block div[class*='language-'] > span.lang {
+  display: none;
+}
+
 @media (max-width: 639px) {
   .vp-doc div[class*='language-']::after {
     content: '';

@@ -148,7 +148,7 @@ def main() -> int:
                 "Scheme run icon button missing on focus"
             )
 
-            # 3ed examples: titled code blocks with Python icon + download links
+            # 3ed examples: titled code blocks with Python icon + hidden redundant lang badge
             page.goto(f"{base}/3ed/examples", wait_until="networkidle")
             page.wait_for_timeout(350)
             assert_no_overflow(page, "desktop /3ed/examples")
@@ -156,8 +156,33 @@ def main() -> int:
                 "Expected 2 Python-icon titled code blocks on /3ed/examples"
             )
             assert page.locator(".cp-code-block__title").all_inner_texts() == ["link.py", "tree.py"]
+            assert not page.locator(".cp-code-block span.lang").first.is_visible(), (
+                "Redundant language label inside titled code block should be hidden"
+            )
 
-            # 2. Mobile checks (390x844)
+            # Localized Chinese 404 page
+            page.goto(f"{base}/does-not-exist", wait_until="networkidle")
+            page.wait_for_timeout(200)
+            assert page.get_by_text("页面未找到").is_visible(), "404 page is not localized to Chinese"
+
+            # 2. Tablet checks (820x1024): no ghost extra menu, no duplicate edition switcher
+            tctx = browser.new_context(viewport={"width": 820, "height": 1024})
+            tctx.route("**/*", block_external)
+            tpage = tctx.new_page()
+            tpage.on("pageerror", lambda err: page_errors.append(str(err)))
+            tpage.goto(f"{base}/1/3", wait_until="networkidle")
+            tpage.wait_for_timeout(250)
+            assert_no_overflow(tpage, "tablet /1/3")
+            assert tpage.locator(".VPNavBarMenu").is_visible(), "Tablet nav menu should be visible"
+            assert not tpage.locator(".cp-nav-edition").is_visible(), (
+                "Mobile edition pill should be hidden at 820px tablet width"
+            )
+            assert not tpage.locator(".VPNavBar .extra").is_visible(), (
+                "Empty VPNavBarExtra overflow button should be hidden"
+            )
+            tctx.close()
+
+            # 3. Mobile checks (390x844): edition pill visible, redundant top hamburger hidden
             mctx = browser.new_context(
                 viewport={"width": 390, "height": 844},
                 has_touch=True,
@@ -174,6 +199,9 @@ def main() -> int:
                 assert_no_overflow(mpage, f"mobile {path}")
                 assert mpage.locator(".cp-nav-edition").is_visible(), (
                     f"Mobile edition switcher missing on {path}"
+                )
+                assert not mpage.locator(".VPNavBar .hamburger").is_visible(), (
+                    f"Redundant mobile top hamburger should be hidden on {path}"
                 )
 
             browser.close()

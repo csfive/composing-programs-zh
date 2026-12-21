@@ -11,10 +11,14 @@ describe('CJK-aware search tokenization and snippet highlighting', () => {
     expect(tokens).toContain('环境')
   })
 
-  it('highlights longest matching query terms without duplicating text', () => {
-    const spans = highlightQuerySpans('1.6 高阶函数与抽象', '高阶函数')
-    expect(spans.map((s) => s.text).join('')).toBe('1.6 高阶函数与抽象')
-    expect(spans).toContainEqual({ text: '高阶函数', matched: true })
+  it('prefers exact query phrase highlighting over noisy sub-tokens when present', () => {
+    const spans = highlightQuerySpans('高阶函数可以把函数作为返回值', '高阶函数')
+    expect(spans.map((s) => s.text).join('')).toBe('高阶函数可以把函数作为返回值')
+    expect(spans.filter((s) => s.matched).map((s) => s.text)).toEqual(['高阶函数'])
+
+    // Falls back to segmented sub-tokens when exact phrase is absent
+    const fallback = highlightQuerySpans('1.6.9 函数装饰器', '高阶函数')
+    expect(fallback.filter((s) => s.matched).map((s) => s.text)).toEqual(['函数'])
   })
 
   it('extracts a centered context snippet around the matched query', () => {
