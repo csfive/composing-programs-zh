@@ -410,7 +410,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="pytutor-block pytutor-card" tabindex="0" @keydown="onRootKeydown">
+  <div class="pytutor-block" tabindex="0" @keydown="onRootKeydown">
     <div class="pytutor-block__bar">
       <div class="pytutor-bar__left">
         <span class="pytutor-block__label">环境图</span>
@@ -593,7 +593,6 @@ onUnmounted(() => {
               class="pytutor-frame-card"
               :class="{
                 'pytutor-frame-card--highlighted': frame.highlighted,
-                'pytutor-frame--highlighted': frame.highlighted,
                 'pytutor-frame-card--returned': !frame.active,
               }"
             >

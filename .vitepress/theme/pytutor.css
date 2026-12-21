@@ -291,11 +291,6 @@
   color: var(--cp-code-symbol);
 }
 
-.pytutor-tok--punct,
-.pytutor-tok--bracket {
-  color: var(--cp-code-bracket);
-}
-
 .pytutor-tok--plain,
 .pytutor-tok--ident {
   color: var(--cp-code-fg);
@@ -726,15 +721,6 @@
 
 .pytutor-dict-val {
   text-align: right;
-}
-
-/* Repr heap card */
-.pytutor-repr-val {
-  padding: 6px 10px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  color: var(--vp-c-text-2);
-  white-space: nowrap;
 }
 
 /* SVG Arrow Overlay */

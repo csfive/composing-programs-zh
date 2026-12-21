@@ -285,7 +285,6 @@ onUnmounted(() => {
             文末 ↓
           </a>
         </div>
-        <!-- eslint-disable-next-line vue/no-v-html -->
         <div class="cp-fn-popover__body" v-html="noteHtml" />
       </div>
     </Transition>
