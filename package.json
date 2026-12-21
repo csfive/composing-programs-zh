@@ -16,15 +16,15 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@types/bun": "^1.4.5",
     "cf": "^1.1.0",
-    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-footnote": "^4.1.0",
     "markdown-it-mathjax3": "^4.3.2",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "typescript": "^5.9.3",
     "vitepress": "^1.6.4",
     "vitepress-plugin-comment-with-giscus": "^1.1.15",
     "vue": "^3.5.47",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.3"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
