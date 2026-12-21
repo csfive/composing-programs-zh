@@ -297,6 +297,11 @@
 }
 
 .cp-source-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
   margin: 0 0 12px;
   font-size: 13px;
   color: var(--vp-c-text-3);
@@ -311,6 +316,20 @@
 
 .cp-source-link a:hover {
   color: var(--vp-c-brand-1);
+}
+
+.cp-source-link a.cp-edition-switch {
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+}
+
+.cp-source-link a.cp-edition-switch.is-3ed:hover {
+  color: var(--cp-3ed-accent);
+}
+
+.cp-source-link a.cp-edition-switch.is-classic:hover {
+  color: var(--cp-classic-accent);
 }
 
 .cp-continue-reading {

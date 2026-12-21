@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { useData } from 'vitepress'
+import { useData, useRoute, withBase } from 'vitepress'
 import { computed, onMounted, ref } from 'vue'
 import { data as buildStars } from '../../data/stars.data'
+import { getOppositeEditionTarget } from '../edition-map'
 
 const REPO = 'csfive/composing-programs-zh'
 const CACHE_KEY = 'cp-gh-stars-v2'
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000
 
 const { isDark, theme } = useData()
+const route = useRoute()
 const stars = ref<number>(buildStars.stars)
+const mobileEditionTarget = computed(() => getOppositeEditionTarget(route.path))
 
 const formattedStars = computed(() =>
   stars.value >= 1000 ? `${(stars.value / 1000).toFixed(1)}k` : stars.value.toLocaleString(),
@@ -84,6 +87,16 @@ onMounted(async () => {
 
 <template>
   <div class="cp-nav-actions">
+    <a
+      class="cp-nav-btn cp-nav-edition"
+      :class="`is-${mobileEditionTarget.edition}`"
+      :href="withBase(mobileEditionTarget.path)"
+      :aria-label="mobileEditionTarget.ariaLabel"
+      :title="mobileEditionTarget.ariaLabel"
+    >
+      {{ mobileEditionTarget.shortLabel }}
+    </a>
+
     <span class="cp-nav-sep" aria-hidden="true" />
 
     <a

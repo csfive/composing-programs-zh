@@ -65,6 +65,30 @@
   gap: 4px;
 }
 
+.cp-nav-edition {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 7px;
+  background-color: var(--vp-c-bg-soft);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+.cp-nav-edition.is-3ed:hover {
+  border-color: color-mix(in srgb, var(--cp-3ed-accent) 40%, transparent);
+  background-color: var(--cp-3ed-soft);
+  color: var(--cp-3ed-accent);
+}
+
+.cp-nav-edition.is-classic:hover {
+  border-color: color-mix(in srgb, var(--cp-classic-accent) 40%, transparent);
+  background-color: var(--cp-classic-soft);
+  color: var(--cp-classic-accent);
+}
+
 .cp-nav-sep {
   display: none;
 }
@@ -251,6 +275,10 @@
 
   .Layout .VPNavBar .cp-nav-actions {
     order: 3;
+  }
+
+  .cp-nav-edition {
+    display: none;
   }
 
   .Layout .VPNavBar .extra {
