@@ -19,7 +19,7 @@ sourceTitle: 'Appendix: Examples'
 
 如果要将链表显示为盒与指针图，可以把它的 `repr` 或 `str` 输出粘贴到[绘图工具](https://composingprograms.com/3ed/draw)中。
 
-```python
+```python [link.py]
 from __future__ import annotations
 from dataclasses import dataclass
 
@@ -73,7 +73,7 @@ def format_link(s: Link):
 
 [绘图工具](https://composingprograms.com/3ed/draw)可以根据树的 `repr` 或 `str` 输出画出对应的树图。
 
-```python
+```python [tree.py]
 from __future__ import annotations
 from dataclasses import dataclass, field
 

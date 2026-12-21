@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import footnotePlugin from 'markdown-it-footnote'
 import { createMarkdownRenderer } from 'vitepress'
 import { describe, expect, it } from 'bun:test'
+import { codeTitlePlugin, extractFenceTitle } from './code-title'
 import { imageDimensionsPlugin, readLocalImageDimensions } from './image-dimensions'
 import {
   buildPythonTutorUrl,
@@ -215,5 +216,33 @@ describe('imageDimensionsPlugin', () => {
     expect(html).toContain('width="773"')
     expect(html).toContain('height="423"')
     expect(html).toContain('decoding="async"')
+  })
+})
+
+describe('codeTitlePlugin', () => {
+  it('extracts filename titles from fence info strings', () => {
+    expect(extractFenceTitle('python [tree.py]')).toBe('tree.py')
+    expect(extractFenceTitle('text [haiku.txt]')).toBe('haiku.txt')
+    expect(extractFenceTitle('python')).toBeNull()
+    expect(extractFenceTitle('python []')).toBeNull()
+  })
+
+  it('wraps standalone titled code fences with a file header and escapes HTML', () => {
+    const md = createMockMd()
+    codeTitlePlugin(md as never)
+
+    const plain = md.renderer.rules.fence([{ info: 'python', content: 'x = 1\n' }], 0, {}, {}, {})
+    expect(plain).toBe('DEFAULT:python:x = 1\n')
+
+    const titled = md.renderer.rules.fence(
+      [{ info: 'python [tree.py]', content: 'x = 1\n' }],
+      0,
+      {},
+      {},
+      {},
+    )
+    expect(titled).toContain('<div class="cp-code-block">')
+    expect(titled).toContain('<span class="cp-code-block__title">tree.py</span>')
+    expect(titled).toContain('DEFAULT:python [tree.py]:x = 1\n')
   })
 })

@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import footnotePlugin from 'markdown-it-footnote'
 import { defineConfig, type DefaultTheme } from 'vitepress'
+import { codeTitlePlugin } from './markdown/code-title'
 import { imageDimensionsPlugin } from './markdown/image-dimensions'
 import { pytutorFencePlugin } from './markdown/pytutor-fence'
 import { schemeFencePlugin } from './markdown/scheme-fence'
@@ -96,6 +97,7 @@ export default defineConfig({
     config(md) {
       md.use(footnotePlugin)
       imageDimensionsPlugin(md, PUBLIC_DIR)
+      codeTitlePlugin(md)
       pytutorFencePlugin(md)
       schemeFencePlugin(md)
       videoEmbedPlugin(md)
