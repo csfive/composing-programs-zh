@@ -171,21 +171,40 @@ onUnmounted(() => {
         v-if="modified"
         type="button"
         class="scheme-run-block__btn"
+        aria-label="重置代码"
         title="恢复初始代码"
         @mousedown.prevent
         @click="resetCode"
       >
-        重置
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
       </button>
       <button
         type="button"
         class="scheme-run-block__btn scheme-run-block__btn--run"
+        aria-label="运行代码"
         :title="`运行 (${runShortcutHint})`"
         :disabled="running"
         @mousedown.prevent
         @click="runNow"
       >
-        运行
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path
+            d="M4.5 3.25a.75.75 0 0 1 1.14-.64l7.25 4.75a.75.75 0 0 1 0 1.28l-7.25 4.75A.75.75 0 0 1 4.5 12.75v-9.5Z"
+          />
+        </svg>
       </button>
     </div>
     <span v-else class="scheme-run-block__badge" aria-hidden="true">
