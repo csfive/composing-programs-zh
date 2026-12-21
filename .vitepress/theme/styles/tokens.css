@@ -15,14 +15,14 @@
   --vp-sidebar-bg-color: var(--vp-c-bg);
   --vp-nav-bg-color: color-mix(in srgb, var(--vp-c-bg) 88%, transparent);
 
-  --cp-classic-accent: #c05b4d;
-  --cp-classic-soft: rgba(204, 122, 111, 0.12);
+  --cp-classic-accent: #b54e40;
+  --cp-classic-soft: rgba(181, 78, 64, 0.11);
   --cp-3ed-accent: #3e608c;
   --cp-3ed-soft: rgba(62, 96, 140, 0.11);
 
   --vp-c-brand-1: var(--cp-classic-accent);
-  --vp-c-brand-2: #a5473a;
-  --vp-c-brand-3: #b34f41;
+  --vp-c-brand-2: #9a3d31;
+  --vp-c-brand-3: #a84538;
   --vp-c-brand-soft: var(--cp-classic-soft);
 
   --vp-code-color: #2f3136;
@@ -30,7 +30,7 @@
   --vp-code-block-bg: #fafafa;
 
   --cp-code-fg: #393a34;
-  --cp-code-comment: #a0ada0;
+  --cp-code-comment: #7c8b7c;
   --cp-code-string: #b56959;
   --cp-code-keyword: #1e754f;
   --cp-code-number: #2f798a;

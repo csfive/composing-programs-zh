@@ -14,5 +14,11 @@
 ## 贡献者列表
 
 <a href="https://github.com/csfive/composing-programs-zh/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=csfive/composing-programs-zh" alt="贡献者列表" loading="lazy" decoding="async" />
+  <img
+    src="https://contrib.rocks/image?repo=csfive/composing-programs-zh"
+    alt="贡献者列表"
+    loading="lazy"
+    decoding="async"
+    @error="$event.target.replaceWith('在 GitHub 上查看贡献者列表 →')"
+  />
 </a>
