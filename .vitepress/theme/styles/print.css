@@ -21,7 +21,7 @@
   .pytutor-controls,
   .pytutor-block__open,
   .scheme-run-block__actions,
-  .scheme-run-block__badge,
+  .scheme-run-block__idle,
   .vp-doc div[class*='language-'] button.copy,
   .vp-doc .header-anchor {
     display: none !important;
@@ -95,10 +95,17 @@
     word-break: break-word !important;
   }
 
+  .pytutor-diagram-wrap::before,
+  .pytutor-diagram-wrap::after {
+    display: none !important;
+  }
+
   .pytutor-code-pane,
   .pytutor-diagram {
     max-height: none !important;
     overflow: visible !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
   }
 
   .vp-doc a {

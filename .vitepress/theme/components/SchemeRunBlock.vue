@@ -4,7 +4,12 @@ import '../scheme.css'
 import { EditorView, keymap } from '@codemirror/view'
 import { EditorState, Compartment } from '@codemirror/state'
 import { defaultKeymap } from '@codemirror/commands'
-import { HighlightStyle, StreamLanguage, syntaxHighlighting } from '@codemirror/language'
+import {
+  bracketMatching,
+  HighlightStyle,
+  StreamLanguage,
+  syntaxHighlighting,
+} from '@codemirror/language'
 import { tags } from '@lezer/highlight'
 import { scheme } from '@codemirror/legacy-modes/mode/scheme'
 import { useSchemePageSession } from '../composables/useSchemePageSession'
@@ -86,6 +91,7 @@ const editorExtensions = () => [
     ...defaultKeymap,
   ]),
   syntaxHighlighting(highlightStyle, { fallback: true }),
+  bracketMatching(),
   StreamLanguage.define(scheme),
   readOnly.of(EditorState.readOnly.of(true)),
   EditorView.lineWrapping,
@@ -164,70 +170,70 @@ onUnmounted(() => {
 <template>
   <div
     class="scheme-run-block"
-    :class="{ 'scheme-run-block--running': running, 'scheme-run-block--focused': focused }"
+    :class="{
+      'scheme-run-block--running': running,
+      'scheme-run-block--focused': focused,
+      'scheme-run-block--modified': modified,
+    }"
   >
-    <div v-if="focused || modified" class="scheme-run-block__actions">
-      <button
-        v-if="modified"
-        type="button"
-        class="scheme-run-block__btn"
-        aria-label="重置代码"
-        title="恢复初始代码"
-        @mousedown.prevent
-        @click="resetCode"
-      >
-        <svg
-          width="13"
-          height="13"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-          <path d="M3 3v5h5" />
-        </svg>
-      </button>
-      <button
-        type="button"
-        class="scheme-run-block__btn scheme-run-block__btn--run"
-        aria-label="运行代码"
-        :title="`运行 (${runShortcutHint})`"
-        :disabled="running"
-        @mousedown.prevent
-        @click="runNow"
-      >
-        <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path
-            d="M4.5 3.25a.75.75 0 0 1 1.14-.64l7.25 4.75a.75.75 0 0 1 0 1.28l-7.25 4.75A.75.75 0 0 1 4.5 12.75v-9.5Z"
-          />
-        </svg>
-      </button>
-    </div>
-    <span v-else class="scheme-run-block__badge" aria-hidden="true">
-      <svg
-        width="11"
-        height="11"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M12 20h9" />
-        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-      </svg>
-      <span>scheme</span>
-    </span>
     <div ref="editorHost" class="scheme-run-block__editor" />
-    <pre
-      v-if="output || running"
-      class="scheme-run-block__output"
-      :class="{ 'scheme-run-block__output--error': outputError }"
-      >{{ running && !output ? '…' : output }}</pre>
+    <div class="scheme-run-block__bar">
+      <div class="scheme-run-block__result">
+        <template v-if="output || running">
+          <span
+            class="scheme-run-block__prompt"
+            :class="{ 'scheme-run-block__prompt--error': outputError }"
+            aria-hidden="true"
+            >⇒</span
+          >
+          <pre
+            class="scheme-run-block__output"
+            :class="{ 'scheme-run-block__output--error': outputError }"
+            >{{ running && !output ? '…' : output }}</pre>
+        </template>
+        <span v-else class="scheme-run-block__idle">scheme</span>
+      </div>
+      <div class="scheme-run-block__actions">
+        <button
+          v-if="modified"
+          type="button"
+          class="scheme-run-block__btn"
+          aria-label="重置代码"
+          title="恢复初始代码"
+          @mousedown.prevent
+          @click="resetCode"
+        >
+          <svg
+            width="13.5"
+            height="13.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="scheme-run-block__btn scheme-run-block__btn--run"
+          aria-label="运行代码"
+          :title="`运行 (${runShortcutHint})`"
+          :disabled="running"
+          @mousedown.prevent
+          @click="runNow"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M4.5 3.25a.75.75 0 0 1 1.14-.64l7.25 4.75a.75.75 0 0 1 0 1.28l-7.25 4.75A.75.75 0 0 1 4.5 12.75v-9.5Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
   </div>
 </template>

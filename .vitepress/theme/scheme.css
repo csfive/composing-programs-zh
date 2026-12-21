@@ -1,94 +1,22 @@
 /*
- * Runnable scheme blocks mirror the default-theme code block: same background,
- * radius and rhythm. The code is editable and its output is shown below it,
- * separated by a divider.
+ * Runnable Scheme blocks: clean editable code body paired with a compact
+ * bottom result/action bar using the same material and borderless button
+ * language as PythonTutorBlock and cp-code-block.
  */
 
 .scheme-run-block {
   position: relative;
   margin: 16px -24px;
   background-color: var(--vp-code-block-bg);
-  transition: border-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
   overflow: hidden;
 }
 
 .scheme-run-block--focused {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1) 45%, var(--vp-c-divider));
-}
-
-.scheme-run-block__badge {
-  position: absolute;
-  top: 6px;
-  right: 12px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--vp-c-text-3);
-  opacity: 0.72;
-  pointer-events: none;
-  user-select: none;
-  transition:
-    color 0.15s ease,
-    opacity 0.15s ease;
-}
-
-.scheme-run-block:hover .scheme-run-block__badge,
-.scheme-run-block--focused .scheme-run-block__badge {
-  color: var(--vp-c-brand-1);
-  opacity: 1;
-}
-
-.scheme-run-block__actions {
-  position: absolute;
-  top: 7px;
-  right: 10px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.scheme-run-block__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background-color: var(--vp-c-bg);
-  color: var(--vp-c-text-2);
-  cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.scheme-run-block__btn:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1) 45%, var(--vp-c-divider));
-  color: var(--vp-c-brand-1);
-}
-
-.scheme-run-block__btn--run {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1) 35%, var(--vp-c-divider));
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-}
-
-.scheme-run-block__btn--run:hover:not(:disabled) {
-  border-color: var(--vp-c-brand-1);
-  background-color: color-mix(in srgb, var(--vp-c-brand-1) 18%, transparent);
-}
-
-.scheme-run-block__btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 48%, var(--vp-c-divider));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--vp-c-brand-1) 12%, transparent);
 }
 
 @media (min-width: 640px) {
@@ -98,9 +26,10 @@
   }
 }
 
-/* The code area is editable, so it shows a text cursor. */
+/* Editable CodeMirror region */
 .scheme-run-block__editor .cm-content {
   cursor: text;
+  padding: 0 20px;
 }
 
 .scheme-run-block__editor .cm-editor {
@@ -114,17 +43,31 @@
 }
 
 .scheme-run-block__editor .cm-scroller {
-  padding: 20px 0;
+  padding: 14px 0;
   font-family: var(--vp-font-family-mono);
   line-height: var(--vp-code-line-height);
 }
 
-.scheme-run-block__editor .cm-content {
-  padding: 0 24px;
-}
-
 .scheme-run-block__editor .cm-line {
   padding: 0;
+}
+
+.scheme-run-block__editor .cm-editor .cm-matchingBracket,
+.scheme-run-block__editor .cm-editor .cm-nonmatchingBracket {
+  background-color: transparent;
+  outline: none;
+}
+
+.scheme-run-block--focused .scheme-run-block__editor .cm-editor.cm-focused .cm-matchingBracket {
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  border-radius: 3px;
+}
+
+.scheme-run-block--focused .scheme-run-block__editor .cm-editor.cm-focused .cm-nonmatchingBracket {
+  background-color: var(--vp-c-danger-soft);
+  color: var(--vp-c-danger-1);
+  border-radius: 3px;
 }
 
 /*
@@ -140,16 +83,51 @@
   border-left-color: var(--vp-c-white);
 }
 
-/* The result is not editable: dim it and split it from the code above. */
+/* Integrated bottom result & actions strip */
+.scheme-run-block__bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  padding: 5px 8px 5px 20px;
+  border-top: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.scheme-run-block__result {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.scheme-run-block__prompt {
+  flex-shrink: 0;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  line-height: var(--vp-code-line-height);
+  color: var(--vp-c-text-3);
+  user-select: none;
+}
+
+.scheme-run-block__prompt--error {
+  color: var(--vp-c-danger-1);
+}
+
 .scheme-run-block__output {
   margin: 0;
-  padding: 8px 24px 20px;
+  padding: 0;
+  flex: 1 1 auto;
+  min-width: 0;
   font-family: var(--vp-font-family-mono);
   font-size: var(--vp-code-font-size);
   line-height: var(--vp-code-line-height);
   color: var(--vp-c-text-2);
-  border-top: 1px solid var(--vp-c-divider);
   white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .scheme-run-block--running .scheme-run-block__output {
@@ -158,4 +136,65 @@
 
 .scheme-run-block__output--error {
   color: var(--vp-c-danger-1);
+}
+
+.scheme-run-block__idle {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  line-height: 22px;
+  color: var(--vp-c-text-3);
+  opacity: 0.78;
+  user-select: none;
+}
+
+.scheme-run-block__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.scheme-run-block__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vp-c-text-3);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+@media (max-width: 639px) {
+  .scheme-run-block__btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.scheme-run-block__btn:hover:not(:disabled) {
+  color: var(--vp-c-brand-1);
+  background-color: color-mix(in srgb, var(--vp-c-brand-1) 8%, transparent);
+}
+
+.scheme-run-block:hover .scheme-run-block__btn--run:not(:disabled),
+.scheme-run-block--focused .scheme-run-block__btn--run:not(:disabled),
+.scheme-run-block--modified .scheme-run-block__btn--run:not(:disabled) {
+  color: var(--vp-c-brand-1);
+}
+
+.scheme-run-block__btn--run:hover:not(:disabled) {
+  background-color: var(--vp-c-brand-soft);
+}
+
+.scheme-run-block__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
