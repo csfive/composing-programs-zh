@@ -13,6 +13,7 @@ import SourceLink from './components/SourceLink.vue'
 import VideoEmbed from './components/VideoEmbed.vue'
 import { useReadingHistory } from './composables/useReadingHistory'
 
+const GleamTourReader = defineAsyncComponent(() => import('./components/GleamTourReader.vue'))
 const PythonTutorBlock = defineAsyncComponent(() => import('./components/PythonTutorBlock.vue'))
 const SchemeRunBlock = defineAsyncComponent(() => import('./components/SchemeRunBlock.vue'))
 
@@ -41,6 +42,7 @@ const theme: Theme = {
   },
   enhanceApp(ctx) {
     DefaultTheme.enhanceApp?.(ctx)
+    ctx.app.component('GleamTourReader', GleamTourReader)
     ctx.app.component('PythonTutorBlock', PythonTutorBlock)
     ctx.app.component('SchemeRunBlock', SchemeRunBlock)
     ctx.app.component('VideoEmbed', VideoEmbed)

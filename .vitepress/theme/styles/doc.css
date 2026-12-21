@@ -77,7 +77,9 @@
 }
 
 .vp-doc
-  a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open):not(.cp-video-embed__ext) {
+  a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open):not(
+    .cp-video-embed__ext
+  ):not(.cp-gleam-tour__ext) {
   color: var(--vp-c-brand-1);
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
@@ -90,7 +92,7 @@
 .vp-doc
   a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open):not(
     .cp-video-embed__ext
-  ):hover {
+  ):not(.cp-gleam-tour__ext):hover {
   color: var(--vp-c-brand-2);
   text-decoration-color: var(--vp-c-brand-2);
 }
@@ -145,6 +147,16 @@
 }
 
 .vp-doc a.cp-video-embed__ext:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.vp-doc a.cp-gleam-tour__ext {
+  color: var(--vp-c-text-3);
+  text-decoration: none;
+}
+
+.vp-doc a.cp-gleam-tour__ext:hover {
   color: var(--vp-c-brand-1);
   text-decoration: none;
 }

@@ -159,6 +159,11 @@
     margin: 0 auto;
   }
 
+  .Layout .VPDoc:not(.has-aside) .content-container:has(.cp-gleam-tour) {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
   .Layout .VPDoc .aside {
     flex: 0 0 204px;
     max-width: 204px;
