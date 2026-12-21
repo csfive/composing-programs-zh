@@ -157,39 +157,3 @@ export function highlightQuerySpans(text: string, query: string): HighlightSpan[
     matched: lowerTerms.has(part.toLowerCase()),
   }))
 }
-
-export function extractContextSnippet(
-  rawText: string,
-  query: string,
-  maxLength = 84,
-): HighlightSpan[] | null {
-  const normalized = rawText.replace(/\s+/g, ' ').trim()
-  if (!normalized) return null
-
-  const terms = selectHighlightTerms(normalized, query)
-  if (terms.length === 0) return null
-
-  const lower = normalized.toLowerCase()
-  let bestIdx = -1
-  let bestLen = 0
-
-  for (const term of terms) {
-    const idx = lower.indexOf(term.toLowerCase())
-    if (idx !== -1) {
-      bestIdx = idx
-      bestLen = term.length
-      break
-    }
-  }
-
-  if (bestIdx === -1) return null
-
-  const lead = Math.max(12, Math.floor((maxLength - bestLen) * 0.35))
-  const start = Math.max(0, bestIdx - lead)
-  const end = Math.min(normalized.length, start + maxLength)
-  const prefix = start > 0 ? '…' : ''
-  const suffix = end < normalized.length ? '…' : ''
-  const slice = `${prefix}${normalized.slice(start, end).trim()}${suffix}`
-
-  return highlightQuerySpans(slice, query)
-}

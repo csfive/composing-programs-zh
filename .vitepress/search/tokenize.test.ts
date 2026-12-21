@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import {
   cleanSearchHtml,
-  extractContextSnippet,
   highlightQuerySpans,
   processSearchTerm,
   tokenizeCjkAware,
@@ -25,15 +24,6 @@ describe('CJK-aware search tokenization and snippet highlighting', () => {
     // Falls back to segmented sub-tokens when exact phrase is absent
     const fallback = highlightQuerySpans('1.6.9 函数装饰器', '高阶函数')
     expect(fallback.filter((s) => s.matched).map((s) => s.text)).toEqual(['函数'])
-  })
-
-  it('extracts a centered context snippet around the matched query', () => {
-    const body =
-      '在本节中，我们介绍高阶函数的概念，它可以接收函数作为参数，也可以将函数作为返回值返回给调用者，这是构建强大抽象的核心手段。'
-    const snippet = extractContextSnippet(body, '高阶函数', 44)
-    expect(snippet).not.toBeNull()
-    expect(snippet!.some((s) => s.matched && s.text === '高阶函数')).toBe(true)
-    expect(extractContextSnippet(body, '完全不存在的词')).toBeNull()
   })
 
   it('drops grammatical Chinese stop terms while keeping technical single-char terms', () => {

@@ -9,7 +9,6 @@ import './styles.css'
 import ContinueReading from './components/ContinueReading.vue'
 import FootnotePopover from './components/FootnotePopover.vue'
 import NavActions from './components/NavActions.vue'
-import SourceLink from './components/SourceLink.vue'
 import VideoEmbed from './components/VideoEmbed.vue'
 import { useReadingHistory } from './composables/useReadingHistory'
 
@@ -35,7 +34,7 @@ const theme: Theme = {
   extends: DefaultTheme,
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
-      'doc-before': () => h('div', { class: 'cp-doc-top' }, [h(SourceLink), h(ContinueReading)]),
+      'doc-before': () => h(ContinueReading),
       'doc-after': () => h(FootnotePopover),
       'nav-bar-content-after': () => h(NavActions),
     })

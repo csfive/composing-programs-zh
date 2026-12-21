@@ -5,6 +5,7 @@ import { codeTitlePlugin } from './markdown/code-title'
 import { imageDimensionsPlugin } from './markdown/image-dimensions'
 import { pytutorFencePlugin } from './markdown/pytutor-fence'
 import { schemeFencePlugin } from './markdown/scheme-fence'
+import { sourceSubtitlePlugin } from './markdown/source-subtitle'
 import { videoEmbedPlugin } from './markdown/video-embed'
 import { cleanSearchHtml, processSearchTerm, tokenizeCjkAware } from './search/tokenize'
 
@@ -101,6 +102,7 @@ export default defineConfig({
       codeTitlePlugin(md)
       pytutorFencePlugin(md)
       schemeFencePlugin(md)
+      sourceSubtitlePlugin(md)
       videoEmbedPlugin(md)
     },
   },
@@ -108,12 +110,33 @@ export default defineConfig({
   vite: {
     build: {
       assetsInlineLimit: (filePath) => (filePath.endsWith('.woff2') ? false : undefined),
+      rollupOptions: {
+        output: {
+          // Strip leading '@' (e.g. @localSearchIndexroot) so Cloudflare never 307-redirects to %40
+          sanitizeFileName(name) {
+            const stripped = name.replace(/^@/, '')
+            let out = ''
+            for (let i = 0; i < stripped.length; i += 1) {
+              const code = stripped.charCodeAt(i)
+              const ch = stripped[i]
+              out += code <= 0x1f || code === 0x7f || '<>*#"{}|^[]`;?:&=+$,'.includes(ch) ? '_' : ch
+            }
+            return out.replace(/(^|\/)_+(?=[^/]*$)/, '$1')
+          },
+        },
+      },
     },
     resolve: {
       alias: [
         {
           find: /^.*\/VPNavBarSearch\.vue$/,
           replacement: fileURLToPath(new URL('./theme/components/SearchBox.vue', import.meta.url)),
+        },
+        {
+          find: /^.*\/VPNavBarMenuLink\.vue$/,
+          replacement: fileURLToPath(
+            new URL('./theme/components/NavMenuLink.vue', import.meta.url),
+          ),
         },
       ],
       dedupe: [
@@ -149,8 +172,6 @@ export default defineConfig({
           options: {
             tokenize: tokenizeCjkAware,
             processTerm: processSearchTerm,
-            // VitePress spreads miniSearch.options directly into MiniSearch constructor
-            ...({ storeFields: ['title', 'titles', 'text'] } as Record<string, unknown>),
           },
           searchOptions: {
             combineWith: 'AND',

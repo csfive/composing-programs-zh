@@ -17,6 +17,10 @@
   color: var(--vp-c-text-1);
 }
 
+.vp-doc h1:has(+ .cp-source-subtitle) {
+  margin-bottom: 0.4rem;
+}
+
 .vp-doc h2 {
   margin: 3rem 0 1.1rem;
   padding-top: 0;
@@ -79,7 +83,7 @@
 .vp-doc
   a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open):not(
     .cp-video-embed__ext
-  ):not(.cp-gleam-tour__ext) {
+  ):not(.cp-gleam-tour__ext):not(.cp-source-subtitle__link) {
   color: var(--vp-c-brand-1);
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
@@ -92,7 +96,7 @@
 .vp-doc
   a:not(.header-anchor):not(.footnote-backref):not(.pytutor-block__open):not(
     .cp-video-embed__ext
-  ):not(.cp-gleam-tour__ext):hover {
+  ):not(.cp-gleam-tour__ext):not(.cp-source-subtitle__link):hover {
   color: var(--vp-c-brand-2);
   text-decoration-color: var(--vp-c-brand-2);
 }
@@ -342,71 +346,52 @@
   }
 }
 
-.cp-doc-top {
+.vp-doc .cp-source-subtitle {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin: 0 0 14px;
-}
-
-.cp-doc-top:empty {
-  display: none;
-}
-
-.cp-source-link {
-  display: flex;
-  flex: 1 1 auto;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 14px;
-  margin: 0;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0 0 1.65rem;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--vp-c-text-3);
 }
 
-.cp-source-link a {
-  color: var(--vp-c-text-2);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.vp-doc .cp-source-subtitle__dot {
+  opacity: 0.65;
+}
+
+.vp-doc a.cp-source-subtitle__link {
+  color: var(--vp-c-text-3);
+  text-decoration: none;
   transition: color 0.15s ease;
 }
 
-.cp-source-link a:hover {
+.vp-doc a.cp-source-subtitle__link:hover {
   color: var(--vp-c-brand-1);
-}
-
-.cp-source-link a.cp-edition-switch {
   text-decoration: none;
-  font-weight: 500;
-  color: var(--vp-c-text-3);
 }
 
-.cp-source-link a.cp-edition-switch.is-3ed:hover {
-  color: var(--cp-3ed-accent);
-}
-
-.cp-source-link a.cp-edition-switch.is-classic:hover {
-  color: var(--cp-classic-accent);
+.vp-doc .cp-source-subtitle__arrow {
+  font-size: 0.9em;
+  opacity: 0.72;
 }
 
 .cp-continue-reading {
-  margin: 0;
+  margin: 0 0 18px;
 }
 
 .cp-continue-reading__link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   max-width: 100%;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
+  border-radius: 9px;
   background-color: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.4;
   text-decoration: none;
   transition:

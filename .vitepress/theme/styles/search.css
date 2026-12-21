@@ -34,8 +34,11 @@
 .cp-search-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.32);
-  backdrop-filter: blur(4px);
+  background-color: rgba(0, 0, 0, 0.38);
+}
+
+.dark .cp-search-backdrop {
+  background-color: rgba(0, 0, 0, 0.62);
 }
 
 .cp-search-fade-enter-active,
@@ -75,6 +78,7 @@
   background-color: var(--vp-c-bg-alt);
   color: var(--vp-c-text-1);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+  contain: layout style;
 }
 
 .dark .cp-search-shell {
@@ -151,6 +155,8 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  contain: layout style;
   padding: 6px;
 }
 
@@ -256,15 +262,6 @@
 }
 
 .cp-search-item-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cp-search-item-snippet {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--vp-c-text-2);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

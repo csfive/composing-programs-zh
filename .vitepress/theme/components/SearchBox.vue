@@ -5,7 +5,6 @@ import type { DefaultTheme } from 'vitepress'
 import { useData, useRoute, useRouter, withBase } from 'vitepress'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import {
-  extractContextSnippet,
   highlightQuerySpans,
   processSearchTerm,
   tokenizeCjkAware,
@@ -17,7 +16,6 @@ interface SearchEntry {
   title: string
   titleSpans?: HighlightSpan[]
   breadcrumb?: string
-  snippetSpans?: HighlightSpan[] | null
   edition?: '3ed' | 'classic'
 }
 
@@ -33,14 +31,62 @@ const dialogRef = ref<HTMLElement | null>(null)
 const inputRef = ref<HTMLInputElement | null>(null)
 const listRef = ref<HTMLElement | null>(null)
 const query = ref('')
+const debouncedQuery = ref('')
 const scope = ref<SearchScope>('all')
 const selectedIndex = ref(0)
 const isLoadingIndex = ref(false)
 const searchIndex = shallowRef<MiniSearch | null>(null)
 const indexData = shallowRef(localSearchIndex)
 
+let isComposing = false
+let queryDebounceTimer: ReturnType<typeof setTimeout> | null = null
 let previouslyFocused: HTMLElement | null = null
 let skipFocusRestore = false
+
+function clearQueryDebounce() {
+  if (queryDebounceTimer !== null) {
+    clearTimeout(queryDebounceTimer)
+    queryDebounceTimer = null
+  }
+}
+
+function commitQueryNow(value: string) {
+  clearQueryDebounce()
+  debouncedQuery.value = value
+}
+
+function onQueryInput(event: Event) {
+  const value = (event.target as HTMLInputElement).value
+  query.value = value
+  if (isComposing) return
+  if (!value.trim()) {
+    commitQueryNow('')
+    return
+  }
+  clearQueryDebounce()
+  queryDebounceTimer = setTimeout(() => {
+    queryDebounceTimer = null
+    debouncedQuery.value = query.value
+  }, 60)
+}
+
+function onCompositionStart() {
+  isComposing = true
+  clearQueryDebounce()
+}
+
+function onCompositionEnd(event: CompositionEvent) {
+  isComposing = false
+  const value = (event.target as HTMLInputElement).value
+  query.value = value
+  commitQueryNow(value)
+}
+
+function clearQuery() {
+  query.value = ''
+  commitQueryNow('')
+  inputRef.value?.focus()
+}
 
 const activeDescendantId = computed(() =>
   selectedIndex.value >= 0 && selectedIndex.value < entries.value.length
@@ -154,7 +200,7 @@ async function ensureIndex() {
 
     searchIndex.value = MiniSearch.loadJSON(json, {
       fields: ['title', 'titles', 'text'],
-      storeFields: ['title', 'titles', 'text'],
+      storeFields: ['title', 'titles'],
       ...miniOpts?.options,
       tokenize: tokenizeCjkAware,
       processTerm: processSearchTerm,
@@ -176,7 +222,7 @@ function classifyEdition(normPath: string): '3ed' | 'classic' {
 }
 
 const entries = computed<SearchEntry[]>(() => {
-  const q = query.value.trim()
+  const q = debouncedQuery.value.trim()
   if (!q) return sidebarQuickLinks.value
   if (!searchIndex.value) return []
 
@@ -197,13 +243,11 @@ const entries = computed<SearchEntry[]>(() => {
   return scored.map(({ hit, id, edition }) => {
     const titles = Array.isArray(hit.titles) ? (hit.titles as string[]).map(decodeHtmlEntities) : []
     const title = decodeHtmlEntities(String(hit.title || ''))
-    const rawText = typeof hit.text === 'string' ? decodeHtmlEntities(hit.text) : ''
     return {
       id,
       title,
       titleSpans: highlightQuerySpans(title, q),
       breadcrumb: titles.length ? titles.join(' › ') : undefined,
-      snippetSpans: rawText ? extractContextSnippet(rawText, q) : null,
       edition,
     }
   })
@@ -213,10 +257,23 @@ watch(entries, (next) => {
   selectedIndex.value = next.length ? 0 : -1
 })
 
-watch(open, async (isOpen) => {
-  if (typeof document !== 'undefined') {
-    document.body.style.overflow = isOpen ? 'hidden' : ''
+function setScrollLock(locked: boolean) {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return
+  const root = document.documentElement
+  if (locked) {
+    const scrollbarWidth = window.innerWidth - root.clientWidth
+    root.style.overflow = 'hidden'
+    if (scrollbarWidth > 0) {
+      root.style.paddingRight = `${scrollbarWidth}px`
+    }
+  } else {
+    root.style.overflow = ''
+    root.style.paddingRight = ''
   }
+}
+
+watch(open, async (isOpen) => {
+  setScrollLock(isOpen)
   if (isOpen) {
     skipFocusRestore = false
     previouslyFocused =
@@ -379,6 +436,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeyDown)
+  clearQueryDebounce()
   if (idlePrewarmTimer !== null) {
     clearTimeout(idlePrewarmTimer)
     idlePrewarmTimer = null
@@ -387,9 +445,7 @@ onBeforeUnmount(() => {
     window.cancelIdleCallback(idleCallbackId)
     idleCallbackId = null
   }
-  if (typeof document !== 'undefined') {
-    document.body.style.overflow = ''
-  }
+  setScrollLock(false)
 })
 </script>
 
@@ -487,7 +543,7 @@ onBeforeUnmount(() => {
                 </svg>
                 <input
                   ref="inputRef"
-                  v-model="query"
+                  :value="query"
                   type="search"
                   role="combobox"
                   aria-autocomplete="list"
@@ -496,14 +552,17 @@ onBeforeUnmount(() => {
                   :aria-activedescendant="activeDescendantId"
                   placeholder="搜索文档…"
                   class="cp-search-input"
+                  @input="onQueryInput"
+                  @compositionstart="onCompositionStart"
+                  @compositionend="onCompositionEnd"
                 />
-                <button v-if="query" type="button" class="cp-search-clear" @click="query = ''">
+                <button v-if="query" type="button" class="cp-search-clear" @click="clearQuery">
                   清除
                 </button>
               </div>
 
               <div ref="listRef" class="cp-search-list">
-                <div v-if="query.trim()" class="cp-search-toolbar">
+                <div v-if="debouncedQuery.trim()" class="cp-search-toolbar">
                   <span class="cp-search-section-title">搜索结果</span>
                   <div class="cp-search-scope" role="group" aria-label="搜索范围">
                     <button
@@ -526,7 +585,11 @@ onBeforeUnmount(() => {
                     </button>
                   </div>
                 </div>
-                <div v-if="isLoadingIndex && query.trim()" class="cp-search-empty" role="status">
+                <div
+                  v-if="isLoadingIndex && debouncedQuery.trim()"
+                  class="cp-search-empty"
+                  role="status"
+                >
                   加载搜索索引…
                 </div>
                 <div v-else-if="!entries.length" class="cp-search-empty" role="status">
@@ -539,7 +602,11 @@ onBeforeUnmount(() => {
                   role="listbox"
                   aria-label="搜索结果列表"
                 >
-                  <div v-if="!query.trim()" class="cp-search-section-title" aria-hidden="true">
+                  <div
+                    v-if="!debouncedQuery.trim()"
+                    class="cp-search-section-title"
+                    aria-hidden="true"
+                  >
                     页面
                   </div>
                   <button
@@ -585,12 +652,6 @@ onBeforeUnmount(() => {
                           </template>
                           <template v-else>{{ item.title }}</template>
                         </span>
-                      </span>
-                      <span v-if="item.snippetSpans" class="cp-search-item-snippet">
-                        <template v-for="(span, sIdx) in item.snippetSpans" :key="sIdx">
-                          <mark v-if="span.matched" class="cp-search-mark">{{ span.text }}</mark>
-                          <template v-else>{{ span.text }}</template>
-                        </template>
                       </span>
                     </span>
                     <span

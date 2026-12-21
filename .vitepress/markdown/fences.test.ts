@@ -5,6 +5,7 @@ import { codeTitlePlugin } from './code-title'
 import { imageDimensionsPlugin, readLocalImageDimensions } from './image-dimensions'
 import { buildPythonTutorUrl, parseTutorFlags, pytutorFencePlugin } from './pytutor-fence'
 import { schemeFencePlugin } from './scheme-fence'
+import { sourceSubtitlePlugin } from './source-subtitle'
 import { extractYouTubeId, videoEmbedPlugin } from './video-embed'
 
 function createMockMd() {
@@ -109,5 +110,22 @@ describe('custom markdown plugins', () => {
     expect(html).toMatch(/width="\d+"/)
     expect(html).toMatch(/height="\d+"/)
     expect(html).toContain('decoding="async"')
+  })
+
+  it('injects an SSR source subtitle right beneath the first H1 when frontmatter.source is set', async () => {
+    const md = await createMarkdownRenderer('./docs')
+    sourceSubtitlePlugin(md)
+
+    const withSource = md.render('# 1.6 高阶函数\n\n正文', {
+      frontmatter: {
+        source: 'https://composingprograms.com/pages/16-higher-order-functions.html',
+        sourceTitle: '1.6 Higher-Order Functions',
+      },
+    })
+    expect(withSource).toContain('</h1>\n<p class="cp-source-subtitle">')
+    expect(withSource).toContain('1.6 Higher-Order Functions')
+
+    const withoutSource = md.render('# Composing Programs\n\n简介', { frontmatter: {} })
+    expect(withoutSource).not.toContain('cp-source-subtitle')
   })
 })
