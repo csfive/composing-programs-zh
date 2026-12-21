@@ -34,10 +34,27 @@ function toggleTheme() {
     return
   }
 
-  document.startViewTransition(async () => {
+  const transition = document.startViewTransition(async () => {
     isDark.value = !isDark.value
     await nextTick()
   })
+
+  void transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'],
+        },
+        {
+          duration: 280,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        },
+      )
+    })
+    .catch(() => {
+      // Ignore skipped transitions on rapid repeated clicks
+    })
 }
 
 async function fetchStars(): Promise<number | null> {
