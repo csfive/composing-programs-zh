@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import '../scheme.css'
 import { EditorView, keymap } from '@codemirror/view'
 import { EditorState, Compartment } from '@codemirror/state'
@@ -23,8 +23,11 @@ const output = ref('')
 const outputError = ref(false)
 const running = ref(false)
 const focused = ref(false)
+const modified = computed(() => source.value !== props.code)
+const runShortcutHint = ref('Ctrl+Enter')
 
 let view: EditorView | null = null
+let lastEvaluatedSource = props.code
 const readOnly = new Compartment()
 
 const highlightStyle = HighlightStyle.define([
@@ -53,14 +56,44 @@ const setEditable = (editable: boolean) => {
   view?.dispatch({ effects: readOnly.reconfigure(EditorState.readOnly.of(!editable)) })
 }
 
+const runNow = () => {
+  const current = getSource()
+  source.value = current
+  lastEvaluatedSource = current
+  void session.rerun()
+}
+
+const resetCode = () => {
+  source.value = props.code
+  lastEvaluatedSource = props.code
+  if (view) {
+    view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: props.code } })
+  }
+  void session.rerun()
+}
+
 const handle: SchemeBlockHandle = { index: props.index, getSource, setOutput, setRunning }
 
 const editorExtensions = () => [
-  keymap.of([...defaultKeymap]),
+  keymap.of([
+    {
+      key: 'Mod-Enter',
+      run: () => {
+        runNow()
+        return true
+      },
+    },
+    ...defaultKeymap,
+  ]),
   syntaxHighlighting(highlightStyle, { fallback: true }),
   StreamLanguage.define(scheme),
   readOnly.of(EditorState.readOnly.of(true)),
   EditorView.lineWrapping,
+  EditorView.updateListener.of((update) => {
+    if (update.docChanged) {
+      source.value = update.state.doc.toString()
+    }
+  }),
   EditorView.theme({
     '&': { caretColor: 'var(--vp-c-text-1)' },
     '&.cm-focused .cm-cursor, .cm-cursor': {
@@ -80,7 +113,11 @@ const editorExtensions = () => [
     blur: () => {
       focused.value = false
       setEditable(false)
-      session.rerun()
+      const current = getSource()
+      if (current !== lastEvaluatedSource) {
+        lastEvaluatedSource = current
+        void session.rerun()
+      }
     },
   }),
 ]
@@ -89,11 +126,23 @@ watch(
   () => props.code,
   (value) => {
     source.value = value
+    lastEvaluatedSource = value
     view?.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } })
   },
 )
 
 onMounted(() => {
+  if (typeof navigator !== 'undefined') {
+    const platform =
+      (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData
+        ?.platform ||
+      navigator.userAgent ||
+      ''
+    if (/mac|iphone|ipod|ipad/i.test(platform)) {
+      runShortcutHint.value = '⌘↵'
+    }
+  }
+
   if (!editorHost.value) return
 
   view = new EditorView({
@@ -117,7 +166,29 @@ onUnmounted(() => {
     class="scheme-run-block"
     :class="{ 'scheme-run-block--running': running, 'scheme-run-block--focused': focused }"
   >
-    <span class="scheme-run-block__badge" aria-hidden="true">
+    <div v-if="focused || modified" class="scheme-run-block__actions">
+      <button
+        v-if="modified"
+        type="button"
+        class="scheme-run-block__btn"
+        title="恢复初始代码"
+        @mousedown.prevent
+        @click="resetCode"
+      >
+        重置
+      </button>
+      <button
+        type="button"
+        class="scheme-run-block__btn scheme-run-block__btn--run"
+        :title="`运行 (${runShortcutHint})`"
+        :disabled="running"
+        @mousedown.prevent
+        @click="runNow"
+      >
+        运行
+      </button>
+    </div>
+    <span v-else class="scheme-run-block__badge" aria-hidden="true">
       <svg
         width="11"
         height="11"

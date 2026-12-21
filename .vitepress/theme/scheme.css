@@ -8,9 +8,7 @@
   position: relative;
   margin: 16px -24px;
   background-color: var(--vp-code-block-bg);
-  transition:
-    background-color 0.5s,
-    border-color 0.15s ease;
+  transition: border-color 0.15s ease;
   overflow: hidden;
 }
 
@@ -42,6 +40,57 @@
 .scheme-run-block--focused .scheme-run-block__badge {
   color: var(--vp-c-brand-1);
   opacity: 1;
+}
+
+.scheme-run-block__actions {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.scheme-run-block__btn {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 5px;
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-family: var(--vp-font-family-base);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.scheme-run-block__btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 45%, var(--vp-c-divider));
+  color: var(--vp-c-brand-1);
+}
+
+.scheme-run-block__btn--run {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 35%, var(--vp-c-divider));
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.scheme-run-block__btn--run:hover:not(:disabled) {
+  border-color: var(--vp-c-brand-1);
+  background-color: color-mix(in srgb, var(--vp-c-brand-1) 18%, transparent);
+}
+
+.scheme-run-block__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 @media (min-width: 640px) {
