@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'bun:test'
 import tracesJson from '../data/pytutor-traces.json'
+import { applyArrowHighlights, computeTargetOffsets, type ArrowGeometry } from './arrows'
 import type { TutorStep, TutorTraceMap } from './types'
 import {
   formatFrameLabel,
@@ -446,5 +447,36 @@ describe('generated pytutor-traces.json coverage and textbook checkpoints', () =
     expect(state.columns[1].map((c) => c.obj.type)).toEqual(['list', 'list', 'list'])
     expect(state.columns[2].map((c) => c.obj.type)).toEqual(['list', 'list'])
     expect(state.columns[3].map((c) => c.obj.type)).toEqual(['function'])
+  })
+})
+
+describe('arrow target spreading and highlight layering', () => {
+  it('spreads multi-arrow arrival ports symmetrically within available span', () => {
+    expect(computeTargetOffsets(1, 60)).toEqual([0])
+    expect(computeTargetOffsets(2, 60, 14)).toEqual([-7, 7])
+    expect(computeTargetOffsets(3, 60, 14)).toEqual([-14, 0, 14])
+    expect(computeTargetOffsets(3, 16, 14)).toEqual([-8, 0, 8])
+  })
+
+  it('sorts highlighted arrows after non-highlighted ones without re-measuring geometry', () => {
+    const geoms: ArrowGeometry[] = [
+      {
+        key: 'a->h1',
+        spec: { srcKey: 'a', targetId: 'h1', fromHighlightedFrame: true, srcObjId: null },
+        pathD: 'M 0 0',
+        headPoints: '1,1',
+      },
+      {
+        key: 'b->h2',
+        spec: { srcKey: 'b', targetId: 'h2', fromHighlightedFrame: false, srcObjId: null },
+        pathD: 'M 0 10',
+        headPoints: '1,11',
+      },
+    ]
+    const layered = applyArrowHighlights(geoms, (spec) => spec.fromHighlightedFrame)
+    expect(layered.map((a) => [a.key, a.highlighted])).toEqual([
+      ['b->h2', false],
+      ['a->h1', true],
+    ])
   })
 })

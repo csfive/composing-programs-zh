@@ -2,7 +2,13 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import '../pytutor.css'
 import { buildPythonTutorUrl, buildPythonTutorViewUrl } from '../../markdown/pytutor-fence'
-import { computeStageArrows, type ArrowSpec, type ComputedArrow } from '../../pytutor/arrows'
+import {
+  applyArrowHighlights,
+  computeStageArrowGeometries,
+  type ArrowGeometry,
+  type ArrowSpec,
+  type ComputedArrow,
+} from '../../pytutor/arrows'
 import type {
   PyToken,
   TutorFrame,
@@ -73,7 +79,10 @@ const stageEl = ref<HTMLElement | null>(null)
 
 const hoveredSrc = ref<string | null>(null)
 const hoveredObj = ref<string | null>(null)
-const arrows = ref<ComputedArrow[]>([])
+const arrowGeometries = ref<ArrowGeometry[]>([])
+const arrows = computed<ComputedArrow[]>(() =>
+  applyArrowHighlights(arrowGeometries.value, isArrowHighlighted),
+)
 
 let resizeObserver: ResizeObserver | null = null
 let pendingRaf: number | null = null
@@ -259,10 +268,10 @@ function getEmptySeqText(obj: TutorHeapObject): string {
 function computeArrows(): void {
   const stage = stageEl.value
   if (!stage) {
-    arrows.value = []
+    arrowGeometries.value = []
     return
   }
-  arrows.value = computeStageArrows(stage, arrowSpecs.value, isArrowHighlighted)
+  arrowGeometries.value = computeStageArrowGeometries(stage, arrowSpecs.value)
 }
 
 function scheduleArrowUpdate(): void {
@@ -353,7 +362,7 @@ watch(
   { immediate: true },
 )
 
-watch([stepIndex, visibleState, trace, hoveredSrc, hoveredObj], () => {
+watch([stepIndex, visibleState, trace], () => {
   scheduleArrowUpdate()
 })
 

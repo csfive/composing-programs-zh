@@ -5,11 +5,46 @@ export interface ArrowSpec {
   srcObjId: string | null
 }
 
+export interface ArrowGeometry {
+  key: string
+  spec: ArrowSpec
+  pathD: string
+  headPoints: string
+}
+
 export interface ComputedArrow {
   key: string
   pathD: string
   headPoints: string
   highlighted: boolean
+}
+
+type ArrowKind = 'self' | 'forward' | 'backward' | 'same-col'
+type EntrySide = 'left' | 'right'
+
+interface MeasuredArrow {
+  spec: ArrowSpec
+  sx: number
+  sy: number
+  objLeft: number
+  objRight: number
+  objTop: number
+  objBottom: number
+  objCy: number
+  srcCardLeft: number
+  srcCardRight: number
+  srcCardTop: number
+  srcCardBottom: number
+  kind: ArrowKind
+  side: EntrySide
+}
+
+export function computeTargetOffsets(count: number, availableSpan: number, maxStep = 14): number[] {
+  if (count <= 1) return [0]
+  const safeSpan = Math.max(0, availableSpan)
+  const step = Math.min(maxStep, safeSpan / (count - 1))
+  const mid = (count - 1) / 2
+  return Array.from({ length: count }, (_, idx) => (idx - mid) * step)
 }
 
 export function buildArrowHeadPoints(
@@ -36,11 +71,10 @@ export function buildArrowHeadPoints(
   }
 }
 
-export function computeStageArrows(
+export function computeStageArrowGeometries(
   stage: HTMLElement,
   specs: ArrowSpec[],
-  isHighlighted: (spec: ArrowSpec) => boolean,
-): ComputedArrow[] {
+): ArrowGeometry[] {
   if (specs.length === 0) return []
 
   const stageRect = stage.getBoundingClientRect()
@@ -58,7 +92,8 @@ export function computeStageArrows(
     if (key) objEls.set(key, el)
   })
 
-  const nextArrows: ComputedArrow[] = []
+  const measured: MeasuredArrow[] = []
+  const portGroups = new Map<string, MeasuredArrow[]>()
 
   for (const spec of specs) {
     const srcEl = srcEls.get(spec.srcKey)
@@ -84,80 +119,143 @@ export function computeStageArrows(
     const srcCardTop = srcCardRect ? srcCardRect.top - stageRect.top : sy - 14
     const srcCardBottom = srcCardRect ? srcCardRect.bottom - stageRect.top : sy + 14
 
+    let kind: ArrowKind
+    let side: EntrySide
+
+    if (spec.srcObjId === spec.targetId) {
+      kind = 'self'
+      side = sx - objLeft < objRight - sx ? 'left' : 'right'
+    } else if (objLeft >= sx + 12) {
+      kind = 'forward'
+      side = 'left'
+    } else if (objRight < srcCardLeft - 8) {
+      kind = 'backward'
+      side = 'right'
+    } else {
+      kind = 'same-col'
+      side = sx - srcCardLeft <= srcCardRight - sx ? 'left' : 'right'
+    }
+
+    const item: MeasuredArrow = {
+      spec,
+      sx,
+      sy,
+      objLeft,
+      objRight,
+      objTop,
+      objBottom,
+      objCy,
+      srcCardLeft,
+      srcCardRight,
+      srcCardTop,
+      srcCardBottom,
+      kind,
+      side,
+    }
+    measured.push(item)
+
+    const portKey = `${spec.targetId}:${side}`
+    const group = portGroups.get(portKey)
+    if (group) group.push(item)
+    else portGroups.set(portKey, [item])
+  }
+
+  // Spread arrival Y coordinates when multiple pointers enter the same side of one heap object
+  const targetYMap = new Map<MeasuredArrow, number>()
+  for (const group of portGroups.values()) {
+    group.sort((a, b) => a.sy - b.sy)
+    const first = group[0]
+    const span = Math.max(0, first.objBottom - first.objTop - 26)
+    const offsets = computeTargetOffsets(group.length, span, 14)
+    group.forEach((item, idx) => {
+      targetYMap.set(item, item.objCy + (offsets[idx] ?? 0))
+    })
+  }
+
+  const geometries: ArrowGeometry[] = []
+
+  for (const item of measured) {
+    const {
+      spec,
+      sx,
+      sy,
+      objLeft,
+      objRight,
+      objBottom,
+      objCy,
+      srcCardLeft,
+      srcCardRight,
+      srcCardTop,
+      srcCardBottom,
+      kind,
+      side,
+    } = item
+    const ty = targetYMap.get(item) ?? objCy
+
     let tx: number
-    let ty: number
     let c1x: number
     let c1y: number
     let c2x: number
     let c2y: number
 
-    if (spec.srcObjId === spec.targetId) {
+    if (kind === 'self') {
       // Self-referential cycle (e.g. a[0] = a): loop cleanly below & into nearest side
-      const closerLeft = sx - objLeft < objRight - sx
-      if (closerLeft) {
+      if (side === 'left') {
         tx = objLeft - 1
-        ty = objCy
         c1x = sx - 4
         c1y = objBottom + 24
         c2x = objLeft - 26
-        c2y = objCy + 14
+        c2y = ty + 14
       } else {
         tx = objRight + 1
-        ty = objCy
         c1x = sx + 4
         c1y = objBottom + 24
         c2x = objRight + 26
-        c2y = objCy + 14
+        c2y = ty + 14
       }
-    } else if (objLeft >= sx + 12) {
-      // Standard forward pointer: left-to-right into left-middle edge
+    } else if (kind === 'forward') {
+      // Standard forward pointer: left-to-right into left edge
       tx = objLeft - 1
-      ty = objCy
       const dx = Math.min(Math.max(24, (tx - sx) * 0.48), 96)
       c1x = sx + dx
       c1y = sy
       c2x = tx - dx
       c2y = ty
-    } else if (objRight < srcCardLeft - 8) {
-      // Backward pointer to an earlier column: enter right-middle edge cleanly
+    } else if (kind === 'backward') {
+      // Backward pointer to an earlier column: enter right edge cleanly
       tx = objRight + 1
-      ty = objCy
       if (sx - srcCardLeft <= 44) {
         c1x = sx - 24
         c1y = sy
       } else {
         c1x = sx - 10
-        c1y =
-          objCy >= sy ? Math.max(sy + 20, srcCardBottom + 14) : Math.min(sy - 20, srcCardTop - 14)
+        c1y = ty >= sy ? Math.max(sy + 20, srcCardBottom + 14) : Math.min(sy - 20, srcCardTop - 14)
       }
       c2x = tx + 30
       c2y = ty
     } else {
       // Same-column vertical pointer (e.g. nest[0] = suits): swing cleanly around nearest margin
-      const closerLeft = sx - srcCardLeft <= srcCardRight - sx
-      if (closerLeft) {
+      if (side === 'left') {
         tx = objLeft - 1
-        ty = objCy
         const xRail = Math.min(objLeft, srcCardLeft) - 22
         if (sx - srcCardLeft <= 44) {
           c1x = xRail
           c1y = sy
         } else {
           c1x = sx - 6
-          c1y = sy > objCy ? srcCardBottom + 16 : srcCardTop - 16
+          c1y = sy > ty ? srcCardBottom + 16 : srcCardTop - 16
         }
         c2x = xRail
         c2y = ty
       } else {
         tx = objRight + 1
-        ty = objCy
         const xRail = Math.max(objRight, srcCardRight) + 22
         if (srcCardRight - sx <= 44) {
           c1x = xRail
           c1y = sy
         } else {
           c1x = sx + 6
-          c1y = sy > objCy ? srcCardBottom + 16 : srcCardTop - 16
+          c1y = sy > ty ? srcCardBottom + 16 : srcCardTop - 16
         }
         c2x = xRail
         c2y = ty
@@ -167,14 +265,27 @@ export function computeStageArrows(
     const { points, lineEndX, lineEndY } = buildArrowHeadPoints(tx, ty, c2x, c2y)
     const pathD = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${lineEndX.toFixed(1)} ${lineEndY.toFixed(1)}`
 
-    nextArrows.push({
+    geometries.push({
       key: `${spec.srcKey}->${spec.targetId}`,
+      spec,
       pathD,
       headPoints: points,
-      highlighted: isHighlighted(spec),
     })
   }
 
+  return geometries
+}
+
+export function applyArrowHighlights(
+  geometries: ArrowGeometry[],
+  isHighlighted: (spec: ArrowSpec) => boolean,
+): ComputedArrow[] {
+  const nextArrows = geometries.map((geom) => ({
+    key: geom.key,
+    pathD: geom.pathD,
+    headPoints: geom.headPoints,
+    highlighted: isHighlighted(geom.spec),
+  }))
   // Paint non-highlighted arrows first so highlighted arrows sit cleanly on top
   nextArrows.sort((a, b) => Number(a.highlighted) - Number(b.highlighted))
   return nextArrows
