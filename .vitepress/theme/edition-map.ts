@@ -31,21 +31,20 @@ for (const [classicPath, ed3Path] of EDITION_CHAPTER_PAIRS) {
   ed3ToClassic.set(ed3Path, classicPath)
 }
 
-export interface EditionCounterpart {
+interface EditionCounterpart {
   edition: 'classic' | '3ed'
   path: string
-  label: string
 }
 
 export function getEditionCounterpart(routePath: string): EditionCounterpart | null {
   const norm = normalizeRoutePath(routePath)
   const to3ed = classicTo3ed.get(norm)
   if (to3ed) {
-    return { edition: '3ed', path: to3ed, label: '第三版对应节' }
+    return { edition: '3ed', path: to3ed }
   }
   const toClassic = ed3ToClassic.get(norm)
   if (toClassic) {
-    return { edition: 'classic', path: toClassic, label: '经典版对应节' }
+    return { edition: 'classic', path: toClassic }
   }
   return null
 }

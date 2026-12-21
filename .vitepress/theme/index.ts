@@ -97,11 +97,6 @@ const theme: Theme = {
           } else {
             delete document.documentElement.dataset.edition
           }
-          if (isNotFound) {
-            document.documentElement.dataset.notFound = 'true'
-          } else {
-            delete document.documentElement.dataset.notFound
-          }
           syncGiscusTheme()
           if (!isNotFound) {
             recordVisit(path, title)

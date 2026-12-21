@@ -30,12 +30,12 @@ export function detectEdition(path: string): ReadingEdition {
   return norm === '/3ed' || norm.startsWith('/3ed/') ? '3ed' : 'classic'
 }
 
-export function isTrackableChapter(path: string): boolean {
+function isTrackableChapter(path: string): boolean {
   const norm = normalizeRoutePath(path)
   return norm !== '/' && norm !== '/3ed'
 }
 
-export function cleanChapterTitle(title: string): string {
+function cleanChapterTitle(title: string): string {
   return title.replace(/\s*·\s*第三版$/, '').trim()
 }
 

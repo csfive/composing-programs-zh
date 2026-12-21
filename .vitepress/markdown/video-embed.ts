@@ -1,6 +1,6 @@
 import type { MarkdownRenderer } from 'vitepress'
 
-export interface VideoEmbedMeta {
+interface VideoEmbedMeta {
   videoId: string
   title: string
   url: string
@@ -42,7 +42,7 @@ export function extractYouTubeId(rawUrl: string): string | null {
 /**
  * Parse a standalone video link line like `视频：[定义函数](https://www.youtube.com/watch?v=...)`.
  */
-export function parseVideoBlockquote(content: string): VideoEmbedMeta | null {
+function parseVideoBlockquote(content: string): VideoEmbedMeta | null {
   const match = content.trim().match(/^视频[：:]\s*\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/)
   if (!match) return null
 

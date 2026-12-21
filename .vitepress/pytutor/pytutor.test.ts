@@ -20,7 +20,8 @@ function findMdFiles(dir: string): string[] {
 }
 
 describe('pytutor traces and diagram state', () => {
-  it('covers every py tutor fence in docs/ with valid steps and frame invariants', () => {
+  it('covers every py tutor fence in docs/ with valid steps and no orphaned traces', () => {
+    const seenHashes = new Set<string>()
     let totalFences = 0
 
     for (const filePath of findMdFiles(DOCS_DIR)) {
@@ -29,7 +30,9 @@ describe('pytutor traces and diagram state', () => {
         totalFences += 1
         const flags = match[1].trim()
         const code = match[2].replace(/\r\n/g, '\n').replace(/\n$/, '')
-        const trace = traces[hashTutorCode(code)]
+        const hash = hashTutorCode(code)
+        seenHashes.add(hash)
+        const trace = traces[hash]
 
         expect(trace).toBeDefined()
         expect(trace.code).toBe(code)
@@ -50,6 +53,7 @@ describe('pytutor traces and diagram state', () => {
     }
 
     expect(totalFences).toBeGreaterThan(0)
+    expect(Object.keys(traces)).toHaveLength(seenHashes.size)
   })
 
   it('resolves closure parent fixpoint and cycle-safe BFS heap columns', () => {

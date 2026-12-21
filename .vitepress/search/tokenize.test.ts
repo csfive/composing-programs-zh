@@ -6,7 +6,7 @@ import {
   tokenizeCjkAware,
 } from './tokenize'
 
-describe('CJK-aware search tokenization and snippet highlighting', () => {
+describe('CJK-aware search tokenization and title highlighting', () => {
   it('tokenizes Chinese phrases into words and preserves Latin identifiers', () => {
     const tokens = tokenizeCjkAware('高阶函数与 Python 环境图 make_withdraw')
     expect(tokens).toContain('Python')

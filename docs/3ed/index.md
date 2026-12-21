@@ -1,5 +1,4 @@
 ---
-aside: false
 title: Composing Programs（第三版）
 source: https://composingprograms.com/3ed/
 sourceTitle: Introduction

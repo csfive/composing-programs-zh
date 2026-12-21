@@ -10,6 +10,7 @@ import {
   tokenizeCjkAware,
   type HighlightSpan,
 } from '../../search/tokenize'
+import { detectEdition, normalizeRoutePath } from '../composables/useReadingHistory'
 
 interface SearchEntry {
   id: string
@@ -102,10 +103,7 @@ function isApplePlatform(): boolean {
   return /mac|iphone|ipod|ipad/i.test(source)
 }
 
-const currentEdition = computed<'3ed' | 'classic'>(() => {
-  const norm = normalizePath(route.path)
-  return norm === '/3ed' || norm.startsWith('/3ed/') ? '3ed' : 'classic'
-})
+const currentEdition = computed<'3ed' | 'classic'>(() => detectEdition(route.path))
 
 const currentEditionLabel = computed(() => (currentEdition.value === '3ed' ? '仅 3ed' : '仅经典版'))
 
@@ -118,16 +116,6 @@ if (import.meta.hot) {
   })
 }
 
-function normalizePath(path: string): string {
-  const withoutHash = path.split('#')[0] ?? ''
-  const withoutQuery = withoutHash.split('?')[0] ?? ''
-  let clean = withoutQuery.replace(/\.html$/, '').replace(/\/index$/, '/')
-  if (clean.length > 1 && clean.endsWith('/')) {
-    clean = clean.slice(0, -1)
-  }
-  return clean || '/'
-}
-
 function resolveCurrentSidebarItems(
   sidebar: DefaultTheme.Sidebar | undefined,
   currentPath: string,
@@ -135,7 +123,7 @@ function resolveCurrentSidebarItems(
   if (!sidebar) return []
   if (Array.isArray(sidebar)) return sidebar
 
-  const target = normalizePath(currentPath)
+  const target = normalizeRoutePath(currentPath)
   let bestLength = -1
   let bestEntry:
     | DefaultTheme.SidebarItem[]
@@ -143,7 +131,7 @@ function resolveCurrentSidebarItems(
     | undefined
 
   for (const [key, value] of Object.entries(sidebar)) {
-    const normKey = normalizePath(key)
+    const normKey = normalizeRoutePath(key)
     const matched = normKey === '/' ? true : target === normKey || target.startsWith(`${normKey}/`)
     if (matched && normKey.length > bestLength) {
       bestLength = normKey.length
@@ -158,7 +146,7 @@ function resolveCurrentSidebarItems(
 function collectLinks(items: DefaultTheme.SidebarItem[], seen: Set<string>, out: SearchEntry[]) {
   for (const item of items) {
     if (item.link && !item.link.includes('#')) {
-      const key = normalizePath(item.link)
+      const key = normalizeRoutePath(item.link)
       if (!seen.has(key)) {
         seen.add(key)
         out.push({ id: item.link, title: item.text ?? item.link })
@@ -217,10 +205,6 @@ async function ensureIndex() {
   }
 }
 
-function classifyEdition(normPath: string): '3ed' | 'classic' {
-  return normPath === '/3ed' || normPath.startsWith('/3ed/') ? '3ed' : 'classic'
-}
-
 const entries = computed<SearchEntry[]>(() => {
   const q = debouncedQuery.value.trim()
   if (!q) return sidebarQuickLinks.value
@@ -231,8 +215,7 @@ const entries = computed<SearchEntry[]>(() => {
     .search(q)
     .map((hit) => {
       const id = String(hit.id)
-      const norm = normalizePath(id)
-      const edition = classifyEdition(norm)
+      const edition = detectEdition(id)
       const boost = edition === activeEdition ? 1.35 : 1
       return { hit, id, edition, rankScore: hit.score * boost }
     })
@@ -504,7 +487,7 @@ onBeforeUnmount(() => {
         />
       </svg>
       <span class="cp-search-keys" aria-hidden="true">
-        <kbd class="cp-search-kbd cp-search-kbd--mod">{{ modKey }}</kbd>
+        <kbd class="cp-search-kbd">{{ modKey }}</kbd>
         <kbd class="cp-search-kbd">K</kbd>
       </span>
     </button>

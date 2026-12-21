@@ -66,10 +66,6 @@ export class SchemeSessionRegistry {
     this.pages.delete(path)
   }
 
-  get pageCount() {
-    return this.pages.size
-  }
-
   private page(path: string): PageSession {
     let page = this.pages.get(path)
     if (!page) {

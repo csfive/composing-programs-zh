@@ -38,27 +38,11 @@
   border-bottom-color: transparent;
 }
 
-.Layout .VPNavBar .menu + .translations::before,
-.Layout .VPNavBar .menu + .appearance::before,
-.Layout .VPNavBar .menu + .social-links::before,
-.Layout .VPNavBar .translations + .appearance::before,
-.Layout .VPNavBar .appearance + .social-links::before {
-  display: none;
-}
-
 .Layout .VPNavBar .appearance,
 .Layout .VPNavBar .social-links,
 .Layout .VPNavBar .extra,
-.Layout .VPNavBar .hamburger,
-.Layout .VPNavScreen .VPNavScreenAppearance,
-.Layout .VPNavScreen .VPNavScreenSocialLinks {
+.Layout .VPNavBar .hamburger {
   display: none;
-}
-
-:root:not([data-edition='3ed']) .VPNavScreenMenuLink[href='/'],
-:root[data-edition='3ed'] .VPNavScreenMenuLink[href='/3ed/'] {
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
 }
 
 .cp-nav-actions {
@@ -226,16 +210,6 @@
   .Layout .VPNavBarMenu .VPNavBarMenuLink.active {
     color: var(--vp-c-brand-1);
     background-color: var(--vp-c-brand-soft);
-  }
-
-  :root[data-not-found='true'] .Layout .VPNavBarMenu .VPNavBarMenuLink.active {
-    color: var(--vp-c-text-2);
-    background-color: transparent;
-  }
-
-  :root[data-not-found='true'] .Layout .VPNavBarMenu .VPNavBarMenuLink.active:hover {
-    color: var(--vp-c-brand-1);
-    background-color: color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent);
   }
 
   .Layout .VPNavBar .VPNavBarSearch {

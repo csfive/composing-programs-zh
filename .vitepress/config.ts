@@ -180,23 +180,6 @@ export default defineConfig({
             boost: { title: 4, text: 2, titles: 1 },
           },
         },
-        translations: {
-          button: {
-            buttonText: '搜索',
-            buttonAriaLabel: '搜索文档',
-          },
-          modal: {
-            displayDetails: '显示详情',
-            resetButtonTitle: '清除查询',
-            backButtonTitle: '返回',
-            noResultsText: '没有找到相关内容',
-            footer: {
-              selectText: '打开',
-              navigateText: '切换',
-              closeText: '关闭',
-            },
-          },
-        },
       },
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/csfive/composing-programs-zh' }],

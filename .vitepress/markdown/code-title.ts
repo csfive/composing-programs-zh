@@ -2,7 +2,7 @@ import type { MarkdownRenderer } from 'vitepress'
 
 const FENCE_TITLE_RE = /\[([^\]]+)\]/
 
-export function extractFenceTitle(info: string): string | null {
+function extractFenceTitle(info: string): string | null {
   const match = info.match(FENCE_TITLE_RE)
   const title = match?.[1]?.trim()
   return title ? title : null
@@ -29,7 +29,7 @@ const SQL_ICON_SVG =
 const FILE_ICON_SVG =
   '<svg class="cp-code-block__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>'
 
-export function selectFenceIcon(title: string, info: string): string {
+function selectFenceIcon(title: string, info: string): string {
   const lower = title.toLowerCase()
   const lang = info.trim().split(/\s+/)[0]?.toLowerCase() ?? ''
   if (lower.endsWith('.py') || lang === 'python' || lang === 'py') return PYTHON_ICON_SVG

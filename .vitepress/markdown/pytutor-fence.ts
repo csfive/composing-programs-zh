@@ -1,12 +1,12 @@
 import type { MarkdownRenderer } from 'vitepress'
 
-export interface PythonTutorOptions {
+interface PythonTutorOptions {
   code: string
   step?: number
   cumulative?: boolean
 }
 
-export interface TutorFlags {
+interface TutorFlags {
   step: number
   cumulative: boolean
   height: number

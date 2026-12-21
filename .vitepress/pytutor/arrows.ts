@@ -39,7 +39,7 @@ interface MeasuredArrow {
   side: EntrySide
 }
 
-export function computeTargetOffsets(count: number, availableSpan: number, maxStep = 14): number[] {
+function computeTargetOffsets(count: number, availableSpan: number, maxStep = 14): number[] {
   if (count <= 1) return [0]
   const safeSpan = Math.max(0, availableSpan)
   const step = Math.min(maxStep, safeSpan / (count - 1))
@@ -47,7 +47,7 @@ export function computeTargetOffsets(count: number, availableSpan: number, maxSt
   return Array.from({ length: count }, (_, idx) => (idx - mid) * step)
 }
 
-export function buildArrowHeadPoints(
+function buildArrowHeadPoints(
   tx: number,
   ty: number,
   c2x: number,

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { MarkdownRenderer } from 'vitepress'
 
-export interface ImageDimensions {
+interface ImageDimensions {
   width: number
   height: number
 }
