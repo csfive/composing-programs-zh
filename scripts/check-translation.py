@@ -96,6 +96,57 @@ STYLE_RULES: tuple[tuple[re.Pattern[str], str, str], ...] = (
 
 # Exclude pure index landing pages from frontmatter source requirement
 INDEX_FILES = {"docs/3ed/index.md"}
+MISANS_FONTS_CSS = Path(".vitepress/theme/fonts/misans/fonts.css")
+
+
+def load_covered_regular_codepoints() -> set[int] | None:
+    """Parse unicode-range codepoints covered by MiSans Regular (400) slices."""
+    if not MISANS_FONTS_CSS.is_file():
+        return None
+    covered: set[int] = set()
+    for line in MISANS_FONTS_CSS.read_text(encoding="utf-8").splitlines():
+        if "font-weight:400" not in line and "font-weight: 400" not in line:
+            continue
+        m = re.search(r"unicode-range:\s*([^;]+)", line)
+        if not m:
+            continue
+        for token in m.group(1).split(","):
+            part = token.strip()
+            if not part.upper().startswith("U+"):
+                continue
+            body = part[2:]
+            if "-" in body:
+                start_s, end_s = body.split("-", 1)
+                covered.update(range(int(start_s, 16), int(end_s, 16) + 1))
+            else:
+                covered.add(int(body, 16))
+    return covered
+
+
+def check_font_coverage(files: list[Path]) -> list[Issue]:
+    """Ensure all CJK chars in checked docs are covered by the MiSans Regular font slices."""
+    covered = load_covered_regular_codepoints()
+    if not covered:
+        return []
+    issues: list[Issue] = []
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        missing = sorted(
+            {ch for ch in text if "\u4e00" <= ch <= "\u9fff" and ord(ch) not in covered}
+        )
+        if missing:
+            sample = "".join(missing[:16])
+            suffix = f" 等 {len(missing)} 字" if len(missing) > 16 else ""
+            issues.append(
+                Issue(
+                    path,
+                    1,
+                    "error",
+                    "font-subset-stale",
+                    f"字体子集缺少汉字「{sample}」{suffix}，请运行 `uv run --with fonttools --with brotli python scripts/build-fonts.py` 重建",
+                )
+            )
+    return issues
 
 
 @dataclass
@@ -337,6 +388,7 @@ def main() -> int:
     all_issues: list[Issue] = []
     for f in files:
         all_issues.extend(check_file(f))
+    all_issues.extend(check_font_coverage(files))
 
     errors = [i for i in all_issues if i.severity == "error"]
     warnings = [i for i in all_issues if i.severity == "warning"]
