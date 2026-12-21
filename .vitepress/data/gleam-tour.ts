@@ -1,19 +1,19 @@
 export type GleamTourTrackId = 'functions-and-control' | 'lists-and-data'
 
-export interface GleamTourLesson {
+interface GleamTourLesson {
   anchor: string
   title: string
   titleEn: string
   url: string
 }
 
-export interface GleamTourGroup {
+interface GleamTourGroup {
   title: string
   titleEn: string
   lessons: GleamTourLesson[]
 }
 
-export interface GleamTourTrack {
+interface GleamTourTrack {
   id: GleamTourTrackId
   groups: GleamTourGroup[]
 }

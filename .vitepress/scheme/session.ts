@@ -8,7 +8,7 @@ export type SchemeBlockHandle = {
   setRunning: (running: boolean) => void
 }
 
-export type SchemeSessionFactory = () => SchemeSession
+type SchemeSessionFactory = () => SchemeSession
 
 type PageSession = {
   session: SchemeSession

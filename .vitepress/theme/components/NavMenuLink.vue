@@ -2,6 +2,7 @@
 import type { DefaultTheme } from 'vitepress'
 import { useData, useRoute, withBase } from 'vitepress'
 import { computed } from 'vue'
+import { detectEdition } from '../composables/useReadingHistory'
 import { getOppositeEditionTarget } from '../edition-map'
 
 const props = defineProps<{
@@ -11,7 +12,7 @@ const props = defineProps<{
 const { page } = useData()
 const route = useRoute()
 
-const is3ed = computed(() => /^\/3ed(\/|$)/.test(route.path))
+const is3ed = computed(() => detectEdition(route.path) === '3ed')
 
 const isActiveLink = computed(() => {
   if (page.value.isNotFound) return false

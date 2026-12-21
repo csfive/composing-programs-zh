@@ -421,7 +421,7 @@ export function getVisibleDiagramState(step: TutorStep, cumulative: boolean): Vi
   }
 }
 
-export interface StepChanges {
+interface StepChanges {
   newFrames: Set<number>
   changedBindings: Set<string>
   newHeapObjs: Set<string>

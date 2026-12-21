@@ -9,15 +9,11 @@ import FootnotePopover from './components/FootnotePopover.vue'
 import GiscusComment from './components/GiscusComment.vue'
 import NavActions from './components/NavActions.vue'
 import VideoEmbed from './components/VideoEmbed.vue'
-import { useReadingHistory } from './composables/useReadingHistory'
+import { detectEdition, useReadingHistory } from './composables/useReadingHistory'
 
 const GleamTourReader = defineAsyncComponent(() => import('./components/GleamTourReader.vue'))
 const PythonTutorBlock = defineAsyncComponent(() => import('./components/PythonTutorBlock.vue'))
 const SchemeRunBlock = defineAsyncComponent(() => import('./components/SchemeRunBlock.vue'))
-
-function is3edPath(path: string): boolean {
-  return /^\/3ed(\/|$)/.test(path)
-}
 
 const theme: Theme = {
   extends: DefaultTheme,
@@ -44,7 +40,7 @@ const theme: Theme = {
       watch(
         [() => route.path, () => page.value.title, () => page.value.isNotFound],
         ([path, title, isNotFound]) => {
-          if (is3edPath(path)) {
+          if (detectEdition(path) === '3ed') {
             document.documentElement.dataset.edition = '3ed'
           } else {
             delete document.documentElement.dataset.edition

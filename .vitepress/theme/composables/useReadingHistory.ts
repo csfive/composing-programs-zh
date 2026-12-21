@@ -1,8 +1,8 @@
 import { ref } from 'vue'
 
-export type ReadingEdition = 'classic' | '3ed'
+type ReadingEdition = 'classic' | '3ed'
 
-export interface ReadingRecord {
+interface ReadingRecord {
   path: string
   title: string
   updatedAt: number

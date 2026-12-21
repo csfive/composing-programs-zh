@@ -1,6 +1,6 @@
 import BiwaScheme from 'biwascheme'
 
-export type SchemeRunResult = {
+type SchemeRunResult = {
   lines: string[]
   error?: string
 }

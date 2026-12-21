@@ -1,5 +1,5 @@
 export type TutorRef = { ref: string }
-export type TutorRepr = { type: 'repr'; value: string }
+type TutorRepr = { type: 'repr'; value: string }
 export type TutorValue = null | boolean | number | string | TutorRef | TutorRepr
 export type TutorHeapObject =
   | { type: 'function'; name: string; params: string; parentId: number | null; builtin: boolean }
