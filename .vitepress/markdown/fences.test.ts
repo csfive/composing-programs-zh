@@ -240,7 +240,12 @@ describe('codeTitlePlugin', () => {
 
     const titled = md.render('```python [tree.py]\nx = 1\n```\n')
     expect(titled).toContain('<div class="cp-code-block">')
+    expect(titled).toContain('cp-code-block__icon--python')
     expect(titled).toContain('<span class="cp-code-block__title">tree.py</span>')
     expect(titled).toContain('language-python')
+
+    const textTitled = md.render('```text [haiku.txt]\nhello\n```\n')
+    expect(textTitled).toContain('<span class="cp-code-block__title">haiku.txt</span>')
+    expect(textTitled).not.toContain('cp-code-block__icon--python')
   })
 })
