@@ -22,7 +22,6 @@
     "oxlint": "^1.98.0",
     "typescript": "^5.9.3",
     "vitepress": "^1.6.4",
-    "vitepress-plugin-comment-with-giscus": "^1.1.15",
     "vue": "^3.5.47",
     "vue-tsc": "^3.4.3"
   },
