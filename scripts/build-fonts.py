@@ -87,7 +87,7 @@ def collect_site_chars() -> dict[str, object]:
         raw = fp.read_text(encoding="utf-8")
         if fp.suffix == ".vue":
             ui_strings += "".join(re.findall(r"[\u4e00-\u9fff]+", raw))
-        elif fp.name == "config.ts":
+        elif fp.name in {"config.ts", "edition-map.ts"}:
             for m in re.finditer(r"['\"`]([^'\"`\n]*[\u4e00-\u9fff][^'\"`\n]*)['\"`]", raw):
                 ui_strings += m.group(1)
 
