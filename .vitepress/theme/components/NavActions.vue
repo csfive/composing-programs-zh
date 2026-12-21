@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useData, useRoute, withBase } from 'vitepress'
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { data as buildStars } from '../../data/stars.data'
 import { getOppositeEditionTarget } from '../edition-map'
 
@@ -24,37 +24,7 @@ const themeTitle = computed(() =>
 )
 
 function toggleTheme() {
-  const canTransition =
-    typeof document !== 'undefined' &&
-    typeof document.startViewTransition === 'function' &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  if (!canTransition) {
-    isDark.value = !isDark.value
-    return
-  }
-
-  const transition = document.startViewTransition(async () => {
-    isDark.value = !isDark.value
-    await nextTick()
-  })
-
-  void transition.ready
-    .then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'],
-        },
-        {
-          duration: 280,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          pseudoElement: '::view-transition-new(root)',
-        },
-      )
-    })
-    .catch(() => {
-      // Ignore skipped transitions on rapid repeated clicks
-    })
+  isDark.value = !isDark.value
 }
 
 async function fetchStars(): Promise<number | null> {
