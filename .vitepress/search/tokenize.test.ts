@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'bun:test'
-import { extractContextSnippet, highlightQuerySpans, tokenizeCjkAware } from './tokenize'
+import {
+  cleanSearchHtml,
+  extractContextSnippet,
+  highlightQuerySpans,
+  processSearchTerm,
+  tokenizeCjkAware,
+} from './tokenize'
 
 describe('CJK-aware search tokenization and snippet highlighting', () => {
   it('tokenizes Chinese phrases into words and preserves Latin identifiers', () => {
@@ -28,5 +34,26 @@ describe('CJK-aware search tokenization and snippet highlighting', () => {
     expect(snippet).not.toBeNull()
     expect(snippet!.some((s) => s.matched && s.text === '高阶函数')).toBe(true)
     expect(extractContextSnippet(body, '完全不存在的词')).toBeNull()
+  })
+
+  it('drops grammatical Chinese stop terms while keeping technical single-char terms', () => {
+    expect(processSearchTerm('的')).toBeNull()
+    expect(processSearchTerm('了')).toBeNull()
+    expect(processSearchTerm('树')).toBe('树')
+    expect(processSearchTerm('帧')).toBe('帧')
+    expect(processSearchTerm('Python')).toBe('python')
+  })
+
+  it('strips MathJax containers and code fence chrome from search HTML', () => {
+    const html =
+      '<p>递归<mjx-container class="MathJax"><svg><path d="M0 0"/></svg></mjx-container>函数</p>' +
+      '<div class="language-python"><button class="copy"></button><span class="lang">python</span><pre><code>def fib(n): pass</code></pre></div>'
+    const cleaned = cleanSearchHtml(html)
+    expect(cleaned).not.toContain('mjx-container')
+    expect(cleaned).not.toContain('class="lang"')
+    expect(cleaned).not.toContain('class="copy"')
+    expect(cleaned).toContain('def fib(n): pass')
+    expect(cleaned).toContain('递归')
+    expect(cleaned).toContain('函数')
   })
 })

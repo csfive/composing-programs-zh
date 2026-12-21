@@ -47,7 +47,7 @@
 .cp-search-fade-leave-active .cp-search-shell {
   transition:
     opacity 0.16s ease,
-    transform 0.16s ease;
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cp-search-fade-enter-from,
@@ -276,6 +276,13 @@
   background-color: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
   font-weight: 500;
+}
+
+.cp-search-item[data-selected='true'] .cp-search-mark {
+  background-color: color-mix(in srgb, var(--vp-c-brand-1) 20%, transparent);
+  color: var(--vp-c-brand-2);
+  font-weight: 600;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
 }
 
 .cp-search-item-crumb {

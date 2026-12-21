@@ -7,6 +7,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch 
 import {
   extractContextSnippet,
   highlightQuerySpans,
+  processSearchTerm,
   tokenizeCjkAware,
   type HighlightSpan,
 } from '../../search/tokenize'
@@ -156,6 +157,7 @@ async function ensureIndex() {
       storeFields: ['title', 'titles', 'text'],
       ...miniOpts?.options,
       tokenize: tokenizeCjkAware,
+      processTerm: processSearchTerm,
       searchOptions: {
         combineWith: 'AND',
         fuzzy: 0.2,
@@ -335,15 +337,56 @@ function handleKeyDown(event: KeyboardEvent) {
   }
 }
 
+function prewarmIndex() {
+  void ensureIndex()
+}
+
+let idlePrewarmTimer: ReturnType<typeof setTimeout> | null = null
+let idleCallbackId: number | null = null
+
+function scheduleDesktopIdlePrewarm() {
+  if (typeof window === 'undefined') return
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  if (conn?.saveData) return
+  if (!window.matchMedia('(pointer: fine)').matches) return
+
+  const trigger = () => {
+    idlePrewarmTimer = null
+    if (searchIndex.value || isLoadingIndex.value) return
+    if ('requestIdleCallback' in window) {
+      idleCallbackId = window.requestIdleCallback(
+        () => {
+          idleCallbackId = null
+          prewarmIndex()
+        },
+        { timeout: 4000 },
+      )
+    } else {
+      prewarmIndex()
+    }
+  }
+
+  idlePrewarmTimer = setTimeout(trigger, 1800)
+}
+
 onMounted(() => {
   if (isApplePlatform()) {
     modKey.value = '⌘'
   }
   window.addEventListener('keydown', handleKeyDown)
+  scheduleDesktopIdlePrewarm()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeyDown)
+  if (idlePrewarmTimer !== null) {
+    clearTimeout(idlePrewarmTimer)
+    idlePrewarmTimer = null
+  }
+  if (idleCallbackId !== null && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+    window.cancelIdleCallback(idleCallbackId)
+    idleCallbackId = null
+  }
   if (typeof document !== 'undefined') {
     document.body.style.overflow = ''
   }
@@ -356,6 +399,8 @@ onBeforeUnmount(() => {
       type="button"
       class="cp-nav-btn cp-search-mobile-btn"
       aria-label="搜索文档"
+      @pointerenter="prewarmIndex"
+      @focus="prewarmIndex"
       @click="openSearch"
     >
       <svg
@@ -381,6 +426,8 @@ onBeforeUnmount(() => {
       class="cp-search-btn"
       aria-label="搜索文档"
       aria-keyshortcuts="/ control+k meta+k"
+      @pointerenter="prewarmIndex"
+      @focus="prewarmIndex"
       @click="openSearch"
     >
       <svg

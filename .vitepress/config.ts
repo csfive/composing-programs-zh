@@ -6,7 +6,7 @@ import { imageDimensionsPlugin } from './markdown/image-dimensions'
 import { pytutorFencePlugin } from './markdown/pytutor-fence'
 import { schemeFencePlugin } from './markdown/scheme-fence'
 import { videoEmbedPlugin } from './markdown/video-embed'
-import { tokenizeCjkAware } from './search/tokenize'
+import { cleanSearchHtml, processSearchTerm, tokenizeCjkAware } from './search/tokenize'
 
 const HOST = 'https://composingprograms.csfive.org'
 const PUBLIC_DIR = fileURLToPath(new URL('../docs/public', import.meta.url))
@@ -140,9 +140,15 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        _render(src, env, md) {
+          const html = md.render(src, env)
+          if (env.frontmatter?.search === false) return ''
+          return cleanSearchHtml(html)
+        },
         miniSearch: {
           options: {
             tokenize: tokenizeCjkAware,
+            processTerm: processSearchTerm,
             // VitePress spreads miniSearch.options directly into MiniSearch constructor
             ...({ storeFields: ['title', 'titles', 'text'] } as Record<string, unknown>),
           },

@@ -1,7 +1,7 @@
 import { useData, useRoute, type Theme } from 'vitepress'
 import giscusTalk from 'vitepress-plugin-comment-with-giscus'
 import DefaultTheme from 'vitepress/theme-without-fonts'
-import { defineAsyncComponent, h, nextTick, watch } from 'vue'
+import { defineAsyncComponent, h, onScopeDispose, watch } from 'vue'
 import '@fontsource-variable/jetbrains-mono'
 import './fonts/misans/fonts.css'
 import './fonts/alimama-fangyuanti/result.css'
@@ -73,18 +73,38 @@ const theme: Theme = {
       }
     }
 
+    let giscusRaf: number | null = null
+
+    const scheduleGiscusSync = () => {
+      if (typeof window === 'undefined') return
+      if (giscusRaf !== null) {
+        window.cancelAnimationFrame(giscusRaf)
+      }
+      giscusRaf = window.requestAnimationFrame(() => {
+        giscusRaf = null
+        syncGiscusTheme()
+      })
+    }
+
     if (typeof document !== 'undefined') {
       watch(
-        [() => route.path, () => page.value.title],
-        ([path, title]) => {
+        [() => route.path, () => page.value.title, () => page.value.isNotFound],
+        ([path, title, isNotFound]) => {
           const ed3 = is3edPath(path)
           if (ed3) {
             document.documentElement.dataset.edition = '3ed'
           } else {
             delete document.documentElement.dataset.edition
           }
+          if (isNotFound) {
+            document.documentElement.dataset.notFound = 'true'
+          } else {
+            delete document.documentElement.dataset.notFound
+          }
           syncGiscusTheme()
-          recordVisit(path, title)
+          if (!isNotFound) {
+            recordVisit(path, title)
+          }
         },
         { immediate: true },
       )
@@ -95,10 +115,15 @@ const theme: Theme = {
     if (typeof document !== 'undefined') {
       // Override giscusTalk's static light/dark closure after dark-mode toggles on 3ed pages
       watch([isDark, () => route.path], () => {
-        void nextTick(() => {
-          syncGiscusTheme()
-          requestAnimationFrame(syncGiscusTheme)
-        })
+        syncGiscusTheme()
+        scheduleGiscusSync()
+      })
+
+      onScopeDispose(() => {
+        if (giscusRaf !== null) {
+          window.cancelAnimationFrame(giscusRaf)
+          giscusRaf = null
+        }
       })
     }
   },

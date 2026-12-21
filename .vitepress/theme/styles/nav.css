@@ -150,6 +150,11 @@
 
 .cp-nav-theme svg {
   transform: rotate(-45deg);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cp-nav-theme.is-dark svg {
+  transform: rotate(135deg);
 }
 
 @media (max-width: 639px) {
@@ -221,6 +226,16 @@
   .Layout .VPNavBarMenu .VPNavBarMenuLink.active {
     color: var(--vp-c-brand-1);
     background-color: var(--vp-c-brand-soft);
+  }
+
+  :root[data-not-found='true'] .Layout .VPNavBarMenu .VPNavBarMenuLink.active {
+    color: var(--vp-c-text-2);
+    background-color: transparent;
+  }
+
+  :root[data-not-found='true'] .Layout .VPNavBarMenu .VPNavBarMenuLink.active:hover {
+    color: var(--vp-c-brand-1);
+    background-color: color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent);
   }
 
   .Layout .VPNavBar .VPNavBarSearch {

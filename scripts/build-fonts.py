@@ -150,7 +150,7 @@ def main() -> None:
         ur = to_unicode_range(cps)
         css_list.append(
             f"@font-face{{font-family:'{family}';font-style:normal;font-weight:{weight};"
-            f"font-display:swap;src:url('./{out_path.name}') format('woff2');unicode-range:{ur};}}"
+            f"font-display:optional;src:url('./{out_path.name}') format('woff2');unicode-range:{ur};}}"
         )
         print(f"  {out_path.relative_to(OUT_DIR)}: {out_path.stat().st_size / 1024:.1f} KB ({len(cps)} glyphs)")
 

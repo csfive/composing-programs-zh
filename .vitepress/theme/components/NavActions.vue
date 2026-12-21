@@ -128,8 +128,10 @@ onMounted(async () => {
     <button
       type="button"
       class="cp-nav-btn cp-nav-theme"
+      :class="{ 'is-dark': isDark }"
       :title="themeTitle"
       :aria-label="theme.darkModeSwitchLabel || 'Toggle theme'"
+      :aria-pressed="isDark"
       @click="toggleTheme"
     >
       <svg

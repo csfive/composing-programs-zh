@@ -5,6 +5,57 @@ export interface HighlightSpan {
 
 const CJK_RUN_RE = /[\u4e00-\u9fff]+/
 const WORD_TOKEN_RE = /[A-Za-z0-9_]+|[\u4e00-\u9fff]+/g
+const MATHJAX_BLOCK_RE = /<mjx-container\b[\s\S]*?<\/mjx-container>/gi
+const CODE_CHROME_RE =
+  /<(?:span\s+class="lang"|button\s+class="copy")[^>]*>[\s\S]*?<\/(?:span|button)>/gi
+
+/**
+ * Pure grammatical Chinese stop characters that appear in nearly every section
+ * and bloat MiniSearch posting lists without aiding textbook queries.
+ * Technical single-char terms (树, 帧, 值, 栈, 堆, 类, 流, 表, 图, etc.) are kept.
+ */
+const CJK_STOP_TERMS = new Set([
+  '的',
+  '了',
+  '在',
+  '是',
+  '和',
+  '与',
+  '之',
+  '其',
+  '而',
+  '或',
+  '也',
+  '就',
+  '都',
+  '把',
+  '被',
+  '从',
+  '到',
+  '于',
+  '着',
+  '过',
+  '这',
+  '那',
+  '个',
+  '它',
+  '们',
+  '呢',
+  '吗',
+  '吧',
+  '啊',
+  '并',
+  '且',
+  '但',
+  '若',
+  '则',
+  '即',
+  '已',
+  '将',
+  '由',
+  '对',
+  '为',
+])
 
 const zhSegmenter =
   typeof Intl !== 'undefined' && 'Segmenter' in Intl
@@ -13,9 +64,8 @@ const zhSegmenter =
 
 /**
  * CJK-aware tokenizer shared between VitePress build-time indexing and
- * client-side MiniSearch queries. Emits Intl.Segmenter words plus overlapping
- * 2-char CJK bigrams for longer runs so sub-phrases like "高阶" or "环境图"
- * match reliably regardless of segmentation boundaries.
+ * client-side MiniSearch queries. Uses `Intl.Segmenter` for word segmentation
+ * when available, falling back to Latin/CJK runs plus 2-char CJK bigrams.
  */
 export function tokenizeCjkAware(text: string): string[] {
   const tokens: string[] = []
@@ -45,6 +95,24 @@ export function tokenizeCjkAware(text: string): string[] {
   }
 
   return tokens
+}
+
+/**
+ * Shared MiniSearch `processTerm` filter: lowercases Latin terms and drops
+ * high-frequency Chinese grammatical stop characters from both index and query.
+ */
+export function processSearchTerm(term: string): string | null {
+  const lower = term.toLowerCase()
+  if (CJK_STOP_TERMS.has(lower)) return null
+  return lower
+}
+
+/**
+ * Strip MathJax SVG/assistive containers and code fence chrome before
+ * VitePress splits rendered HTML into search sections.
+ */
+export function cleanSearchHtml(html: string): string {
+  return html.replace(MATHJAX_BLOCK_RE, ' ').replace(CODE_CHROME_RE, '')
 }
 
 function escapeRegExp(value: string): string {

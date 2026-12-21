@@ -66,26 +66,29 @@ function toggle() {
       </a>
     </div>
 
-    <Transition name="cp-video-fade">
-      <div v-if="expanded" class="cp-video-embed__stage">
-        <iframe
-          :src="embedUrl"
-          :title="title"
-          loading="lazy"
-          allow="
-            accelerometer;
-            autoplay;
-            clipboard-write;
-            encrypted-media;
-            gyroscope;
-            picture-in-picture;
-            web-share;
-          "
-          allowfullscreen
-          referrerpolicy="strict-origin-when-cross-origin"
-        />
+    <div class="cp-video-embed__collapse" :aria-hidden="!expanded">
+      <div class="cp-video-embed__collapse-inner">
+        <div class="cp-video-embed__stage">
+          <iframe
+            v-if="expanded"
+            :src="embedUrl"
+            :title="title"
+            loading="lazy"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+              web-share;
+            "
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          />
+        </div>
       </div>
-    </Transition>
+    </div>
   </div>
 </template>
 
@@ -172,6 +175,25 @@ function toggle() {
   color: var(--vp-c-brand-1);
 }
 
+.cp-video-embed__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s ease;
+}
+
+.cp-video-embed.is-expanded .cp-video-embed__collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.cp-video-embed__collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
 .cp-video-embed__stage {
   position: relative;
   width: 100%;
@@ -186,19 +208,6 @@ function toggle() {
   width: 100%;
   height: 100%;
   border: 0;
-}
-
-.cp-video-fade-enter-active,
-.cp-video-fade-leave-active {
-  transition:
-    opacity 0.18s ease,
-    transform 0.18s ease;
-}
-
-.cp-video-fade-enter-from,
-.cp-video-fade-leave-to {
-  opacity: 0;
-  transform: translateY(-4px);
 }
 
 @media (max-width: 640px) {
