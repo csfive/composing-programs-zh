@@ -47,14 +47,15 @@ import type {
   TutorValue,
 } from '../../pytutor/types'
 import {
+  computeStepChanges,
   formatFrameLabel,
   formatParentTag,
-  formatPrimitive,
   getVisibleDiagramState,
   hashTutorCode,
   isTutorRef,
   tokenizePythonLine,
 } from '../../pytutor/utils'
+import TutorValueCell from './TutorValueCell.vue'
 
 function clampStepIndex(step: number, totalSteps: number): number {
   if (totalSteps <= 0) return 0
@@ -101,11 +102,20 @@ const trace = computed<TutorTrace | null>(() => {
 })
 
 const totalSteps = computed(() => trace.value?.steps.length ?? 0)
+const clampedStepIndex = computed(() => clampStepIndex(stepIndex.value, totalSteps.value))
 const currentStep = computed<TutorStep | null>(() => {
   const steps = trace.value?.steps
   if (!steps || steps.length === 0) return null
-  return steps[clampStepIndex(stepIndex.value, steps.length)] ?? null
+  return steps[clampedStepIndex.value] ?? null
 })
+const prevStep = computed<TutorStep | null>(() => {
+  const steps = trace.value?.steps
+  if (!steps || clampedStepIndex.value <= 0) return null
+  return steps[clampedStepIndex.value - 1] ?? null
+})
+const stepChanges = computed(() =>
+  currentStep.value ? computeStepChanges(prevStep.value, currentStep.value) : null,
+)
 
 const visibleState = computed(() => {
   if (!currentStep.value) return null
@@ -250,14 +260,6 @@ function isDotActive(srcKey: string, frame?: TutorFrame): boolean {
     }
   }
   return false
-}
-
-function getPrimitiveDisplay(val: TutorValue): { text: string; className: string } | null {
-  if (isTutorRef(val)) return null
-  const formatted = formatPrimitive(val)
-  const className =
-    val === null ? 'pytutor-val pytutor-val--none' : `pytutor-val pytutor-val--${formatted.kind}`
-  return { text: formatted.text, className }
 }
 
 function getParentLabel(parentId: number | null, isHeapFunc = false): string | null {
@@ -610,6 +612,7 @@ onUnmounted(() => {
               :class="{
                 'pytutor-frame-card--highlighted': frame.highlighted,
                 'pytutor-frame-card--returned': !frame.active,
+                'pytutor-frame-card--new': stepChanges?.newFrames.has(frame.id),
               }"
             >
               <div class="pytutor-frame-card__header">
@@ -625,50 +628,45 @@ onUnmounted(() => {
                 >
                   暂无绑定
                 </div>
-                <div v-for="[name, val] in frame.locals" :key="name" class="pytutor-binding">
+                <div
+                  v-for="[name, val] in frame.locals"
+                  :key="name"
+                  class="pytutor-binding"
+                  :class="{
+                    'pytutor-binding--changed': stepChanges?.changedBindings.has(
+                      `${frame.id}:${name}`,
+                    ),
+                  }"
+                >
                   <span class="pytutor-binding__name">{{ name }}</span>
                   <span class="pytutor-binding__val">
-                    <span
-                      v-if="isTutorRef(val)"
-                      class="pytutor-ptr-dot"
-                      :class="{
-                        'pytutor-ptr-dot--active': isDotActive(`frame-${frame.id}-${name}`, frame),
-                        'pytutor-ptr-dot--hovered': hoveredSrc === `frame-${frame.id}-${name}`,
-                      }"
-                      :data-pt-src="`frame-${frame.id}-${name}`"
-                      :data-pt-target="val.ref"
-                      @mouseenter="hoveredSrc = `frame-${frame.id}-${name}`"
-                      @mouseleave="hoveredSrc = null"
+                    <TutorValueCell
+                      :value="val"
+                      :src-key="`frame-${frame.id}-${name}`"
+                      :active="isDotActive(`frame-${frame.id}-${name}`, frame)"
+                      :hovered="hoveredSrc === `frame-${frame.id}-${name}`"
+                      @hover="hoveredSrc = $event"
                     />
-                    <span v-else :class="getPrimitiveDisplay(val)?.className">
-                      {{ getPrimitiveDisplay(val)?.text }}
-                    </span>
                   </span>
                 </div>
                 <div
                   v-if="frame.returnVal !== undefined"
                   class="pytutor-binding pytutor-binding--return"
+                  :class="{
+                    'pytutor-binding--changed': stepChanges?.changedBindings.has(
+                      `${frame.id}:__return__`,
+                    ),
+                  }"
                 >
                   <span class="pytutor-binding__name">返回值</span>
                   <span class="pytutor-binding__val">
-                    <span
-                      v-if="isTutorRef(frame.returnVal)"
-                      class="pytutor-ptr-dot"
-                      :class="{
-                        'pytutor-ptr-dot--active': isDotActive(
-                          `frame-${frame.id}-__return__`,
-                          frame,
-                        ),
-                        'pytutor-ptr-dot--hovered': hoveredSrc === `frame-${frame.id}-__return__`,
-                      }"
-                      :data-pt-src="`frame-${frame.id}-__return__`"
-                      :data-pt-target="frame.returnVal.ref"
-                      @mouseenter="hoveredSrc = `frame-${frame.id}-__return__`"
-                      @mouseleave="hoveredSrc = null"
+                    <TutorValueCell
+                      :value="frame.returnVal"
+                      :src-key="`frame-${frame.id}-__return__`"
+                      :active="isDotActive(`frame-${frame.id}-__return__`, frame)"
+                      :hovered="hoveredSrc === `frame-${frame.id}-__return__`"
+                      @hover="hoveredSrc = $event"
                     />
-                    <span v-else :class="getPrimitiveDisplay(frame.returnVal)?.className">
-                      {{ getPrimitiveDisplay(frame.returnVal)?.text }}
-                    </span>
                   </span>
                 </div>
               </div>
@@ -689,6 +687,7 @@ onUnmounted(() => {
                 class="pytutor-heap-card"
                 :class="{
                   'pytutor-heap-card--highlighted': activeTargetObjIds.has(entry.id),
+                  'pytutor-heap-card--new': stepChanges?.newHeapObjs.has(entry.id),
                 }"
                 @mouseenter="hoveredObj = entry.id"
                 @mouseleave="hoveredObj = null"
@@ -721,25 +720,21 @@ onUnmounted(() => {
                       v-for="(item, itemIdx) in entry.obj.items"
                       :key="itemIdx"
                       class="pytutor-seq-cell"
+                      :class="{
+                        'pytutor-seq-cell--changed': stepChanges?.changedHeapCells.has(
+                          `${entry.id}:${itemIdx}`,
+                        ),
+                      }"
                     >
                       <div class="pytutor-seq-cell__idx">{{ itemIdx }}</div>
                       <div class="pytutor-seq-cell__val">
-                        <span
-                          v-if="isTutorRef(item)"
-                          class="pytutor-ptr-dot"
-                          :class="{
-                            'pytutor-ptr-dot--active': isDotActive(`heap-${entry.id}-${itemIdx}`),
-                            'pytutor-ptr-dot--hovered':
-                              hoveredSrc === `heap-${entry.id}-${itemIdx}`,
-                          }"
-                          :data-pt-src="`heap-${entry.id}-${itemIdx}`"
-                          :data-pt-target="item.ref"
-                          @mouseenter="hoveredSrc = `heap-${entry.id}-${itemIdx}`"
-                          @mouseleave="hoveredSrc = null"
+                        <TutorValueCell
+                          :value="item"
+                          :src-key="`heap-${entry.id}-${itemIdx}`"
+                          :active="isDotActive(`heap-${entry.id}-${itemIdx}`)"
+                          :hovered="hoveredSrc === `heap-${entry.id}-${itemIdx}`"
+                          @hover="hoveredSrc = $event"
                         />
-                        <span v-else :class="getPrimitiveDisplay(item)?.className">
-                          {{ getPrimitiveDisplay(item)?.text }}
-                        </span>
                       </div>
                     </div>
                   </div>
@@ -755,42 +750,29 @@ onUnmounted(() => {
                       v-for="([k, v], rowIdx) in entry.obj.entries"
                       :key="rowIdx"
                       class="pytutor-dict-row"
+                      :class="{
+                        'pytutor-dict-row--changed': stepChanges?.changedHeapCells.has(
+                          `${entry.id}:row${rowIdx}`,
+                        ),
+                      }"
                     >
                       <div class="pytutor-dict-key">
-                        <span
-                          v-if="isTutorRef(k)"
-                          class="pytutor-ptr-dot"
-                          :class="{
-                            'pytutor-ptr-dot--active': isDotActive(`heap-${entry.id}-k${rowIdx}`),
-                            'pytutor-ptr-dot--hovered':
-                              hoveredSrc === `heap-${entry.id}-k${rowIdx}`,
-                          }"
-                          :data-pt-src="`heap-${entry.id}-k${rowIdx}`"
-                          :data-pt-target="k.ref"
-                          @mouseenter="hoveredSrc = `heap-${entry.id}-k${rowIdx}`"
-                          @mouseleave="hoveredSrc = null"
+                        <TutorValueCell
+                          :value="k"
+                          :src-key="`heap-${entry.id}-k${rowIdx}`"
+                          :active="isDotActive(`heap-${entry.id}-k${rowIdx}`)"
+                          :hovered="hoveredSrc === `heap-${entry.id}-k${rowIdx}`"
+                          @hover="hoveredSrc = $event"
                         />
-                        <span v-else :class="getPrimitiveDisplay(k)?.className">
-                          {{ getPrimitiveDisplay(k)?.text }}
-                        </span>
                       </div>
                       <div class="pytutor-dict-val">
-                        <span
-                          v-if="isTutorRef(v)"
-                          class="pytutor-ptr-dot"
-                          :class="{
-                            'pytutor-ptr-dot--active': isDotActive(`heap-${entry.id}-v${rowIdx}`),
-                            'pytutor-ptr-dot--hovered':
-                              hoveredSrc === `heap-${entry.id}-v${rowIdx}`,
-                          }"
-                          :data-pt-src="`heap-${entry.id}-v${rowIdx}`"
-                          :data-pt-target="v.ref"
-                          @mouseenter="hoveredSrc = `heap-${entry.id}-v${rowIdx}`"
-                          @mouseleave="hoveredSrc = null"
+                        <TutorValueCell
+                          :value="v"
+                          :src-key="`heap-${entry.id}-v${rowIdx}`"
+                          :active="isDotActive(`heap-${entry.id}-v${rowIdx}`)"
+                          :hovered="hoveredSrc === `heap-${entry.id}-v${rowIdx}`"
+                          @hover="hoveredSrc = $event"
                         />
-                        <span v-else :class="getPrimitiveDisplay(v)?.className">
-                          {{ getPrimitiveDisplay(v)?.text }}
-                        </span>
                       </div>
                     </div>
                   </div>

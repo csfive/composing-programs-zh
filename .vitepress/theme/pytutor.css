@@ -467,6 +467,12 @@
   font-family: var(--vp-font-family-mono);
   font-size: 12px;
   line-height: 1.45;
+  transition: background-color 0.16s ease;
+}
+
+.pytutor-binding--changed {
+  background: color-mix(in srgb, var(--vp-c-brand-soft) 72%, transparent);
+  box-shadow: inset 2px 0 0 var(--vp-c-brand-1);
 }
 
 .pytutor-binding--return {
@@ -601,6 +607,10 @@
   background: color-mix(in srgb, var(--vp-c-brand-soft) 45%, var(--vp-c-bg));
 }
 
+.pytutor-heap-card--new {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 55%, var(--vp-c-border));
+}
+
 .pytutor-heap-card__head {
   display: flex;
   align-items: center;
@@ -660,6 +670,15 @@
   border-right: none;
 }
 
+.pytutor-seq-cell--changed .pytutor-seq-cell__val {
+  background: color-mix(in srgb, var(--vp-c-brand-soft) 72%, transparent);
+}
+
+.pytutor-seq-cell--changed .pytutor-seq-cell__idx {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
 .pytutor-seq-cell__idx {
   width: 100%;
   padding: 2px 6px;
@@ -699,6 +718,10 @@
 
 .pytutor-dict-row {
   display: table-row;
+}
+
+.pytutor-dict-row--changed .pytutor-dict-val {
+  background: color-mix(in srgb, var(--vp-c-brand-soft) 72%, transparent);
 }
 
 .pytutor-dict-row + .pytutor-dict-row .pytutor-dict-key,

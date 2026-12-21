@@ -420,3 +420,97 @@ export function getVisibleDiagramState(step: TutorStep, cumulative: boolean): Vi
     columns: collectHeapBfs(frames, step.heap),
   }
 }
+
+export interface StepChanges {
+  newFrames: Set<number>
+  changedBindings: Set<string>
+  newHeapObjs: Set<string>
+  changedHeapCells: Set<string>
+}
+
+function tutorValuesEqual(a: TutorValue | undefined, b: TutorValue | undefined): boolean {
+  if (a === b) return true
+  if (a === undefined || b === undefined || a === null || b === null) return false
+  if (typeof a !== 'object' || typeof b !== 'object') return false
+  if ('ref' in a && 'ref' in b) return a.ref === b.ref
+  if ('type' in a && 'type' in b) return a.type === b.type && a.value === b.value
+  return false
+}
+
+function serializeKeyForDiff(val: TutorValue): string {
+  if (isTutorRef(val)) return `ref:${val.ref}`
+  if (val === null) return 'null'
+  if (typeof val === 'object') return `repr:${val.value}`
+  return `${typeof val}:${String(val)}`
+}
+
+export function computeStepChanges(prevStep: TutorStep | null, currStep: TutorStep): StepChanges {
+  const newFrames = new Set<number>()
+  const changedBindings = new Set<string>()
+  const newHeapObjs = new Set<string>()
+  const changedHeapCells = new Set<string>()
+
+  if (!prevStep) {
+    return { newFrames, changedBindings, newHeapObjs, changedHeapCells }
+  }
+
+  const prevFrameMap = new Map<number, TutorFrame>()
+  for (const f of prevStep.frames) {
+    prevFrameMap.set(f.id, f)
+  }
+
+  for (const frame of currStep.frames) {
+    const prevFrame = prevFrameMap.get(frame.id)
+    if (!prevFrame) {
+      newFrames.add(frame.id)
+      for (const [name] of frame.locals) {
+        changedBindings.add(`${frame.id}:${name}`)
+      }
+      if (frame.returnVal !== undefined) {
+        changedBindings.add(`${frame.id}:__return__`)
+      }
+      continue
+    }
+
+    const prevLocals = new Map<string, TutorValue>(prevFrame.locals)
+    for (const [name, val] of frame.locals) {
+      if (!prevLocals.has(name) || !tutorValuesEqual(prevLocals.get(name), val)) {
+        changedBindings.add(`${frame.id}:${name}`)
+      }
+    }
+    if (
+      frame.returnVal !== undefined &&
+      (prevFrame.returnVal === undefined || !tutorValuesEqual(prevFrame.returnVal, frame.returnVal))
+    ) {
+      changedBindings.add(`${frame.id}:__return__`)
+    }
+  }
+
+  for (const [id, obj] of Object.entries(currStep.heap)) {
+    const prevObj = prevStep.heap[id]
+    if (!prevObj) {
+      newHeapObjs.add(id)
+      continue
+    }
+    if ((obj.type === 'list' || obj.type === 'tuple') && prevObj.type === obj.type) {
+      obj.items.forEach((item, idx) => {
+        if (idx >= prevObj.items.length || !tutorValuesEqual(prevObj.items[idx], item)) {
+          changedHeapCells.add(`${id}:${idx}`)
+        }
+      })
+    } else if (obj.type === 'dict' && prevObj.type === 'dict') {
+      const prevDict = new Map<string, TutorValue>()
+      for (const [k, v] of prevObj.entries) {
+        prevDict.set(serializeKeyForDiff(k), v)
+      }
+      obj.entries.forEach(([k, v], rowIdx) => {
+        const keySig = serializeKeyForDiff(k)
+        if (!prevDict.has(keySig) || !tutorValuesEqual(prevDict.get(keySig), v)) {
+          changedHeapCells.add(`${id}:row${rowIdx}`)
+        }
+      })
+    }
+  }
+
+  return { newFrames, changedBindings, newHeapObjs, changedHeapCells }
+}

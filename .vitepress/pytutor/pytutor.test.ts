@@ -5,6 +5,7 @@ import tracesJson from '../data/pytutor-traces.json'
 import { applyArrowHighlights, computeTargetOffsets, type ArrowGeometry } from './arrows'
 import type { TutorStep, TutorTraceMap } from './types'
 import {
+  computeStepChanges,
   formatFrameLabel,
   formatParentTag,
   formatPrimitive,
@@ -478,5 +479,32 @@ describe('arrow target spreading and highlight layering', () => {
       ['b->h2', false],
       ['a->h1', true],
     ])
+  })
+
+  it('detects per-step changed bindings, new frames, new heap objects, and mutated list cells', () => {
+    const suitsTrace = findTraceBySubstring("suits[0:2] = ['heart', 'diamond']")
+    const lastIdx = suitsTrace.steps.length - 1
+    const diff = computeStepChanges(suitsTrace.steps[lastIdx - 1], suitsTrace.steps[lastIdx])
+    expect(diff.changedHeapCells.has('h1:0')).toBe(true)
+    expect(diff.changedHeapCells.has('h1:1')).toBe(true)
+    expect(diff.changedHeapCells.has('h1:2')).toBe(false)
+
+    const nonlocalTrace = findTraceBySubstring('nonlocal balance\n        if amount > balance')
+    // Find step where balance changes from 20 to 15 in frame 1
+    const mutateIdx = nonlocalTrace.steps.findIndex((s, i) => {
+      if (i === 0) return false
+      const f1 = s.frames.find((f) => f.id === 1)
+      const prevF1 = nonlocalTrace.steps[i - 1].frames.find((f) => f.id === 1)
+      return (
+        f1?.locals.some(([k, v]) => k === 'balance' && v === 15) &&
+        prevF1?.locals.some(([k, v]) => k === 'balance' && v === 20)
+      )
+    })
+    expect(mutateIdx).toBeGreaterThan(0)
+    const nonlocalDiff = computeStepChanges(
+      nonlocalTrace.steps[mutateIdx - 1],
+      nonlocalTrace.steps[mutateIdx],
+    )
+    expect(nonlocalDiff.changedBindings.has('1:balance')).toBe(true)
   })
 })
