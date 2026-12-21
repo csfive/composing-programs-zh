@@ -191,6 +191,24 @@ function onClick(e: MouseEvent) {
   }
 }
 
+function onFocusIn(e: FocusEvent) {
+  if (isRecentTouch()) return
+  const trigger = findFootnoteTrigger(e.target)
+  if (!trigger) return
+  clearTimers()
+  if (visible.value && activeTrigger.value === trigger) return
+  void showForTrigger(trigger)
+}
+
+function onFocusOut(e: FocusEvent) {
+  if (!visible.value) return
+  const related = e.relatedTarget as Node | null
+  if (related && (popoverEl.value?.contains(related) || activeTrigger.value?.contains(related))) {
+    return
+  }
+  scheduleHide(120)
+}
+
 function onKeyDown(e: KeyboardEvent) {
   if (e.key === 'Escape' && visible.value) {
     hideImmediate()
@@ -247,6 +265,8 @@ onMounted(() => {
   document.addEventListener('pointerdown', onPointerDown, true)
   document.addEventListener('mouseover', onMouseOver)
   document.addEventListener('mouseout', onMouseOut)
+  document.addEventListener('focusin', onFocusIn)
+  document.addEventListener('focusout', onFocusOut)
   document.addEventListener('click', onClick, true)
   document.addEventListener('keydown', onKeyDown)
   window.addEventListener('scroll', onScroll, { passive: true })
@@ -260,6 +280,8 @@ onUnmounted(() => {
   document.removeEventListener('pointerdown', onPointerDown, true)
   document.removeEventListener('mouseover', onMouseOver)
   document.removeEventListener('mouseout', onMouseOut)
+  document.removeEventListener('focusin', onFocusIn)
+  document.removeEventListener('focusout', onFocusOut)
   document.removeEventListener('click', onClick, true)
   document.removeEventListener('keydown', onKeyDown)
   window.removeEventListener('scroll', onScroll)

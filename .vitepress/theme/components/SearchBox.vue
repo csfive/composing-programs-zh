@@ -20,6 +20,7 @@ const router = useRouter()
 
 const open = ref(false)
 const modKey = ref<'⌘' | 'Ctrl'>('Ctrl')
+const dialogRef = ref<HTMLElement | null>(null)
 const inputRef = ref<HTMLInputElement | null>(null)
 const listRef = ref<HTMLElement | null>(null)
 const query = ref('')
@@ -28,6 +29,23 @@ const selectedIndex = ref(0)
 const isLoadingIndex = ref(false)
 const searchIndex = shallowRef<MiniSearch | null>(null)
 const indexData = shallowRef(localSearchIndex)
+
+let previouslyFocused: HTMLElement | null = null
+let skipFocusRestore = false
+
+const activeDescendantId = computed(() =>
+  selectedIndex.value >= 0 && selectedIndex.value < entries.value.length
+    ? `cp-search-opt-${selectedIndex.value}`
+    : undefined,
+)
+
+function isApplePlatform(): boolean {
+  if (typeof navigator === 'undefined') return false
+  const uaDataPlatform = (navigator as Navigator & { userAgentData?: { platform?: string } })
+    .userAgentData?.platform
+  const source = uaDataPlatform || navigator.userAgent || ''
+  return /mac|iphone|ipod|ipad/i.test(source)
+}
 
 const currentEdition = computed<'3ed' | 'classic'>(() => {
   const norm = normalizePath(route.path)
@@ -184,11 +202,22 @@ watch(open, async (isOpen) => {
     document.body.style.overflow = isOpen ? 'hidden' : ''
   }
   if (isOpen) {
+    skipFocusRestore = false
+    previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
     selectedIndex.value = 0
     void ensureIndex()
     await nextTick()
     inputRef.value?.focus()
     inputRef.value?.select()
+  } else {
+    const restoreTarget = previouslyFocused
+    previouslyFocused = null
+    if (!skipFocusRestore && restoreTarget?.isConnected) {
+      await nextTick()
+      restoreTarget.focus()
+    }
+    skipFocusRestore = false
   }
 })
 
@@ -201,8 +230,32 @@ function closeSearch() {
 }
 
 function navigateTo(id: string) {
+  skipFocusRestore = true
   closeSearch()
   void router.go(withBase(id))
+}
+
+function trapDialogFocus(event: KeyboardEvent) {
+  const root = dialogRef.value
+  if (!root) return
+  const focusables = Array.from(
+    root.querySelectorAll<HTMLElement>(
+      'input:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+    ),
+  )
+  if (!focusables.length) return
+  const first = focusables[0]
+  const last = focusables[focusables.length - 1]
+  const active = document.activeElement
+  if (event.shiftKey) {
+    if (active === first || !root.contains(active)) {
+      event.preventDefault()
+      last.focus()
+    }
+  } else if (active === last || !root.contains(active)) {
+    event.preventDefault()
+    first.focus()
+  }
 }
 
 function isEditingTarget(target: EventTarget | null): boolean {
@@ -246,6 +299,11 @@ function handleKeyDown(event: KeyboardEvent) {
     return
   }
 
+  if (event.key === 'Tab') {
+    trapDialogFocus(event)
+    return
+  }
+
   if (!entries.value.length) return
 
   if (event.key === 'ArrowDown') {
@@ -264,7 +322,7 @@ function handleKeyDown(event: KeyboardEvent) {
 }
 
 onMounted(() => {
-  if (typeof navigator !== 'undefined' && /Mac|iPhone|iPod|iPad/i.test(navigator.platform || '')) {
+  if (isApplePlatform()) {
     modKey.value = '⌘'
   }
   window.addEventListener('keydown', handleKeyDown)
@@ -335,133 +393,156 @@ onBeforeUnmount(() => {
     </button>
 
     <Teleport to="body">
-      <div
-        v-if="open"
-        class="cp-search-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-label="搜索文档"
-      >
-        <div class="cp-search-backdrop" aria-hidden="true" @click="closeSearch" />
+      <Transition name="cp-search-fade">
+        <div
+          v-if="open"
+          ref="dialogRef"
+          class="cp-search-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-label="搜索文档"
+        >
+          <div class="cp-search-backdrop" aria-hidden="true" @click="closeSearch" />
 
-        <div class="cp-search-shell">
-          <div class="cp-search-card">
-            <div class="cp-search-input-row">
-              <svg
-                class="cp-search-input-icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M17 17L21 21" />
-                <path
-                  d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z"
+          <div class="cp-search-shell">
+            <div class="cp-search-card">
+              <div class="cp-search-input-row">
+                <svg
+                  class="cp-search-input-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M17 17L21 21" />
+                  <path
+                    d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z"
+                  />
+                </svg>
+                <input
+                  ref="inputRef"
+                  v-model="query"
+                  type="search"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  :aria-expanded="entries.length > 0"
+                  aria-controls="cp-search-listbox"
+                  :aria-activedescendant="activeDescendantId"
+                  placeholder="搜索文档…"
+                  class="cp-search-input"
                 />
-              </svg>
-              <input
-                ref="inputRef"
-                v-model="query"
-                type="search"
-                placeholder="搜索文档…"
-                class="cp-search-input"
-              />
-              <button v-if="query" type="button" class="cp-search-clear" @click="query = ''">
-                清除
-              </button>
-            </div>
+                <button v-if="query" type="button" class="cp-search-clear" @click="query = ''">
+                  清除
+                </button>
+              </div>
 
-            <div ref="listRef" class="cp-search-list">
-              <div v-if="query.trim()" class="cp-search-toolbar">
-                <span class="cp-search-section-title">搜索结果</span>
-                <div class="cp-search-scope" role="group" aria-label="搜索范围">
+              <div ref="listRef" class="cp-search-list">
+                <div v-if="query.trim()" class="cp-search-toolbar">
+                  <span class="cp-search-section-title">搜索结果</span>
+                  <div class="cp-search-scope" role="group" aria-label="搜索范围">
+                    <button
+                      type="button"
+                      class="cp-search-scope-btn"
+                      :class="{ 'is-active': scope === 'all' }"
+                      :aria-pressed="scope === 'all'"
+                      @click="scope = 'all'"
+                    >
+                      全部
+                    </button>
+                    <button
+                      type="button"
+                      class="cp-search-scope-btn"
+                      :class="{ 'is-active': scope === 'current' }"
+                      :aria-pressed="scope === 'current'"
+                      @click="scope = 'current'"
+                    >
+                      {{ currentEditionLabel }}
+                    </button>
+                  </div>
+                </div>
+                <div v-if="isLoadingIndex" class="cp-search-empty" role="status">加载搜索索引…</div>
+                <div v-else-if="!entries.length" class="cp-search-empty" role="status">
+                  没有找到相关内容
+                </div>
+                <div
+                  v-else
+                  id="cp-search-listbox"
+                  class="cp-search-items"
+                  role="listbox"
+                  aria-label="搜索结果列表"
+                >
+                  <div v-if="!query.trim()" class="cp-search-section-title" aria-hidden="true">
+                    页面
+                  </div>
                   <button
+                    v-for="(item, idx) in entries"
+                    :id="`cp-search-opt-${idx}`"
+                    :key="item.id"
                     type="button"
-                    class="cp-search-scope-btn"
-                    :class="{ 'is-active': scope === 'all' }"
-                    @click="scope = 'all'"
+                    role="option"
+                    :aria-selected="idx === selectedIndex"
+                    :data-selected="idx === selectedIndex"
+                    class="cp-search-item"
+                    @mouseenter="selectedIndex = idx"
+                    @click="navigateTo(item.id)"
                   >
-                    全部
-                  </button>
-                  <button
-                    type="button"
-                    class="cp-search-scope-btn"
-                    :class="{ 'is-active': scope === 'current' }"
-                    @click="scope = 'current'"
-                  >
-                    {{ currentEditionLabel }}
+                    <svg
+                      class="cp-search-item-icon"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    </svg>
+                    <span class="cp-search-item-text">
+                      <span v-if="item.breadcrumb" class="cp-search-item-crumb">
+                        {{ item.breadcrumb }} ›
+                      </span>
+                      <span class="cp-search-item-title">{{ item.title }}</span>
+                    </span>
+                    <span
+                      v-if="item.edition"
+                      class="cp-search-item-badge"
+                      :class="`is-${item.edition}`"
+                    >
+                      {{ item.edition === '3ed' ? '3ed' : '经典' }}
+                    </span>
                   </button>
                 </div>
               </div>
-              <div v-if="isLoadingIndex" class="cp-search-empty">加载搜索索引…</div>
-              <div v-else-if="!entries.length" class="cp-search-empty">没有找到相关内容</div>
-              <div v-else class="cp-search-items">
-                <div v-if="!query.trim()" class="cp-search-section-title">页面</div>
-                <button
-                  v-for="(item, idx) in entries"
-                  :key="item.id"
-                  type="button"
-                  :data-selected="idx === selectedIndex"
-                  class="cp-search-item"
-                  @mouseenter="selectedIndex = idx"
-                  @click="navigateTo(item.id)"
-                >
-                  <svg
-                    class="cp-search-item-icon"
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                  </svg>
-                  <span class="cp-search-item-text">
-                    <span v-if="item.breadcrumb" class="cp-search-item-crumb">
-                      {{ item.breadcrumb }} ›
-                    </span>
-                    <span class="cp-search-item-title">{{ item.title }}</span>
-                  </span>
-                  <span
-                    v-if="item.edition"
-                    class="cp-search-item-badge"
-                    :class="`is-${item.edition}`"
-                  >
-                    {{ item.edition === '3ed' ? '3ed' : '经典' }}
-                  </span>
-                </button>
-              </div>
             </div>
-          </div>
 
-          <div class="cp-search-footer">
-            <div class="cp-search-footer-hints">
+            <div class="cp-search-footer">
+              <div class="cp-search-footer-hints">
+                <span class="cp-search-footer-hint">
+                  <kbd class="cp-search-footer-kbd">↑↓</kbd>
+                  <span>切换</span>
+                </span>
+                <span class="cp-search-footer-hint">
+                  <kbd class="cp-search-footer-kbd">↵</kbd>
+                  <span>打开</span>
+                </span>
+              </div>
               <span class="cp-search-footer-hint">
-                <kbd class="cp-search-footer-kbd">↑↓</kbd>
-                <span>切换</span>
-              </span>
-              <span class="cp-search-footer-hint">
-                <kbd class="cp-search-footer-kbd">↵</kbd>
-                <span>打开</span>
+                <kbd class="cp-search-footer-kbd">Esc</kbd>
+                <span>关闭</span>
               </span>
             </div>
-            <span class="cp-search-footer-hint">
-              <kbd class="cp-search-footer-kbd">Esc</kbd>
-              <span>关闭</span>
-            </span>
           </div>
         </div>
-      </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

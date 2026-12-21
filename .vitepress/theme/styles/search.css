@@ -38,6 +38,29 @@
   backdrop-filter: blur(4px);
 }
 
+.cp-search-fade-enter-active,
+.cp-search-fade-leave-active {
+  transition: opacity 0.16s ease;
+}
+
+.cp-search-fade-enter-active .cp-search-shell,
+.cp-search-fade-leave-active .cp-search-shell {
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.cp-search-fade-enter-from,
+.cp-search-fade-leave-to {
+  opacity: 0;
+}
+
+.cp-search-fade-enter-from .cp-search-shell,
+.cp-search-fade-leave-to .cp-search-shell {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.985);
+}
+
 .cp-search-shell {
   position: relative;
   z-index: 1;
