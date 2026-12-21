@@ -231,22 +231,16 @@ describe('codeTitlePlugin', () => {
     expect(extractFenceTitle('python []')).toBeNull()
   })
 
-  it('wraps standalone titled code fences with a file header and escapes HTML', () => {
-    const md = createMockMd()
-    codeTitlePlugin(md as never)
+  it('wraps standalone titled code fences with a file header in real VitePress renderer', async () => {
+    const md = await createMarkdownRenderer('./docs')
+    codeTitlePlugin(md)
 
-    const plain = md.renderer.rules.fence([{ info: 'python', content: 'x = 1\n' }], 0, {}, {}, {})
-    expect(plain).toBe('DEFAULT:python:x = 1\n')
+    const plain = md.render('```python\nx = 1\n```\n')
+    expect(plain).not.toContain('cp-code-block')
 
-    const titled = md.renderer.rules.fence(
-      [{ info: 'python [tree.py]', content: 'x = 1\n' }],
-      0,
-      {},
-      {},
-      {},
-    )
+    const titled = md.render('```python [tree.py]\nx = 1\n```\n')
     expect(titled).toContain('<div class="cp-code-block">')
     expect(titled).toContain('<span class="cp-code-block__title">tree.py</span>')
-    expect(titled).toContain('DEFAULT:python [tree.py]:x = 1\n')
+    expect(titled).toContain('language-python')
   })
 })

@@ -17,37 +17,42 @@ function escapeHtml(value: string): string {
     .replaceAll("'", '&#39;')
 }
 
-function isInsideCodeGroup(tokens: { type: string }[], idx: number): boolean {
-  let depth = 0
-  for (let i = idx - 1; i >= 0; i -= 1) {
-    const type = tokens[i].type
-    if (type === 'container_code-group_close') depth += 1
-    else if (type === 'container_code-group_open') {
-      if (depth === 0) return true
-      depth -= 1
-    }
-  }
-  return false
-}
-
 const FILE_ICON_SVG =
   '<svg class="cp-code-block__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>'
 
 /**
- * Render a file header bar above standalone fenced code blocks with `[filename]`
- * in their info string (e.g. ```python [tree.py]), while leaving code-group tabs
- * to VitePress's native container plugin.
+ * Wrap standalone fenced code blocks with `[filename]` in their info string
+ * (e.g. ```python [tree.py]) in a file-header container. Runs in the core ruler
+ * so VitePress's post-config `preWrapperPlugin` preserves the wrapper intact.
  */
 export function codeTitlePlugin(md: MarkdownRenderer): void {
-  const defaultFence = md.renderer.rules.fence
+  md.core.ruler.after('inline', 'cp_code_title', (state) => {
+    const tokens = state.tokens
+    let codeGroupDepth = 0
 
-  md.renderer.rules.fence = (tokens, idx, options, env, self) => {
-    const rendered = defaultFence?.(tokens, idx, options, env, self) ?? ''
-    if (!rendered || isInsideCodeGroup(tokens, idx)) return rendered
+    for (let i = 0; i < tokens.length; i += 1) {
+      const token = tokens[i]
+      if (token.type === 'container_code-group_open') {
+        codeGroupDepth += 1
+        continue
+      }
+      if (token.type === 'container_code-group_close') {
+        codeGroupDepth = Math.max(0, codeGroupDepth - 1)
+        continue
+      }
+      if (token.type !== 'fence' || codeGroupDepth > 0) continue
 
-    const title = extractFenceTitle(tokens[idx].info)
-    if (!title) return rendered
+      const title = extractFenceTitle(token.info)
+      if (!title) continue
 
-    return `<div class="cp-code-block"><div class="cp-code-block__header">${FILE_ICON_SVG}<span class="cp-code-block__title">${escapeHtml(title)}</span></div>${rendered}</div>\n`
-  }
+      const openToken = new state.Token('html_block', '', 0)
+      openToken.content = `<div class="cp-code-block"><div class="cp-code-block__header">${FILE_ICON_SVG}<span class="cp-code-block__title">${escapeHtml(title)}</span></div>\n`
+
+      const closeToken = new state.Token('html_block', '', 0)
+      closeToken.content = '</div>\n'
+
+      tokens.splice(i, 1, openToken, token, closeToken)
+      i += 2
+    }
+  })
 }

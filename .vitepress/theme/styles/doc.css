@@ -95,19 +95,21 @@
   text-decoration-color: var(--vp-c-brand-2);
 }
 
-/* Subtle download icon next to direct source/archive file links */
-.vp-doc a[href$='.py']::after,
-.vp-doc a[href$='.zip']::after,
-.vp-doc a[href$='.gleam']::after,
-.vp-doc a[href$='.scm']::after,
-.vp-doc a[href$='.sql']::after,
-.vp-doc a[href$='.tar.gz']::after {
+/* Subtle download icon next to direct source/archive file links (overrides VitePress external ↗) */
+.Layout .vp-doc a[href$='.py']:not(.no-icon)::after,
+.Layout .vp-doc a[href$='.zip']:not(.no-icon)::after,
+.Layout .vp-doc a[href$='.gleam']:not(.no-icon)::after,
+.Layout .vp-doc a[href$='.scm']:not(.no-icon)::after,
+.Layout .vp-doc a[href$='.sql']:not(.no-icon)::after,
+.Layout .vp-doc a[href$='.tar.gz']:not(.no-icon)::after {
   content: '';
   display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
-  margin-left: 0.22em;
+  width: 0.92em;
+  height: 0.92em;
+  margin-top: 0;
+  margin-left: 0.24em;
   vertical-align: -0.14em;
+  color: inherit;
   background-color: currentColor;
   opacity: 0.78;
   transition: opacity 0.15s ease;
@@ -117,12 +119,12 @@
     no-repeat center / contain;
 }
 
-.vp-doc a[href$='.py']:hover::after,
-.vp-doc a[href$='.zip']:hover::after,
-.vp-doc a[href$='.gleam']:hover::after,
-.vp-doc a[href$='.scm']:hover::after,
-.vp-doc a[href$='.sql']:hover::after,
-.vp-doc a[href$='.tar.gz']:hover::after {
+.Layout .vp-doc a[href$='.py']:not(.no-icon):hover::after,
+.Layout .vp-doc a[href$='.zip']:not(.no-icon):hover::after,
+.Layout .vp-doc a[href$='.gleam']:not(.no-icon):hover::after,
+.Layout .vp-doc a[href$='.scm']:not(.no-icon):hover::after,
+.Layout .vp-doc a[href$='.sql']:not(.no-icon):hover::after,
+.Layout .vp-doc a[href$='.tar.gz']:not(.no-icon):hover::after {
   opacity: 1;
 }
 

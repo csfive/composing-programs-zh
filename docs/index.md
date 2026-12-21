@@ -19,6 +19,6 @@
     alt="贡献者列表"
     loading="lazy"
     decoding="async"
-    @error="$event.target.replaceWith('在 GitHub 上查看贡献者列表 →')"
+    onerror="this.replaceWith('在 GitHub 上查看贡献者列表 →')"
   />
 </a>

@@ -1,33 +1,6 @@
-<script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import '../pytutor.css'
+<script lang="ts">
 import tracesUrl from '../../data/pytutor-traces.json?url'
-import { buildPythonTutorUrl, buildPythonTutorViewUrl } from '../../markdown/pytutor-fence'
-import {
-  applyArrowHighlights,
-  computeStageArrowGeometries,
-  type ArrowGeometry,
-  type ArrowSpec,
-  type ComputedArrow,
-} from '../../pytutor/arrows'
-import type {
-  PyToken,
-  TutorFrame,
-  TutorHeapObject,
-  TutorStep,
-  TutorTrace,
-  TutorTraceMap,
-  TutorValue,
-} from '../../pytutor/types'
-import {
-  formatFrameLabel,
-  formatParentTag,
-  formatPrimitive,
-  getVisibleDiagramState,
-  hashTutorCode,
-  isTutorRef,
-  tokenizePythonLine,
-} from '../../pytutor/utils'
+import type { TutorTraceMap } from '../../pytutor/types'
 
 let cachedTraces: TutorTraceMap | null = null
 let tracesPromise: Promise<TutorTraceMap> | null = null
@@ -52,6 +25,36 @@ function loadTutorTraces(): Promise<TutorTraceMap> {
   }
   return tracesPromise
 }
+</script>
+
+<script setup lang="ts">
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import '../pytutor.css'
+import { buildPythonTutorUrl, buildPythonTutorViewUrl } from '../../markdown/pytutor-fence'
+import {
+  applyArrowHighlights,
+  computeStageArrowGeometries,
+  type ArrowGeometry,
+  type ArrowSpec,
+  type ComputedArrow,
+} from '../../pytutor/arrows'
+import type {
+  PyToken,
+  TutorFrame,
+  TutorHeapObject,
+  TutorStep,
+  TutorTrace,
+  TutorValue,
+} from '../../pytutor/types'
+import {
+  formatFrameLabel,
+  formatParentTag,
+  formatPrimitive,
+  getVisibleDiagramState,
+  hashTutorCode,
+  isTutorRef,
+  tokenizePythonLine,
+} from '../../pytutor/utils'
 
 function clampStepIndex(step: number, totalSteps: number): number {
   if (totalSteps <= 0) return 0
