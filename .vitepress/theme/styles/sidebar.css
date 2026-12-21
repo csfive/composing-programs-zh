@@ -1,3 +1,83 @@
+/* Shared sidebar visual rhythm across mobile drawer and desktop rail */
+.Layout .VPSidebar {
+  background-color: var(--vp-c-bg);
+}
+
+@media (max-width: 959px) {
+  .Layout .VPSidebar {
+    padding: 20px 14px 48px 16px;
+  }
+}
+
+.Layout .VPSidebar .group {
+  width: 100%;
+  padding-top: 0;
+}
+
+.Layout .VPSidebar .group + .group {
+  border-top: none;
+  padding-top: 22px;
+}
+
+.Layout .VPSidebar .group:first-child + .group {
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.Layout .VPSidebar .VPSidebarItem.level-0 {
+  padding-bottom: 2px;
+}
+
+.Layout .VPSidebar .VPSidebarItem.level-0:not(.is-link) > .item > .text {
+  padding: 0 12px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--vp-c-text-1);
+}
+
+.Layout .VPSidebar .VPSidebarItem.level-1 > .item > .link,
+.Layout .VPSidebar .VPSidebarItem.level-0.is-link > .item > .link {
+  padding: 6.5px 12px;
+  margin: 2px 0;
+  border-radius: 7px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.Layout .VPSidebar .VPSidebarItem.level-1 > .item > .link > .text,
+.Layout .VPSidebar .VPSidebarItem.level-0.is-link > .item > .link > .text {
+  padding: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.Layout .VPSidebar .VPSidebarItem.level-1 > .item > .link:hover,
+.Layout .VPSidebar .VPSidebarItem.level-0.is-link > .item > .link:hover {
+  background-color: color-mix(in srgb, var(--vp-c-brand-1) 6%, transparent);
+}
+
+.Layout .VPSidebar .VPSidebarItem.level-1 > .item > .link:hover > .text,
+.Layout .VPSidebar .VPSidebarItem.level-0.is-link > .item > .link:hover > .text {
+  color: var(--vp-c-brand-1);
+}
+
+.Layout .VPSidebar .VPSidebarItem.level-1.is-active > .item > .link,
+.Layout .VPSidebar .VPSidebarItem.level-0.is-link.is-active > .item > .link {
+  background-color: var(--vp-c-brand-soft);
+}
+
+.Layout .VPSidebar .VPSidebarItem.level-1.is-active > .item > .link > .text,
+.Layout .VPSidebar .VPSidebarItem.level-0.is-link.is-active > .item > .link > .text {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
 /* Airier kero.sh-style sidebar (starts below navbar) & Coss hover scrollbar */
 @media (min-width: 960px) {
   .Layout .VPSidebar {
@@ -5,7 +85,6 @@
     height: calc(100vh - var(--vp-nav-height));
     padding: 32px 14px 64px 16px;
     border-right: 1px solid var(--vp-c-divider);
-    background-color: var(--vp-c-bg);
     scrollbar-gutter: stable;
     --cp-sb-thumb: transparent;
   }
@@ -52,73 +131,8 @@
     display: none;
   }
 
-  .Layout .VPSidebar .group {
-    width: 100%;
-    padding-top: 0;
-  }
-
   .Layout .VPSidebar .group + .group {
-    border-top: none;
     padding-top: 24px;
-  }
-
-  .Layout .VPSidebar .group:first-child + .group {
-    margin-top: 12px;
-    padding-top: 18px;
-    border-top: 1px solid var(--vp-c-divider);
-  }
-
-  .Layout .VPSidebar .VPSidebarItem.level-0 {
-    padding-bottom: 2px;
-  }
-
-  .Layout .VPSidebar .VPSidebarItem.level-0:not(.is-link) > .item > .text {
-    padding: 0 12px 10px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
-    color: var(--vp-c-text-1);
-  }
-
-  .Layout .VPSidebar .VPSidebarItem.level-1 > .item > .link,
-  .Layout .VPSidebar .VPSidebarItem.level-0.is-link > .item > .link {
-    padding: 6.5px 12px;
-    margin: 2px 0;
-    border-radius: 7px;
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
-  }
-
-  .Layout .VPSidebar .VPSidebarItem.level-1 > .item > .link > .text,
-  .Layout .VPSidebar .VPSidebarItem.level-0.is-link > .item > .link > .text {
-    padding: 0;
-    font-size: 13.5px;
-    line-height: 1.45;
-    font-weight: 400;
-    color: var(--vp-c-text-2);
-  }
-
-  .Layout .VPSidebar .VPSidebarItem.level-1 > .item > .link:hover,
-  .Layout .VPSidebar .VPSidebarItem.level-0.is-link > .item > .link:hover {
-    background-color: color-mix(in srgb, var(--vp-c-brand-1) 6%, transparent);
-  }
-
-  .Layout .VPSidebar .VPSidebarItem.level-1 > .item > .link:hover > .text,
-  .Layout .VPSidebar .VPSidebarItem.level-0.is-link > .item > .link:hover > .text {
-    color: var(--vp-c-brand-1);
-  }
-
-  .Layout .VPSidebar .VPSidebarItem.level-1.is-active > .item > .link,
-  .Layout .VPSidebar .VPSidebarItem.level-0.is-link.is-active > .item > .link {
-    background-color: var(--vp-c-brand-soft);
-  }
-
-  .Layout .VPSidebar .VPSidebarItem.level-1.is-active > .item > .link > .text,
-  .Layout .VPSidebar .VPSidebarItem.level-0.is-link.is-active > .item > .link > .text {
-    color: var(--vp-c-brand-1);
-    font-weight: 600;
   }
 }
 
@@ -154,7 +168,8 @@
     padding: 0 28px 112px;
   }
 
-  .Layout .VPDoc.has-aside .content-container {
+  .Layout .VPDoc.has-aside .content-container,
+  .Layout .VPDoc:not(.has-aside) .content-container {
     max-width: 744px;
     margin: 0 auto;
   }

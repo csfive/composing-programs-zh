@@ -526,7 +526,9 @@ onBeforeUnmount(() => {
                     </button>
                   </div>
                 </div>
-                <div v-if="isLoadingIndex" class="cp-search-empty" role="status">加载搜索索引…</div>
+                <div v-if="isLoadingIndex && query.trim()" class="cp-search-empty" role="status">
+                  加载搜索索引…
+                </div>
                 <div v-else-if="!entries.length" class="cp-search-empty" role="status">
                   没有找到相关内容
                 </div>

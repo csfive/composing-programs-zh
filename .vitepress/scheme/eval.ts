@@ -41,6 +41,7 @@ const resetTopEnv = (baseline: Set<string>) => {
 const evaluateForms = (
   interpreter: InstanceType<typeof BiwaScheme.Interpreter>,
   code: string,
+  takeRuntimeError: () => string | undefined,
 ): SchemeRunResult => {
   const displayed: string[] = []
   const results: string[] = []
@@ -56,6 +57,7 @@ const evaluateForms = (
     if (!interpreter.compiler) {
       interpreter.evaluate('()', () => {})
     }
+    takeRuntimeError()
 
     const parser = new BiwaScheme.Parser(code)
     for (;;) {
@@ -65,6 +67,11 @@ const evaluateForms = (
         const expanded = BiwaScheme.Compiler.expand(expr)
         const vm = interpreter.compiler.run(expanded)
         const ret = interpreter.evaluate_vmcode(vm)
+        const runtimeErr = takeRuntimeError()
+        if (runtimeErr) {
+          error = runtimeErr
+          break
+        }
         if (ret !== BiwaScheme.undef) {
           results.push(BiwaScheme.to_write(ret))
         }
@@ -76,6 +83,7 @@ const evaluateForms = (
   } catch (e) {
     error = e instanceof Error ? e.message : String(e)
   } finally {
+    takeRuntimeError()
     BiwaScheme.Port.current_output = prevOut
     BiwaScheme.Port.current_error = prevErr
   }
@@ -98,10 +106,20 @@ export type SchemeSession = {
 export const createSchemeSession = (): SchemeSession => {
   const baseline = getPristineTopEnv()
   resetTopEnv(baseline)
-  const interpreter = new BiwaScheme.Interpreter(() => {})
+  let pendingRuntimeError: string | undefined
+  const interpreter = new BiwaScheme.Interpreter((err: unknown) => {
+    pendingRuntimeError = err instanceof Error ? err.message : String(err)
+  })
+
+  const takeRuntimeError = () => {
+    const err = pendingRuntimeError
+    pendingRuntimeError = undefined
+    return err
+  }
 
   const reset = () => {
     resetTopEnv(baseline)
+    pendingRuntimeError = undefined
     interpreter.call_stack = []
   }
 
@@ -109,7 +127,7 @@ export const createSchemeSession = (): SchemeSession => {
     baseline,
     interpreter,
     reset,
-    run: (code: string) => evaluateForms(interpreter, code),
+    run: (code: string) => evaluateForms(interpreter, code, takeRuntimeError),
   }
 }
 

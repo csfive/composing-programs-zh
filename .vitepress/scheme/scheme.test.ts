@@ -11,6 +11,9 @@ describe('scheme runtime and session', () => {
     const err = session.run('(+ 1 2)\n(define)\n(* 2 2)')
     expect(err.error).toBeTruthy()
     expect(err.lines).toEqual(['3'])
+    const runtimeErr = session.run('(unknown-fn 1 2)')
+    expect(runtimeErr.error).toBeTruthy()
+    expect(runtimeErr.lines).toEqual([])
     expect(formatSchemeOutput({ lines: ['a'], error: 'boom' })).toBe('boom')
   })
 
@@ -22,7 +25,7 @@ describe('scheme runtime and session', () => {
     session.run('(define answer 42)')
     expect(session.run('answer').lines).toEqual(['42'])
     session.reset()
-    expect(session.run('answer').lines).toEqual(['undefined'])
+    expect(session.run('answer').error).toBeTruthy()
     expect(session.run('nil').lines).toEqual(['()'])
   })
 

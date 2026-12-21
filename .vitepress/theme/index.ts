@@ -35,7 +35,7 @@ const theme: Theme = {
   extends: DefaultTheme,
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
-      'doc-before': () => [h(SourceLink), h(ContinueReading)],
+      'doc-before': () => h('div', { class: 'cp-doc-top' }, [h(SourceLink), h(ContinueReading)]),
       'doc-after': () => h(FootnotePopover),
       'nav-bar-content-after': () => h(NavActions),
     })

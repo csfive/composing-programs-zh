@@ -276,6 +276,36 @@
   display: none;
 }
 
+/* Lighter copy button aligned with Scheme / PyTutor / Gleam toolbar chrome */
+.vp-doc div[class*='language-'] > button.copy {
+  top: 9px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 7px;
+  background-color: var(--vp-c-bg);
+  background-size: 16px;
+}
+
+.vp-doc div[class*='language-'] > button.copy:hover,
+.vp-doc div[class*='language-'] > button.copy.copied {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 42%, var(--vp-c-divider));
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc div[class*='language-'] > button.copy.copied::before {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 42%, var(--vp-c-divider));
+  border-right: 0;
+  border-radius: 7px 0 0 7px;
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 11.5px;
+  line-height: 28px;
+}
+
 @media (max-width: 639px) {
   .vp-doc div[class*='language-']::after {
     content: '';
@@ -312,13 +342,27 @@
   }
 }
 
-.cp-source-link {
+.cp-doc-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0 0 14px;
+}
+
+.cp-doc-top:empty {
+  display: none;
+}
+
+.cp-source-link {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 6px 14px;
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 13px;
   color: var(--vp-c-text-3);
 }
@@ -349,20 +393,20 @@
 }
 
 .cp-continue-reading {
-  margin: 0 0 18px;
+  margin: 0;
 }
 
 .cp-continue-reading__link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   max-width: 100%;
-  padding: 7px 12px;
+  padding: 5px 11px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 9px;
+  border-radius: 8px;
   background-color: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.4;
   text-decoration: none;
   transition:

@@ -330,7 +330,13 @@ onUnmounted(() => {
 }
 
 .dark .cp-fn-popover {
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  background: #1b1b1f;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56);
+}
+
+.dark .cp-fn-popover__head {
+  background: #232328;
 }
 
 .cp-fn-popover__head {

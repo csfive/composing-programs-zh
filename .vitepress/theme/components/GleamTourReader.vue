@@ -544,6 +544,15 @@ onUnmounted(() => {
     display: none;
   }
 
+  .cp-gleam-tour__items {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .cp-gleam-tour__item {
+    padding: 7px 10px;
+  }
+
   .cp-gleam-tour__stage {
     height: 600px;
   }
