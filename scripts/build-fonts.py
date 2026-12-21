@@ -25,19 +25,6 @@ ASCII = (
 PUNCT = "—–…·、。：《》「」『』（）【】；：？！，．"
 
 
-def gb2312_level1_chars() -> list[str]:
-    chars: list[str] = []
-    for b1 in range(0xB0, 0xD8):
-        for b2 in range(0xA1, 0xFF):
-            try:
-                ch = bytes([b1, b2]).decode("gb2312")
-                if "\u4e00" <= ch <= "\u9fff":
-                    chars.append(ch)
-            except UnicodeDecodeError:
-                pass
-    return chars
-
-
 def to_unicode_range(codepoints: list[int]) -> str:
     if not codepoints:
         return ""
@@ -121,8 +108,12 @@ def collect_site_chars() -> dict[str, object]:
     }
 
 
-def chunk_list(items: list[str], size: int) -> list[list[str]]:
-    return [items[i : i + size] for i in range(0, len(items), size)]
+def chunk_list(items: list[str], size: int, min_tail: int = 80) -> list[list[str]]:
+    chunks = [items[i : i + size] for i in range(0, len(items), size)]
+    if len(chunks) >= 2 and len(chunks[-1]) < min_tail:
+        chunks[-2].extend(chunks[-1])
+        chunks.pop()
+    return chunks
 
 
 def main() -> None:
@@ -135,8 +126,6 @@ def main() -> None:
     bold_body: set[str] = data["bold_body"]  # type: ignore[assignment]
     nav_med: set[str] = data["nav_med"]  # type: ignore[assignment]
     ui_all_cjk: set[str] = data["ui_all_cjk"]  # type: ignore[assignment]
-
-    gb1 = gb2312_level1_chars()
 
     def add_face(
         css_list: list[str],
@@ -186,16 +175,6 @@ def main() -> None:
     h12_rest = [c for c in sorted(all_h12 - home_h12)]
     if h12_rest:
         add_face(alimama_css, "Alimama FangYuanTi VF", 700, alimama_static_path, h12_rest, alimama_dir / "headings.woff2")
-    alimama_fallback = [c for c in gb1 if c not in all_h12]
-    for idx, chunk in enumerate(chunk_list(alimama_fallback, 900)):
-        add_face(
-            alimama_css,
-            "Alimama FangYuanTi VF",
-            700,
-            alimama_static_path,
-            chunk,
-            alimama_dir / f"fallback-{idx}.woff2",
-        )
     (alimama_dir / "result.css").write_text("\n".join(alimama_css) + "\n", encoding="utf-8")
 
     # 2. MiSans static weights (400 Regular, 500 Medium, 600 Demibold, 700 Bold)
@@ -222,11 +201,6 @@ def main() -> None:
     add_face(misans_css, "MiSans", 400, reg_otf, reg_home, misans_dir / "regular-core.woff2")
     for idx, chunk in enumerate(chunk_list(other_site, 360)):
         add_face(misans_css, "MiSans", 400, reg_otf, chunk, misans_dir / f"regular-site-{idx}.woff2")
-
-    used_reg = set(reg_home) | set(other_site)
-    reg_fallback = [c for c in gb1 if c not in used_reg]
-    for idx, chunk in enumerate(chunk_list(reg_fallback, 800)):
-        add_face(misans_css, "MiSans", 400, reg_otf, chunk, misans_dir / f"regular-gb-{idx}.woff2")
 
     print("Building MiSans 500 (Medium)...")
     add_face(misans_css, "MiSans", 500, med_otf, nav_med, misans_dir / "medium-nav.woff2")

@@ -105,6 +105,9 @@ export default defineConfig({
   },
 
   vite: {
+    build: {
+      assetsInlineLimit: (filePath) => (filePath.endsWith('.woff2') ? false : undefined),
+    },
     resolve: {
       alias: [
         {
