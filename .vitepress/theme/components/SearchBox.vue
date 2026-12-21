@@ -4,11 +4,19 @@ import MiniSearch from 'minisearch'
 import type { DefaultTheme } from 'vitepress'
 import { useData, useRoute, useRouter, withBase } from 'vitepress'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import {
+  extractContextSnippet,
+  highlightQuerySpans,
+  tokenizeCjkAware,
+  type HighlightSpan,
+} from '../../search/tokenize'
 
 interface SearchEntry {
   id: string
   title: string
+  titleSpans?: HighlightSpan[]
   breadcrumb?: string
+  snippetSpans?: HighlightSpan[] | null
   edition?: '3ed' | 'classic'
 }
 
@@ -145,14 +153,16 @@ async function ensureIndex() {
 
     searchIndex.value = MiniSearch.loadJSON(json, {
       fields: ['title', 'titles', 'text'],
-      storeFields: ['title', 'titles'],
+      storeFields: ['title', 'titles', 'text'],
+      ...miniOpts?.options,
+      tokenize: tokenizeCjkAware,
       searchOptions: {
+        combineWith: 'AND',
         fuzzy: 0.2,
         prefix: true,
         boost: { title: 4, text: 2, titles: 1 },
         ...miniOpts?.searchOptions,
       },
-      ...miniOpts?.options,
     })
   } finally {
     isLoadingIndex.value = false
@@ -184,10 +194,14 @@ const entries = computed<SearchEntry[]>(() => {
 
   return scored.map(({ hit, id, edition }) => {
     const titles = Array.isArray(hit.titles) ? (hit.titles as string[]).map(decodeHtmlEntities) : []
+    const title = decodeHtmlEntities(String(hit.title || ''))
+    const rawText = typeof hit.text === 'string' ? decodeHtmlEntities(hit.text) : ''
     return {
       id,
-      title: decodeHtmlEntities(String(hit.title || '')),
+      title,
+      titleSpans: highlightQuerySpans(title, q),
       breadcrumb: titles.length ? titles.join(' › ') : undefined,
+      snippetSpans: rawText ? extractContextSnippet(rawText, q) : null,
       edition,
     }
   })
@@ -506,11 +520,29 @@ onBeforeUnmount(() => {
                       <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
                       <path d="M14 2v4a2 2 0 0 0 2 2h4" />
                     </svg>
-                    <span class="cp-search-item-text">
-                      <span v-if="item.breadcrumb" class="cp-search-item-crumb">
-                        {{ item.breadcrumb }} ›
+                    <span class="cp-search-item-body">
+                      <span class="cp-search-item-text">
+                        <span v-if="item.breadcrumb" class="cp-search-item-crumb">
+                          {{ item.breadcrumb }} ›
+                        </span>
+                        <span class="cp-search-item-title">
+                          <template v-if="item.titleSpans">
+                            <template v-for="(span, sIdx) in item.titleSpans" :key="sIdx">
+                              <mark v-if="span.matched" class="cp-search-mark">{{
+                                span.text
+                              }}</mark>
+                              <template v-else>{{ span.text }}</template>
+                            </template>
+                          </template>
+                          <template v-else>{{ item.title }}</template>
+                        </span>
                       </span>
-                      <span class="cp-search-item-title">{{ item.title }}</span>
+                      <span v-if="item.snippetSpans" class="cp-search-item-snippet">
+                        <template v-for="(span, sIdx) in item.snippetSpans" :key="sIdx">
+                          <mark v-if="span.matched" class="cp-search-mark">{{ span.text }}</mark>
+                          <template v-else>{{ span.text }}</template>
+                        </template>
+                      </span>
                     </span>
                     <span
                       v-if="item.edition"

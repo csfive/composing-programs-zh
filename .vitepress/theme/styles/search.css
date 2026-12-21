@@ -247,12 +247,35 @@
   color: var(--vp-c-brand-1);
 }
 
-.cp-search-item-text {
+.cp-search-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   flex: 1 1 auto;
   min-width: 0;
+}
+
+.cp-search-item-text {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.cp-search-item-snippet {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-search-mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
 }
 
 .cp-search-item-crumb {
