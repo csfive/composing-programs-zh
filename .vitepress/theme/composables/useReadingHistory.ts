@@ -32,7 +32,7 @@ export function detectEdition(path: string): ReadingEdition {
 
 export function isTrackableChapter(path: string): boolean {
   const norm = normalizeRoutePath(path)
-  return norm !== '/' && norm !== '/3ed' && norm !== '/glossary'
+  return norm !== '/' && norm !== '/3ed'
 }
 
 export function cleanChapterTitle(title: string): string {

@@ -19,7 +19,6 @@ describe('useReadingHistory helpers', () => {
     expect(detectEdition('/3ed/higher-order-functions')).toBe('3ed')
     expect(isTrackableChapter('/')).toBe(false)
     expect(isTrackableChapter('/3ed/')).toBe(false)
-    expect(isTrackableChapter('/glossary')).toBe(false)
     expect(isTrackableChapter('/1/6')).toBe(true)
     expect(isTrackableChapter('/3ed/higher-order-functions')).toBe(true)
   })
