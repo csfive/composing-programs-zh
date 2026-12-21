@@ -230,6 +230,10 @@
 }
 
 /* Unified hairline framing for code, Scheme interactive blocks, and Python Tutor */
+.vp-doc div[class*='language-'] {
+  transition: none;
+}
+
 .vp-doc div[class*='language-'],
 .scheme-run-block,
 .vp-doc .cp-code-block {
