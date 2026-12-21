@@ -1,0 +1,108 @@
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  .Layout::before,
+  .Layout::after,
+  .VPNav,
+  .VPSidebar,
+  .VPLocalNav,
+  .VPDoc .aside,
+  .VPDocFooter,
+  .VPFooter,
+  .giscus,
+  #comment,
+  .cp-continue-reading,
+  .cp-edition-switch,
+  .cp-video-embed,
+  .cp-fn-popover,
+  .cp-search-dialog,
+  .pytutor-controls,
+  .pytutor-block__open,
+  .scheme-run-block__actions,
+  .scheme-run-block__badge,
+  .vp-doc div[class*='language-'] button.copy,
+  .vp-doc .header-anchor {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .Layout,
+  .VPContent {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .Layout .VPContent.has-sidebar {
+    padding: 0 !important;
+  }
+
+  .Layout .VPDoc,
+  .Layout .VPDoc > .container > .content {
+    padding: 0 !important;
+  }
+
+  .Layout .VPDoc.has-aside .content-container,
+  .Layout .VPDoc .content-container {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .vp-doc {
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: #111111;
+  }
+
+  .vp-doc h1,
+  .vp-doc h2,
+  .vp-doc h3,
+  .vp-doc h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .vp-doc pre,
+  .vp-doc blockquote,
+  .vp-doc table,
+  .vp-doc img,
+  .vp-doc .cp-code-block,
+  .scheme-run-block,
+  .pytutor-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .vp-doc div[class*='language-'],
+  .vp-doc .cp-code-block,
+  .scheme-run-block {
+    margin: 10pt 0 !important;
+    border: 1px solid #d4d4d8 !important;
+    border-radius: 6px !important;
+    background: #fafafa !important;
+  }
+
+  .vp-doc div[class*='language-']::after {
+    display: none !important;
+  }
+
+  .vp-doc div[class*='language-'] pre,
+  .vp-doc div[class*='language-'] code {
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  .pytutor-code-pane,
+  .pytutor-diagram {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .vp-doc a {
+    color: #111111 !important;
+    text-decoration-color: #71717a !important;
+  }
+}
