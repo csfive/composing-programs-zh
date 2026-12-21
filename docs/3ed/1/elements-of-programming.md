@@ -52,7 +52,7 @@ Python 提供了许多构建复合表达式的方法。我们不打算一下子�
 
 这个调用表达式包含多个子表达式（subexpression）：**运算符**（operator）是括号前面的表达式，括号内则是由逗号分隔的一组**操作数**（operand）表达式。[^operator]
 
-![调用表达式的组成：运算符与操作数](/3ed/img/call_expression-1d9cc541d4f1b0d2180c5aefce2760e9.png)
+![调用表达式的组成：运算符与操作数](/img/call_expression.webp)
 
 运算符求值为要调用的函数，每个操作数求值为其中一个参数，然后该函数被施加到这些参数上。
 
@@ -236,7 +236,7 @@ Python 定义了大量函数，但默认并没有把它们的名称全部暴露�
 
 需要应用四次上述求值过程。如果把每次求值的表达式都画出来，就能直观看到这个过程的层次结构。
 
-![表达式树示例](/3ed/img/expression_tree-89d69176d799502b9ab36ad5767d80a8.png)
+![表达式树示例](/img/expression_tree.webp)
 
 这幅图叫做**表达式树**（expression tree）。树上的每个位置都是一个表达式以及它对应的值。
 
@@ -282,7 +282,7 @@ Python 定义了大量函数，但默认并没有把它们的名称全部暴露�
 
 它可以画成一台接收输入、产生输出的小机器。
 
-![纯函数 abs 示意图](/3ed/img/function_abs-71215af3da356daab05fc72bd6177f8c.png)
+![纯函数 abs 示意图](/img/function_abs.webp)
 
 ### 非纯函数
 
@@ -295,7 +295,7 @@ Python 定义了大量函数，但默认并没有把它们的名称全部暴露�
 
 虽然在上面两个例子中 `print` 和 `abs` 看起来很像，但它们的工作方式有本质区别。`print` 的返回值始终是 `None`，这是 Python 中用来表示「什么都没有」的特殊值。交互式 Python 解释器不会自动打印 `None` 这个值。在 `print` 的例子里，屏幕上出现的输出其实是调用该函数时附带产生的副作用。
 
-![非纯函数 print 示意图](/3ed/img/function_print-5740972bc4f6d5a8baf662f7f3e29850.png)
+![非纯函数 print 示意图](/img/function_print.webp)
 
 把返回值赋给名称就能看出它们的区别。
 

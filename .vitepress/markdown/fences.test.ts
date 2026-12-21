@@ -196,10 +196,14 @@ describe('videoEmbedPlugin', () => {
 describe('imageDimensionsPlugin', () => {
   const publicDir = fileURLToPath(new URL('../../docs/public', import.meta.url))
 
-  it('reads intrinsic dimensions from local PNG and SVG assets', () => {
-    expect(readLocalImageDimensions('/img/fib.png', publicDir)).toEqual({
+  it('reads intrinsic dimensions from local WebP, PNG, and SVG assets', () => {
+    expect(readLocalImageDimensions('/img/fib.webp', publicDir)).toEqual({
       width: 773,
       height: 423,
+    })
+    expect(readLocalImageDimensions('/og-image.png', publicDir)).toEqual({
+      width: 1200,
+      height: 630,
     })
     expect(
       readLocalImageDimensions('/3ed/img/77605507bb76b3d77497f09be992e175.svg', publicDir),
@@ -212,7 +216,7 @@ describe('imageDimensionsPlugin', () => {
     const md = await createMarkdownRenderer('./docs')
     imageDimensionsPlugin(md, publicDir)
 
-    const html = md.render('![fib](/img/fib.png)\n')
+    const html = md.render('![fib](/img/fib.webp)\n')
     expect(html).toContain('width="773"')
     expect(html).toContain('height="423"')
     expect(html).toContain('decoding="async"')

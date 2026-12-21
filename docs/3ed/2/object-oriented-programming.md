@@ -453,7 +453,7 @@ Python 支持让一个子类从多个基类继承属性，这种语言特性称�
 
 但当引用存在歧义时怎么办呢？比如 `withdraw` 方法在 `Account` 和 `CheckingAccount` 中都有定义。下图描绘了 `AsSeenOnTVAccount` 类的**继承图**（inheritance graph），每条箭头都从子类指向基类。
 
-![AsSeenOnTVAccount 类的多重继承关系图](/3ed/img/multiple_inheritance-13465a43989c6b2fdd71e283ca294899.png)
+![AsSeenOnTVAccount 类的多重继承关系图](/img/multiple_inheritance.webp)
 
 对于像这样简单的「菱形」结构，Python 会先从左到右、再向上解析名称。在这个例子中，Python 会按以下顺序依次在这些类中检查属性名，直到找到同名属性为止：
 

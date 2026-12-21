@@ -395,7 +395,7 @@ result = square_successor(12)
 
 这条直线的斜率等于函数值变化量与参数变化量之比。因此，将 $x$ 减去 $f(x)$ 除以斜率所得的量，就能得到这条切线与横轴（$y = 0$）相交时的参数值。
 
-![牛顿法沿切线逼近零点的示意图](/3ed/img/newton-c5c0c192a3d3e38dcb70cfc9336974ee.png)
+![牛顿法沿切线逼近零点的示意图](/img/newton.webp)
 
 对于函数 `f` 和它的导数 `df`，`newton_update` 表达了沿着这条切线走到横轴交点（函数值为 0 处）的计算过程。
 
@@ -430,7 +430,7 @@ result = square_successor(12)
 
 只要能找到函数 $x^n - a$ 的零点（即求得后一个方程的解），我们就能算出 $n$ 次方根。画出 $a$ 为 64、$n$ 分别取 2、3 和 6 时的曲线，就能直观地看到这种关系。
 
-![a = 64 时 n 取 2、3、6 的曲线及其零点](/3ed/img/curves-ba850b8116c401136155fa92a30a3379.png)
+![a = 64 时 n 取 2、3、6 的曲线及其零点](/img/curves.webp)
 
 > 视频：[迭代改进](https://www.youtube.com/watch?v=71Vp90zsSds)
 

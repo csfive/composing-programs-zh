@@ -27,7 +27,7 @@ sourceTitle: 2.9 Efficiency
 
 观察下面这张图所描绘的求值 `fib(5)` 时的计算模式。为了计算 `fib(5)`，我们需要计算 `fib(3)` 和 `fib(4)`；为了计算 `fib(3)`，又需要计算 `fib(1)` 和 `fib(2)`。整体上看，展开出来的过程就像一棵树。遍历这棵树时，每个蓝点表示完成了一次斐波那契数的计算。
 
-![fib(5) 的递归调用树](/3ed/img/fib-184e7c507147bf3c7ab7a7c40d284e11.png)
+![fib(5) 的递归调用树](/3ed/img/fib-184e7c507147bf3c7ab7a7c40d284e11.webp)
 
 作为典型的树递归示例，这个函数很有教学意义；但它计算斐波那契数的效率低得可怕，因为它做了大量重复计算：`fib(3)` 的整个计算过程被重复了一遍，而 `fib(2)` 则被分别计算了三次。
 
@@ -116,7 +116,7 @@ result = fib(2)
 
 如果我们把 `memo` 施加到斐波那契数的递归计算上，就会产生下面所示的新计算模式。
 
-![使用记忆化后的 fib(5) 计算图](/3ed/img/fib_memo-44c19b46b2615d87758595e370d517d0.png)
+![使用记忆化后的 fib(5) 计算图](/3ed/img/fib_memo-44c19b46b2615d87758595e370d517d0.webp)
 
 在这一次 `fib(5)` 的计算中，计算右分支上的 `fib(4)` 时直接复用了 `fib(2)` 和 `fib(3)` 的结果。这样一来，原本的树递归计算中有很大一部分都根本不必再做。
 
@@ -206,7 +206,7 @@ def plot_times(f, xs):
 plot_times(lambda n: exp(2, n), range(10, 901, 10))
 ```
 
-![exp(2, n) 耗时随 n 变化的折线图](/3ed/img/exp_time-7e64282a59e2616ac1b5324f53a2ba1b.png)
+![exp(2, n) 耗时随 n 变化的折线图](/3ed/img/exp_time-7e64282a59e2616ac1b5324f53a2ba1b.webp)
 
 出现这种形状并不意外。计算 `exp(b, n)` 总共要调用 `n+1` 次 `exp`，而每次调用完成的工作量大致固定：一次比较、一次减法和一次乘法。（非常大的整数相乘确实比小整数更费工夫，但这里先忽略这一差异。）换一台计算机运行，纵轴上的具体数字会有所不同，但曲线的形状依然相同。
 
@@ -230,7 +230,7 @@ plt.ylim(bottom=0)
 plt.show()
 ```
 
-![exp(2, n) 调用次数随 n 变化的直线图](/3ed/img/exp_calls-fd8e9d1b822e9e9c5af79689225dfcae.png)
+![exp(2, n) 调用次数随 n 变化的直线图](/3ed/img/exp_calls-fd8e9d1b822e9e9c5af79689225dfcae.webp)
 
 与耗时曲线不同，这张图是一条笔直的线，而且在任何计算机上都完全相同。
 
@@ -287,7 +287,7 @@ exp_fast(2, 100)
 plot_times(lambda n: exp_fast(2, n), range(10, 901, 10))
 ```
 
-![exp_fast(2, n) 耗时随 n 变化的折线图](/3ed/img/exp_fast_time-f36bf10bb576985464bfecd7fcc3d1f7.png)
+![exp_fast(2, n) 耗时随 n 变化的折线图](/3ed/img/exp_fast_time-f36bf10bb576985464bfecd7fcc3d1f7.webp)
 
 `exp_fast` 展开的计算过程，其步数比 `n` 增长得慢得多，因为递归调用常常是把问题规模减半，而不是减 1。曲线之所以呈锯齿状，是因为乘法次数不仅取决于 `n` 的大小：途中每遇到一个奇数指数就会多做一次乘法，因此计算 `exp_fast(b, 512)` 只需 10 次乘法，而计算 `exp_fast(b, 511)` 则需要 17 次。不过锯齿并不是重点，整体形状才重要：它说明非常大的输入也只需要很少的时间。这个实现比前一个高效得多。
 
@@ -311,7 +311,7 @@ plt.ylim(bottom=0)
 plt.show()
 ```
 
-![exp_fast(2, n) 调用次数随 n 变化的折线图](/3ed/img/exp_fast_calls-1d6e76143b1f4505fd2bbacef9c6cf96.png)
+![exp_fast(2, n) 调用次数随 n 变化的折线图](/3ed/img/exp_fast_calls-1d6e76143b1f4505fd2bbacef9c6cf96.webp)
 
 `exp_fast` 的每次调用最多执行一次乘法，因此这张图统计的也是乘法次数（再加上最后一次 `n` 为 0 的调用）。它呈锯齿状的原因与耗时曲线相同，而且在任何计算机上都完全一致。
 
@@ -339,7 +339,7 @@ overlap([3, 5, 7, 6], [4, 5, 6, 5])
 plot_times(lambda n: overlap(list(range(n)), list(range(n))), range(10, 201, 10))
 ```
 
-![overlap 耗时随列表长度 n 变化的曲线图](/3ed/img/overlap_time-a6907a36d85c099822cd1d49d30d0cf8.png)
+![overlap 耗时随列表长度 n 变化的曲线图](/3ed/img/overlap_time-a6907a36d85c099822cd1d49d30d0cf8.webp)
 
 将耗时或递归调用次数等衡量指标作为输入规模的函数画出来，观察所得曲线的形状，是计算机科学家描述函数实现效率最常见的方式。如果读者对涉及上界与下界的具体术语感兴趣，请参阅[附录：增长阶](/3ed/orders-of-growth)。
 

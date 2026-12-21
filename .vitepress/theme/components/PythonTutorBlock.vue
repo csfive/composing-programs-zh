@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import '../pytutor.css'
+import tracesUrl from '../../data/pytutor-traces.json?url'
 import { buildPythonTutorUrl, buildPythonTutorViewUrl } from '../../markdown/pytutor-fence'
 import {
   applyArrowHighlights,
@@ -34,9 +35,12 @@ let tracesPromise: Promise<TutorTraceMap> | null = null
 function loadTutorTraces(): Promise<TutorTraceMap> {
   if (cachedTraces) return Promise.resolve(cachedTraces)
   if (!tracesPromise) {
-    tracesPromise = import('../../data/pytutor-traces.json')
-      .then((mod) => {
-        const map = (mod.default ?? mod) as unknown as TutorTraceMap
+    tracesPromise = fetch(tracesUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to load traces: HTTP ${res.status}`)
+        return res.json() as Promise<TutorTraceMap>
+      })
+      .then((map) => {
         cachedTraces = map
         return map
       })

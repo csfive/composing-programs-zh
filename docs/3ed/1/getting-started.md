@@ -51,7 +51,7 @@ Python 非常适合用作教学语言，因为在它的整个发展历程中，�
 
 安装并打开 VS Code 后，还有两个重要步骤。如果你打开的是本书第三版的配套作业，例如 [cs61a.org](http://cs61a.org) 上的实验（lab）、课后作业（homework）或项目（project），那么这两个步骤通常会自动完成。如果你只是想自己编写程序，请按以下两步操作：
 
-1. 添加 Python 支持：点击左侧边栏的「Extensions」（扩展）图标 ![扩展图标](/3ed/img/vscode_extension-6e48208a51b452571a78165ec368c39a.png)，搜索 `python`，安装由 Microsoft 发布的 [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) 扩展。它通常位于搜索结果第一位，简介以「Python language support.」开头。
+1. 添加 Python 支持：点击左侧边栏的「Extensions」（扩展）图标 ![扩展图标](/3ed/img/vscode_extension-6e48208a51b452571a78165ec368c39a.webp)，搜索 `python`，安装由 Microsoft 发布的 [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) 扩展。它通常位于搜索结果第一位，简介以「Python language support.」开头。
 2. 关闭 GitHub Copilot：搜索 `copilot`，点击预装的「GitHub Copilot Chat」扩展。在打开的扩展介绍页面顶部附近，点击「Disable AI Features」，然后关闭该页面。
 
 ## 交互式会话
@@ -69,7 +69,7 @@ Python 非常适合用作教学语言，因为在它的整个发展历程中，�
 
 在 VS Code 中，运行 Python 解释器的终端看起来大致如下图所示：
 
-![VS Code 中运行 Python 解释器的终端](/3ed/img/vscode_terminal-98f51557563a5065d45757cb3a2f9df1.png)
+![VS Code 中运行 Python 解释器的终端](/3ed/img/vscode_terminal-98f51557563a5065d45757cb3a2f9df1.webp)
 
 **提示**。按上下方向键可以浏览你之前输入过的 Python 代码历史记录。
 
